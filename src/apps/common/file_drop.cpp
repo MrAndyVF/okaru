@@ -378,19 +378,20 @@ namespace okaru::apps {
       if (m_onMotion) {
         m_onMotion(-1.0F, -1.0F);
       }
+      // El arrastre se da por terminado ya: mientras sigue abierto, el compositor no entrega el puntero a nadie
+      // (ni clics ni hover). Los datos llegan aparte por la tubería.
+      if (m_version >= 3) {
+        wl_data_offer_finish(offer);
+      }
+      dropOffer(offer);
       // En un hilo: el origen puede tardar (okaru-archive extrae antes de responder) y la ventana no se congela.
-      std::thread([this, alive = std::weak_ptr<int>(m_alive), offer, fd = fds[0], x = m_lastX, y = m_lastY] {
+      std::thread([this, alive = std::weak_ptr<int>(m_alive), fd = fds[0], x = m_lastX, y = m_lastY] {
         std::vector<std::string> read = parseUriList(readAll(fd));
         ::close(fd);
-        DeferredCall::callLater([this, alive, offer, read = std::move(read), x, y] mutable {
-          if (alive.expired()) {
-            return;
+        DeferredCall::callLater([this, alive, read = std::move(read), x, y] mutable {
+          if (!alive.expired()) {
+            deliver(std::move(read), x, y, false);
           }
-          if (m_version >= 3) {
-            wl_data_offer_finish(offer);
-          }
-          dropOffer(offer);
-          deliver(std::move(read), x, y, false);
         });
       }).detach();
       return;
