@@ -11,6 +11,7 @@
 #include <fcntl.h>
 #include <poll.h>
 #include <sys/mman.h>
+#include <thread>
 #include <unistd.h>
 #include <wayland-client.h>
 
@@ -20,9 +21,37 @@ namespace okaru::apps {
 
     constexpr Logger kLog("drop");
     constexpr const char* kUriList = "text/uri-list";
-    constexpr int kReadTimeoutMs = 2000;
+    // El origen puede estar extrayendo lo que se arrastra (okaru-archive): se lee en un hilo y se espera de sobra.
+    constexpr int kReadTimeoutMs = 10 * 60 * 1000;
 
     FileDrop* self(void* data) { return static_cast<FileDrop*>(data); }
+
+    void writeUris(const std::vector<std::string>& uris, const std::string& mime, int fd) {
+      std::string data;
+      const bool plain = mime != kUriList;
+      for (const auto& uri : uris) {
+        if (plain) {
+          // Texto: rutas locales entre comillas simples si hace falta (pegar en una terminal).
+          std::string path = uri.starts_with("file://") ? pathFromFileUri(uri) : uri;
+          data += (data.empty() ? "" : " ")
+              + (path.find_first_of(" '\"()&;") != std::string::npos ? "'" + path + "'" : path);
+        } else {
+          data += uri + "\r\n";
+        }
+      }
+      std::size_t written = 0;
+      while (written < data.size()) {
+        const ssize_t n = ::write(fd, data.data() + written, data.size() - written);
+        if (n < 0 && errno == EINTR) {
+          continue;
+        }
+        if (n <= 0) {
+          break;
+        }
+        written += static_cast<std::size_t>(n);
+      }
+      ::close(fd);
+    }
 
     void onGlobal(void* data, wl_registry* registry, std::uint32_t name, const char* interface, std::uint32_t version) {
       if (std::strcmp(interface, wl_data_device_manager_interface.name) == 0) {
@@ -211,8 +240,7 @@ namespace okaru::apps {
   }
 
   bool FileDrop::startDrag(
-      wl_surface* origin, unsigned serial, std::vector<std::string> uris, const DragIcon& icon,
-      std::function<void()> prepare
+      wl_surface* origin, unsigned serial, std::vector<std::string> uris, const DragIcon& icon, PrepareFn prepare
   ) {
     if (m_manager == nullptr || m_device == nullptr || origin == nullptr || uris.empty()) {
       return false;
@@ -222,6 +250,7 @@ namespace okaru::apps {
     }
     m_dragUris = std::move(uris);
     m_prepare = std::move(prepare);
+    m_pending = nullptr;
     m_source = wl_data_device_manager_create_data_source(m_manager);
     wl_data_source_add_listener(m_source, &kSourceListener, this);
     wl_data_source_offer(m_source, kUriList);
@@ -293,36 +322,28 @@ namespace okaru::apps {
 
   void FileDrop::onSourceSend(const char* mime, int fd) {
     if (m_prepare) {
-      // shortcut: corre en el hilo de la interfaz (se congela mientras extrae); pasar a un hilo y escribir la
-      // tubería al terminar si se arrastran archivos enormes.
+      // La app prepara en segundo plano; las respuestas esperan a `ready` (también si el arrastre ya terminó).
+      m_pending = std::make_shared<PendingSend>(PendingSend{.uris = m_dragUris});
       auto prepare = std::move(m_prepare);
       m_prepare = nullptr;
-      prepare();
+      m_pending->sends.emplace_back(mime, fd);
+      prepare([pending = m_pending](bool ok) {
+        pending->ready = true;
+        if (!ok) {
+          pending->uris.clear();
+        }
+        for (const auto& [type, out] : pending->sends) {
+          writeUris(pending->uris, type, out);
+        }
+        pending->sends.clear();
+      });
+      return;
     }
-    std::string data;
-    const bool plain = std::strcmp(mime, kUriList) != 0;
-    for (const auto& uri : m_dragUris) {
-      if (plain) {
-        // Texto: rutas locales entre comillas simples si hace falta (pegar en una terminal).
-        std::string path = uri.starts_with("file://") ? pathFromFileUri(uri) : uri;
-        data +=
-            (data.empty() ? "" : " ") + (path.find_first_of(" '\"()&;") != std::string::npos ? "'" + path + "'" : path);
-      } else {
-        data += uri + "\r\n";
-      }
+    if (m_pending && !m_pending->ready) {
+      m_pending->sends.emplace_back(mime, fd);
+      return;
     }
-    std::size_t written = 0;
-    while (written < data.size()) {
-      const ssize_t n = ::write(fd, data.data() + written, data.size() - written);
-      if (n < 0 && errno == EINTR) {
-        continue;
-      }
-      if (n <= 0) {
-        break;
-      }
-      written += static_cast<std::size_t>(n);
-    }
-    ::close(fd);
+    writeUris(m_pending ? m_pending->uris : m_dragUris, mime, fd);
   }
 
   void FileDrop::onSourceDone() {
@@ -354,27 +375,48 @@ namespace okaru::apps {
       wl_data_offer_receive(offer, kUriList, fds[1]);
       ::close(fds[1]);
       wl_display_flush(m_display);
-      paths = parseUriList(readAll(fds[0]));
-      ::close(fds[0]);
-      if (m_version >= 3) {
-        wl_data_offer_finish(offer);
+      if (m_onMotion) {
+        m_onMotion(-1.0F, -1.0F);
       }
+      // En un hilo: el origen puede tardar (okaru-archive extrae antes de responder) y la ventana no se congela.
+      std::thread([this, alive = std::weak_ptr<int>(m_alive), offer, fd = fds[0], x = m_lastX, y = m_lastY] {
+        std::vector<std::string> read = parseUriList(readAll(fd));
+        ::close(fd);
+        DeferredCall::callLater([this, alive, offer, read = std::move(read), x, y] mutable {
+          if (alive.expired()) {
+            return;
+          }
+          if (m_version >= 3) {
+            wl_data_offer_finish(offer);
+          }
+          dropOffer(offer);
+          deliver(std::move(read), x, y, false);
+        });
+      }).detach();
+      return;
     }
     dropOffer(offer);
     if (m_onMotion) {
       m_onMotion(-1.0F, -1.0F);
     }
+    // Fuera del despacho de Wayland: abrir puede reconstruir la escena o abrir diálogos.
+    DeferredCall::callLater([this, alive = std::weak_ptr<int>(m_alive), paths = std::move(paths), x = m_lastX,
+                             y = m_lastY, own] mutable {
+      if (!alive.expired()) {
+        deliver(std::move(paths), x, y, own);
+      }
+    });
+  }
+
+  void FileDrop::deliver(std::vector<std::string> paths, float x, float y, bool own) {
     if (paths.empty()) {
       return;
     }
-    // Fuera del despacho de Wayland: abrir puede reconstruir la escena o abrir diálogos.
     if (m_onDropAt) {
       // Las propias van como URI (no rutas): así sirven también las de gvfs (smb://, sftp://…).
-      DeferredCall::callLater([this, paths = std::move(paths), x = m_lastX, y = m_lastY, own] mutable {
-        m_onDropAt(std::move(paths), x, y, own);
-      });
+      m_onDropAt(std::move(paths), x, y, own);
     } else if (m_onDrop) {
-      DeferredCall::callLater([this, paths = std::move(paths)] mutable { m_onDrop(std::move(paths)); });
+      m_onDrop(std::move(paths));
     }
   }
 

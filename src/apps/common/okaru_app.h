@@ -132,8 +132,7 @@ namespace okaru::apps {
     [[nodiscard]] FileDrop& fileDrop() noexcept { return m_drop; }
     // Arrastrar archivos hacia afuera (u otra parte de la misma ventana); `serial` del clic que lo empezó.
     bool startDrag(
-        std::vector<std::string> uris, unsigned serial, const DragIcon& icon = {},
-        std::function<void()> prepare = nullptr
+        std::vector<std::string> uris, unsigned serial, const DragIcon& icon = {}, FileDrop::PrepareFn prepare = nullptr
     );
 
     void setFullscreen(bool fullscreen);

@@ -5,9 +5,11 @@
 
 #include <cstdint>
 #include <functional>
+#include <memory>
 #include <set>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 struct wl_buffer;
@@ -42,6 +44,10 @@ namespace okaru::apps {
     // Con la posición (coordenadas de la superficie) y si el arrastre salió de esta misma app.
     using DropAtFn = std::function<void(std::vector<std::string> paths, float x, float y, bool own)>;
     using MotionFn = std::function<void(float x, float y)>;
+    // Prepara lo que se arrastra (p. ej. extraerlo) y llama a `ready` al terminar, en el hilo de la interfaz:
+    // recién entonces el destino recibe las rutas (ninguna con ready(false): falló o se canceló). Puede tardar lo
+    // que haga falta (el destino espera); hay que llamarlo siempre.
+    using PrepareFn = std::function<void(std::function<void(bool ok)> ready)>;
 
     FileDrop() = default;
     ~FileDrop();
@@ -59,7 +65,7 @@ namespace okaru::apps {
     // `prepare` corre una vez, cuando el destino pide los datos (al soltar): p. ej. extraer lo que se arrastra.
     bool startDrag(
         wl_surface* origin, unsigned serial, std::vector<std::string> uris, const DragIcon& icon = {},
-        std::function<void()> prepare = nullptr
+        PrepareFn prepare = nullptr
     );
     [[nodiscard]] bool dragging() const noexcept { return m_source != nullptr; }
     void onSourceSend(const char* mime, int fd);
@@ -78,6 +84,7 @@ namespace okaru::apps {
 
   private:
     void dropOffer(wl_data_offer* offer);
+    void deliver(std::vector<std::string> paths, float x, float y, bool own);
     [[nodiscard]] wl_surface* createIconSurface(const DragIcon& icon);
     void destroyIconSurface();
 
@@ -94,7 +101,15 @@ namespace okaru::apps {
     float m_lastY = -1.0F;
     wl_data_source* m_source = nullptr;
     std::vector<std::string> m_dragUris;
-    std::function<void()> m_prepare;
+    PrepareFn m_prepare;
+    // Pedidos de datos que esperan a que `prepare` termine (texto y uri-list pueden llegar los dos).
+    struct PendingSend {
+      std::vector<std::string> uris;
+      std::vector<std::pair<std::string, int>> sends; // mime, fd
+      bool ready = false;
+    };
+    std::shared_ptr<PendingSend> m_pending;
+    std::shared_ptr<int> m_alive = std::make_shared<int>(0); // hilos de lectura que terminan tras destruirse
     wl_compositor* m_compositor = nullptr;
     wl_shm* m_shm = nullptr;
     wl_surface* m_iconSurface = nullptr;

@@ -429,7 +429,7 @@ namespace okaru::apps {
   }
 
   bool OkaruApp::startDrag(
-      std::vector<std::string> uris, unsigned serial, const DragIcon& icon, std::function<void()> prepare
+      std::vector<std::string> uris, unsigned serial, const DragIcon& icon, FileDrop::PrepareFn prepare
   ) {
     return m_surface != nullptr
         && m_drop.startDrag(m_surface->wlSurface(), serial, std::move(uris), icon, std::move(prepare));
