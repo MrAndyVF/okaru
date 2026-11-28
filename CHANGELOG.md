@@ -10,6 +10,30 @@ Cada versión tiene una sección en inglés y otra en español, separadas por ti
 (comportamiento, empaquetado o funcionamiento interno). Los grupos vacíos se omiten. El flujo de publicación
 copia la sección de la versión etiquetada en su release de GitHub, y Ajustes → Inicio enlaza a él.
 
+## [1.4.1] - 2026-11-28
+
+### English
+
+#### Fixes
+- Apps: dropping files from another app no longer gives up after 2 seconds. The list is read in the background
+  (the window does not freeze), so dragging out of a big archive in Archives now copies once it is extracted.
+
+#### Changes
+- Apps API: the drag `prepare` callback receives `ready(ok)` and the source sends the paths when it is done;
+  `ready(false)` sends nothing.
+- Released with Files 1.3.1 (archives with a password) and Archives 1.0.4 (extract through symlinks, progress).
+
+### Español
+
+#### Correcciones
+- Apps: soltar archivos desde otra app ya no se rinde a los 2 segundos. La lista se lee en segundo plano (la
+  ventana no se congela), así que arrastrar desde un comprimido grande en Comprimidos copia al terminar de extraer.
+
+#### Cambios
+- API de las apps: el `prepare` del arrastre recibe `ready(ok)` y el origen envía las rutas al terminar;
+  `ready(false)` no envía nada.
+- Sale con Archivos 1.3.1 (comprimidos con contraseña) y Comprimidos 1.0.4 (extraer a través de enlaces, progreso).
+
 ## [1.4.0] - 2026-11-25
 
 ### English
