@@ -10,6 +10,22 @@ Cada versión tiene una sección en inglés y otra en español, separadas por ti
 (comportamiento, empaquetado o funcionamiento interno). Los grupos vacíos se omiten. El flujo de publicación
 copia la sección de la versión etiquetada en su release de GitHub, y Ajustes → Inicio enlaza a él.
 
+## [1.4.2] - 2026-11-28
+
+### English
+
+#### Regressions
+- Dragging files out of an archive into Files (1.4.1) kept the drag open until the extraction finished: meanwhile
+  the bar, Files, the Cancel button of Archives and the shake-to-find cursor ignored the mouse. The drop now ends
+  right away and the files arrive when they are extracted.
+
+### Español
+
+#### Regresiones
+- Arrastrar archivos de un comprimido a Archivos (1.4.1) dejaba el arrastre abierto hasta terminar de extraer:
+  mientras tanto la barra, Archivos, el botón Cancelar de Comprimidos y el cursor al agitar ignoraban el ratón.
+  Ahora soltar termina enseguida y los archivos llegan cuando están extraídos.
+
 ## [1.4.1] - 2026-11-28
 
 ### English
