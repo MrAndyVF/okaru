@@ -37,7 +37,7 @@ prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 environment {
-    TERMINAL "kitty"
+    TERMINAL "foot"
     // Firefox y las apps GTK3 usan el selector del portal (okaru-files) solo con esta variable.
     GTK_USE_PORTAL "1"
 }
@@ -213,7 +213,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Apps
-    Mod+Return hotkey-overlay-title="Terminal" { spawn "kitty"; }
+    Mod+Return hotkey-overlay-title="Terminal" { spawn "foot"; }
     Mod+E hotkey-overlay-title="Files" { spawn "okaru-files"; }
 
     // OKARU

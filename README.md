@@ -15,7 +15,7 @@ curl -fsSL https://raw.githubusercontent.com/MrAndyVF/okaru/main/install.sh | ba
 ```
 
 Adds the signed `[okaru]` pacman repository (updated with `pacman -Syu`), lets you pick the compositor
-(Hyprland with uwsm, or Niri), installs the shell with it, kitty and okaru-files as file manager, and sets up
+(Hyprland with uwsm, or Niri), installs the shell with it, foot and okaru-files as file manager, and sets up
 its stock config (standard rules and keybindings; on Hyprland your own go in
 `~/.config/hypr/oka/user-binds.lua`, on Niri in `~/.config/niri/config.kdl`). It asks before replacing an
 existing config and whether you want the greeter, the phone integration (KDE Connect) and the optional
@@ -62,7 +62,7 @@ curl -fsSL https://raw.githubusercontent.com/MrAndyVF/okaru/main/install.sh | ba
 ```
 
 Agrega el repositorio pacman `[okaru]` (paquetes firmados, se actualizan con `pacman -Syu`), te deja elegir
-el compositor (Hyprland con uwsm, o Niri) e instala la shell con él, kitty y okaru-files como gestor de archivos, y deja su
+el compositor (Hyprland con uwsm, o Niri) e instala la shell con él, foot y okaru-files como gestor de archivos, y deja su
 configuración de fábrica (reglas y atajos estándar; en Hyprland tus atajos propios van en
 `~/.config/hypr/oka/user-binds.lua`, en Niri en `~/.config/niri/config.kdl`). Pregunta antes de reemplazar
 una configuración existente y si quieres el greeter, el teléfono (KDE Connect) y las dependencias opcionales.

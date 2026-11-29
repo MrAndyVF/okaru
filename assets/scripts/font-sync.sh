@@ -3,7 +3,7 @@
 # Uso: font-sync.sh "<familia>" <peso CSS 100-900>
 # La lanza OKARU al cambiar shell.font_family o shell.font_weight (si shell.sync_system_font).
 # Toca solo lo que existe: GTK (gsettings), qt5ct/qt6ct, kitty (recarga las ventanas abiertas;
-# starship y demás apps de terminal usan la fuente de la terminal), VS Code, Zed y ghostty.
+# starship y demás apps de terminal usan la fuente de la terminal), foot (solo ventanas nuevas), VS Code, Zed y ghostty.
 set -u
 
 family=${1:?familia}
@@ -72,6 +72,20 @@ if [[ -f $kitty_conf ]]; then
   printf '# BEGIN_KITTY_FONTS\nfont_family      family='"'"'%s'"'"' style=%s\nbold_font        auto\nitalic_font      auto\nbold_italic_font auto\n# END_KITTY_FONTS\n' \
     "$mono" "$mono_style" >>"$kitty_conf"
   pkill -USR1 -x kitty 2>/dev/null || true
+fi
+
+# --- foot: «font=» de [main], conserva el tamaño; solo ventanas nuevas (foot no recarga su config) ---
+foot_ini="$config/foot/foot.ini"
+if [[ -f $foot_ini ]]; then
+  # Las claves antes de cualquier sección ya son de [main]: con la cabecera explícita significan lo mismo.
+  if ! grep -q '^\[main\]' "$foot_ini"; then
+    { printf '[main]\n'; cat "$foot_ini"; } >"$foot_ini.tmp" && cat "$foot_ini.tmp" >"$foot_ini"
+    rm -f "$foot_ini.tmp"
+  fi
+  # Solo dentro de [main]: [csd] tiene su propio «font=».
+  size=$(sed -n '/^\[main\]/,/^\[/{s/^[[:space:]]*font[[:space:]]*=.*:size=\([0-9.]*\).*/\1/p}' "$foot_ini" | head -1)
+  sed -i '/^\[main\]/,/^\[/{/^[[:space:]]*font[[:space:]]*=/d}' "$foot_ini"
+  sed -i "/^\[main\]/a font=$mono:style=$mono_style:size=${size:-12}" "$foot_ini"
 fi
 
 # --- VS Code (editor y terminal integrada) ---

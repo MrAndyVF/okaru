@@ -3078,7 +3078,7 @@
         },
         "sync-system-font": {
           "label": "Apply Font to the Whole System",
-          "description": "When the font or its weight changes, also apply it to GTK, Qt, kitty (and so starship and other terminal apps), VS Code, Zed and ghostty"
+          "description": "When the font or its weight changes, also apply it to GTK, Qt, kitty, foot (and so starship and other terminal apps), VS Code, Zed and ghostty"
         },
         "theme-mode": {
           "description": "Choose Dark, Light, or Auto based on time of day; also applies to apps through templates",

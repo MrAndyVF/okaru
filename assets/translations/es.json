@@ -3094,7 +3094,7 @@
         },
         "sync-system-font": {
           "label": "Aplicar la fuente a todo el sistema",
-          "description": "Al cambiar la fuente o su grosor, aplicarla también en GTK, Qt, kitty (y con ella starship y demás apps de terminal), VS Code, Zed y ghostty"
+          "description": "Al cambiar la fuente o su grosor, aplicarla también en GTK, Qt, kitty, foot (y con ellas starship y demás apps de terminal), VS Code, Zed y ghostty"
         },
         "theme-mode": {
           "description": "Elige Oscuro, Claro o Automático según la hora del día; también se aplica a las aplicaciones mediante plantillas",

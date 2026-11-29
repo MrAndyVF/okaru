@@ -536,7 +536,7 @@ namespace settings {
       entries.push_back(makeEntry(
           SettingsSection::Appearance, "interface", tr("settings.schema.appearance.sync-system-font.label"),
           tr("settings.schema.appearance.sync-system-font.description"), {"shell", "sync_system_font"},
-          ToggleSetting{cfg.shell.syncSystemFont}, "font gtk qt kitty terminal vscode zed ghostty starship system"
+          ToggleSetting{cfg.shell.syncSystemFont}, "font gtk qt kitty foot terminal vscode zed ghostty starship system"
       ));
     }
     entries.push_back(makeEntry(
