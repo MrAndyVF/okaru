@@ -77,12 +77,18 @@ y0 = min(y for _, y, _, _ in allr)
 W = max(x + w for x, _, w, _ in allr) - x0
 H = max(y + h for _, y, _, h in allr) - y0
 svg = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
-       f'<!-- Logo de OKARU: 郁 + OKARU con el arte de bloques del instalador (tools/okaru-logo-svg.py). '
-       f'El kanji usa el color de acento y el nombre el del texto; la shell y el greeter cambian los fill. -->\n'
+       f'<!-- Logo de OKARU: 郁 + OKARU con el arte de bloques del instalador (tools/okaru-logo-svg.py). Degradado '
+       f'vertical como el de fastfetch; la shell y el greeter cambian las paradas por los colores de la paleta. -->\n'
        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:g}" height="{H:g}" viewBox="0 0 {W:g} {H:g}">\n'
-       f'  <path id="kanji" fill="#7095c8" d="{path(kanji, x0, y0)}"/>\n'
-       f'  <path id="name" fill="#ffffff" d="{path(name, x0, y0)}"/>\n'
-       f'  <path id="shadow" fill="#ffffff" fill-opacity="0.4" d="{path(shadow, x0, y0)}"/>\n'
+       f'  <defs>\n'
+       f'    <linearGradient id="okaru" x1="0" y1="0" x2="0" y2="{H:g}" gradientUnits="userSpaceOnUse">\n'
+       f'      <stop offset="0" stop-color="#7095c8"/>\n'
+       f'      <stop offset="1" stop-color="#c89570"/>\n'
+       f'    </linearGradient>\n'
+       f'  </defs>\n'
+       f'  <path id="kanji" fill="url(#okaru)" d="{path(kanji, x0, y0)}"/>\n'
+       f'  <path id="name" fill="url(#okaru)" d="{path(name, x0, y0)}"/>\n'
+       f'  <path id="shadow" fill="url(#okaru)" fill-opacity="0.4" d="{path(shadow, x0, y0)}"/>\n'
        f'</svg>\n')
 open(sys.argv[1], 'w').write(svg)
 print(f'{W:g} {H:g}')
