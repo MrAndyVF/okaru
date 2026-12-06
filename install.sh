@@ -13,8 +13,10 @@ readonly KEY_URL="https://raw.githubusercontent.com/MrAndyVF/okaru/main/packagin
 # Huella de la llave que firma los paquetes; debe coincidir con packaging/keys/okaru.asc.
 readonly KEY_FPR="1043639C3CDC77859031AAADBDE4201B61FDE527"
 readonly DEFAULTS_ROOT="/usr/share/okaru/defaults"
-readonly COMMON_PACKAGES=(kitty xdg-desktop-portal-gtk noto-fonts ttf-liberation 7zip ttf-jetbrains-mono-nerd fastfetch starship
-  firefox localsend gpu-screen-recorder slurp) # localsend viene de Chaotic-AUR; los dos últimos, para el widget Captura
+readonly COMMON_PACKAGES=(foot xdg-desktop-portal-gtk noto-fonts ttf-liberation 7zip ttf-jetbrains-mono-nerd fastfetch starship
+  firefox localsend gpu-screen-recorder slurp # localsend viene de Chaotic-AUR; los dos últimos, para el widget Captura
+  # Neovim (LazyVim): buscador, git, analizadores de sintaxis (se compilan con gcc) y servidores de Mason (npm, unzip).
+  neovim lazygit tree-sitter-cli ripgrep fd gcc nodejs npm unzip)
 # Chaotic-AUR (https://aur.chaotic.cx): llave y paquetes de su llavero y lista de espejos.
 readonly CHAOTIC_KEY="3056513887B78AEB"
 readonly CHAOTIC_CDN="https://cdn-mirror.chaotic.cx/chaotic-aur"
@@ -199,19 +201,19 @@ welcome() {
   if $ES; then
     "$GUM" style --foreground "$C_TEXT" \
       "  • OKARU Shell: barra, panel de control, lanzador, notificaciones y ajustes" \
-      "  • Hyprland (con uwsm) o Niri, kitty como terminal y okaru-files como gestor de archivos" \
+      "  • Hyprland (con uwsm) o Niri, foot como terminal y okaru-files como gestor de archivos" \
       "  • Firefox, LocalSend y el repositorio Chaotic-AUR" \
       "  • Tema, barra, reglas de ventana (Steam, Heroic, Faugus…) y atajos de OKARU" \
-      "  • kitty, fastfetch y starship con el estilo de OKARU" \
+      "  • foot, Neovim (LazyVim), fastfetch y starship con el estilo de OKARU" \
       "  • El idioma que elegiste para todo el sistema ($SYSTEM_LOCALE)" \
       "  • Paquetes firmados desde el repositorio [okaru]: se actualizan con pacman -Syu"
   else
     "$GUM" style --foreground "$C_TEXT" \
       "  • OKARU Shell: bar, control center, launcher, notifications and settings" \
-      "  • Hyprland (with uwsm) or Niri, kitty as terminal and okaru-files as file manager" \
+      "  • Hyprland (with uwsm) or Niri, foot as terminal and okaru-files as file manager" \
       "  • Firefox, LocalSend and the Chaotic-AUR repository" \
       "  • OKARU's theme, bar, window rules (Steam, Heroic, Faugus…) and shortcuts" \
-      "  • kitty, fastfetch and starship in OKARU's style" \
+      "  • foot, Neovim (LazyVim), fastfetch and starship in OKARU's style" \
       "  • The language you picked for the whole system ($SYSTEM_LOCALE)" \
       "  • Signed packages from the [okaru] repository: updated with pacman -Syu"
   fi
@@ -390,7 +392,7 @@ install_packages() {
 config_paths() {
   local config="${XDG_CONFIG_HOME:-$HOME/.config}"
   printf '%s\n' "$(config_target)" "$config/okaru/config.toml" "${XDG_STATE_HOME:-$HOME/.local/state}/okaru/settings.toml" \
-    "$config/kitty/kitty.conf" "$config/fastfetch" "$config/starship.toml"
+    "$config/foot/foot.ini" "$config/nvim" "$config/fastfetch" "$config/starship.toml"
 }
 
 # Aparta un archivo o carpeta existente con una copia fechada.
@@ -482,7 +484,9 @@ default_apps() {
   if [[ $COMPOSITOR == hyprland ]]; then
     local env="${XDG_CONFIG_HOME:-$HOME/.config}/uwsm/env"
     mkdir -p "$(dirname "$env")"
-    grep -qs '^export TERMINAL=' "$env" || echo 'export TERMINAL=kitty' >>"$env"
+    grep -qs '^export TERMINAL=' "$env" || echo 'export TERMINAL=foot' >>"$env"
+    grep -qs '^export EDITOR=' "$env" || echo 'export EDITOR=nvim' >>"$env"
+    grep -qs '^export VISUAL=' "$env" || echo 'export VISUAL=nvim' >>"$env"
     # Firefox y las apps GTK3 usan el selector del portal (okaru-files) solo con esta variable.
     grep -qs '^export GTK_USE_PORTAL=' "$env" || echo 'export GTK_USE_PORTAL=1' >>"$env"
   fi
@@ -503,13 +507,13 @@ system_font() {
   gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font Mono 11' || true
 }
 
-# kitty, fastfetch (basado en el de Omarchy) y starship con el estilo de OKARU.
+# foot, Neovim (LazyVim), fastfetch y starship con el estilo de OKARU.
 terminal() {
   local config="${XDG_CONFIG_HOME:-$HOME/.config}"
-  place "$DEFAULTS_ROOT/kitty/kitty.conf" "$config/kitty/kitty.conf"
-  # kitty propio que se conserva: al menos la fuente de OKARU.
-  grep -qs '^[[:space:]]*font_family' "$config/kitty/kitty.conf" \
-    || printf '\n# OKARU\nfont_family JetBrainsMono Nerd Font Mono\n' >>"$config/kitty/kitty.conf"
+  place "$DEFAULTS_ROOT/foot/foot.ini" "$config/foot/foot.ini"
+  # LazyVim descarga plugins y servidores de lenguaje la primera vez que se abre nvim.
+  place "$DEFAULTS_ROOT/nvim" "$config/nvim"
+  # Un foot.ini propio sin «font=» usa «monospace», que system_font ya apunta a JetBrainsMono.
   place "$DEFAULTS_ROOT/fastfetch" "$config/fastfetch"
   place "$DEFAULTS_ROOT/starship.toml" "$config/starship.toml"
   starship_init "$(getent passwd "$USER" | cut -d: -f7)" "$config" "${ZDOTDIR:-$HOME}" "$HOME"
@@ -579,7 +583,7 @@ finish() {
     "$login" \
     "$(t "El idioma del sistema ($SYSTEM_LOCALE) se aplica al volver a entrar." "The system language ($SYSTEM_LOCALE) applies on your next login.")" "" \
     "$(t "Super + Espacio   lanzador" "Super + Space     launcher")" \
-    "Super + Enter     terminal (kitty)" \
+    "Super + Enter     terminal (foot)" \
     "$(t "Super + E         archivos (okaru-files)" "Super + E         files (okaru-files)")" \
     "$(t "Super + ,         ajustes de OKARU" "Super + ,         OKARU settings")" "" \
     "$custom"
@@ -608,7 +612,7 @@ main() {
     ! grep -rqsF 'dev\\.okaru' "$(config_target)" && note "$(t "  Tu hyprland.conf no se tocó: copia las reglas de las apps de $DEFAULTS_ROOT/hypr/oka/windowrules.lua" "  Your hyprland.conf was not touched: copy the app rules from $DEFAULTS_ROOT/hypr/oka/windowrules.lua")"
   run_step "$(t "Apps por defecto y servicio de la shell" "Default apps and shell service")" default_apps
   run_step "$(t "Fuente del sistema (JetBrainsMono Nerd Font)" "System font (JetBrainsMono Nerd Font)")" system_font
-  run_step "$(t "Terminal: kitty, fastfetch y starship" "Terminal: kitty, fastfetch and starship")" terminal
+  run_step "$(t "Terminal: foot, Neovim, fastfetch y starship" "Terminal: foot, Neovim, fastfetch and starship")" terminal
   if $WANT_GREETER; then run_step "$(t "OKARU Greeter con greetd" "OKARU Greeter with greetd")" greeter; fi
   finish
 }

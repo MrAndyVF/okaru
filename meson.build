@@ -1742,6 +1742,11 @@ if build_tests
     args: ['tests/template_undo_signal_test.sh', meson.current_source_dir() / 'assets/templates'],
     workdir: meson.current_source_dir(),
   )
+  test('font_sync_foot',
+    bash_program,
+    args: ['tests/font_sync_foot_test.sh', meson.current_source_dir() / 'assets/scripts/font-sync.sh'],
+    workdir: meson.current_source_dir(),
+  )
   test('compositor_template_config',
     bash_program,
     args: ['tests/compositor_template_config_test.sh', meson.current_source_dir() / 'assets/templates'],
