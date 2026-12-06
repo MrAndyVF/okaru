@@ -47,7 +47,6 @@ polkit_agent          = false           # register OKARU's native polkit authent
 password_style        = "default"       # default | random
 readline_shortcuts    = false           # readline-style shortcuts in every text field
 avatar_path           = "~/Pictures/avatar.png"
-settings_show_advanced = true           # show advanced settings by default in Settings
 settings_window_translucent = false     # translucent Settings window background
 show_location         = true            # show weather location text in shell UI
 launch_apps_as_systemd_services = false # launch apps as transient systemd services (needs OKARU to be a user unit)
@@ -194,7 +193,6 @@ Notes:
 
 - `readline_shortcuts`: when `true`, every text field (launcher, Settings, polkit, lock screen, and others) uses readline-style shortcuts; see [Text editing shortcuts](/okaru/launcher/#text-editing-shortcuts). `Ctrl+A` then moves the caret to the start instead of selecting all, and `Ctrl+U` deletes back to the start instead of clearing the field. Configure under **Settings → Shell → General**.
 
-- `settings_show_advanced`: when `true`, Settings opens with advanced entries visible.
 
 
 - `settings_window_translucent`: when `true`, the Settings window background is drawn translucent. Compositor blur or other effects can be applied via compositor window rules.
@@ -556,14 +554,13 @@ When an override is set, OKARU runs that command for the built-in suspend/reboot
 
 The opt-in `reboot_uefi` action always runs `systemctl reboot --firmware-setup` and has no `[shell.session.power]` override. It requires systemd and a UEFI boot; otherwise OKARU logs an error and skips the `rebooting` hook. It is not synced to the greeter, which has its own firmware-setup button.
 
-Configure under **`[shell.session]`** in TOML, or use **Settings → Power → Session panel**: entries, reorder, and **Show** are listed inline; use the **settings** (cog) control on a row for behavior, label, command, icon, shortcut, and style. **Add action** appends a custom-command entry by default. The default five actions are assigned keyboard shortcuts **1**–**5**; every action is confirmed by holding its button, its key, or **Enter** for 300 ms (the button fills while held; releasing early shows a hint). **Grid Layout** and its **Columns** stepper control how the buttons are arranged; with grid off, the panel fits the actions on one row (wrapping to a second row past five). Arrow keys follow the resulting rows and columns.
+Configure under **`[shell.session]`** in TOML, or use **Settings → Power → Session panel**: entries, reorder, and **Show** are listed inline; use the **settings** (cog) control on a row for behavior, label, command, icon, shortcut, and style. **Add action** appends a custom-command entry by default. The default five actions are assigned keyboard shortcuts **1**–**5**; every action is confirmed by holding its button, its key, or **Enter** for 300 ms (the button fills while held; releasing early shows a hint). The buttons are always laid out as a grid; the **Columns** stepper sets how many go in each row. Arrow keys follow the resulting rows and columns.
 
 Panel-level settings under `[shell.session]`:
 
 | Field            | Type   | Default | Description                                                                                                             |
 | ---------------- | ------ | ------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `grid`           | bool   | `false` | When `true`, lays the session actions out over multiple rows of `grid_columns` instead of fitting them on a single row. |
-| `grid_columns`   | number | `3`     | Actions per row when `grid` is `true` (1-5). Ignored when `grid` is `false`.                                            |
+| `grid_columns`   | number | `3`     | Actions per row in the session grid (1-5).                                                                              |
 | `show_shortcuts` | bool   | `true`  | When `true`, shows the keyboard shortcut for each session action at the top right corner.                               |
 
 Each entry in the `[[shell.session.actions]]` array takes:
@@ -583,7 +580,6 @@ Omitting `[[shell.session.actions]]` entirely keeps the default five actions. To
 
 ```toml
 [shell.session]
-grid = false
 grid_columns = 3
 actions = []
 

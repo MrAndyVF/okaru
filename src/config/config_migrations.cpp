@@ -1049,10 +1049,31 @@ namespace okaru::config {
       }
     }
 
-    // OKARU: opciones que ya son parte fija del diseño (p. ej. la ✕ de cerrar siempre está): sobran.
+    // OKARU: opciones que ya son parte fija del diseño (la ✕ de cerrar siempre está, el menú de sesión
+    // siempre es un grid) o que ningún código leía: sobran.
     void migrateRedundantOptionsSidecar(toml::table& root, schema::Diagnostics& /*diag*/) {
       if (auto* shell = root["shell"].as_table(); shell != nullptr) {
         shell->erase("show_close_buttons");
+        shell->erase("settings_show_advanced");
+      }
+      if (auto* session = root["shell"]["session"].as_table(); session != nullptr) {
+        session->erase("grid");
+      }
+      if (auto* bars = root["bar"].as_table(); bars != nullptr) {
+        for (auto& [name, node] : *bars) {
+          auto* bar = node.as_table();
+          if (bar == nullptr) {
+            continue;
+          }
+          bar->erase("panel_overlap");
+          if (auto* monitors = (*bar)["monitor"].as_table(); monitors != nullptr) {
+            for (auto& [monitorName, monitorNode] : *monitors) {
+              if (auto* monitor = monitorNode.as_table(); monitor != nullptr) {
+                monitor->erase("panel_overlap");
+              }
+            }
+          }
+        }
       }
     }
 
@@ -1423,7 +1444,8 @@ namespace okaru::config {
         },
         {
             .toVersion = kOkaruRedundantOptionsMigrationVersion,
-            .summary = "shell: drop options that are now fixed by design (show_close_buttons)",
+            .summary = "drop options fixed by design or never read (show_close_buttons, session grid, "
+                       "settings_show_advanced, bar panel_overlap)",
             .apply = migrateRedundantOptionsSidecar,
         },
     };

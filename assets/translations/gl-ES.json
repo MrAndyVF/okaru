@@ -1371,10 +1371,6 @@
           "label": "Paleta da comunidade",
           "search-placeholder": "Buscar paletas..."
         },
-        "corner-roundness": {
-          "description": "Escala o radio dos cantos nos contedores e controis da interface da shell",
-          "label": "Redondez dos cantos"
-        },
         "custom-palette": {
           "description": "Escolle unha paleta de ~/.config/okaru/palettes/",
           "label": "Paleta personalizada",
@@ -1440,92 +1436,16 @@
         "background-opacity": {
           "description": "Opacidade do fondo da barra"
         },
-        "border": {
-          "description": "Rol de cor do contorno da barra; tamén se admiten cores hexadecimais fixas",
-          "label": "Bordo"
-        },
-        "border-width": {
-          "description": "Largura do contorno interior da barra",
-          "label": "Largura do bordo"
-        },
         "center-widgets": {
           "description": "Widgets no centro da barra",
           "label": "Widgets centrais"
-        },
-        "concave-edge-corners": {
-          "description": "Esculpe entallas cóncavas en dous cantos da barra (require que a marxe do bordo sexa 0); coa marxe dos extremos en 0, escúlpense os cantos do bordo interior da barra; noutro caso, escúlpense os cantos que tocan o bordo da pantalla",
-          "label": "Cantos cóncavos no bordo"
-        },
-        "contact-shadow": {
-          "description": "Gradiente escuro entre un panel anexado e a barra para suxerir profundidade na unión"
-        },
-        "content-padding": {
-          "description": "Recheo dentro da área de contido da barra",
-          "label": "Recheo do contido"
-        },
-        "content-scale": {
-          "description": "Factor de escala do contido da barra",
-          "label": "Escala do contido"
-        },
-        "corner-bottom-left": {
-          "description": "Radio do canto inferior esquerdo da barra; os valores negativos tallan un canto cóncavo cando este canto mira cara fóra do bordo da pantalla"
-        },
-        "corner-bottom-right": {
-          "description": "Radio do canto inferior dereito da barra; os valores negativos tallan un canto cóncavo cando este canto mira cara fóra do bordo da pantalla"
-        },
-        "corner-radius": {
-          "description": "Radio dos cantos da barra"
-        },
-        "corner-top-left": {
-          "description": "Radio do canto superior esquerdo da barra; os valores negativos tallan un canto cóncavo cando este canto mira cara fóra do bordo da pantalla"
-        },
-        "corner-top-right": {
-          "description": "Radio do canto superior dereito da barra; os valores negativos tallan un canto cóncavo cando este canto mira cara fóra do bordo da pantalla"
-        },
-        "edge-margin": {
-          "description": "Espazo entre a barra e o bordo da pantalla no que está colocada. Pon 0 px para pegala a ese bordo."
-        },
-        "enabled": {
-          "description": "Mostra ou oculta esta barra"
         },
         "end-widgets": {
           "description": "Widgets no lado final (dereita/abaixo) da barra",
           "label": "Widgets finais"
         },
-        "ends-margin": {
-          "description": "Acurta a barra polos dous extremos ao longo da súa lonxitude. Pon 0 px para unha barra de largura ou altura completa."
-        },
-        "font-family": {
-          "description": "Tipo de letra dos widgets desta barra; déixao baleiro para herdar a fonte global. A Familia tipográfica por widget substitúe isto.",
-          "label": "Familia tipográfica"
-        },
-        "font-weight": {
-          "description": "Peso predeterminado das etiquetas dos widgets nesta barra.",
-          "label": "Peso da fonte"
-        },
-        "hover-highlight": {
-          "description": "Tingue suavemente o widget baixo o punteiro do rato coa súa propia cor de primeiro plano",
-          "label": "Resaltado ao pasar por riba"
-        },
-        "layer": {
-          "description": "Usa Overlay para mostrar a barra por enriba das aplicacións a pantalla completa. Os paneis anexados seguen a barra.",
-          "label": "Capa de Wayland"
-        },
-        "opposite-edge-margin": {
-          "description": "Espazo reservado adicional no lado interior da barra, afastado do bordo da pantalla; úsao cando as xanelas maximizadas ignoren as reservas de espazo"
-        },
-        "panel-overlap": {
-          "description": "Píxeles que un panel anexado se superpón ao bordo da barra para ocultar a unión (axústao se ves unha liña ou un oco)",
-          "label": "Superposición do panel"
-        },
-        "position": {
-          "description": "Bordo da pantalla no que se coloca a barra"
-        },
         "reserve-space": {
           "description": "Aparta as xanelas do bordo da barra"
-        },
-        "shadow": {
-          "description": "Proxecta a sombra global da superficie desde a barra"
         },
         "show-on-workspace-switch": {
           "description": "Mostra brevemente a barra cando cambia o espazo de traballo activo",
@@ -1534,22 +1454,6 @@
         "start-widgets": {
           "description": "Widgets no lado inicial (esquerda/arriba) da barra",
           "label": "Widgets iniciais"
-        },
-        "thickness": {
-          "description": "Grosor da barra en píxeles",
-          "label": "Grosor"
-        },
-        "widget-color": {
-          "description": "Rol de cor predeterminado das iconas e etiquetas dos widgets nesta barra; tamén se admiten cores hexadecimais fixas",
-          "label": "Cor dos widgets"
-        },
-        "widget-icon-color": {
-          "description": "Substitúe a cor dos widgets para as iconas nesta barra; tamén se admiten cores hexadecimais fixas",
-          "label": "Cor das iconas dos widgets"
-        },
-        "widget-spacing": {
-          "description": "Espazo entre os widgets da barra",
-          "label": "Espazado dos widgets"
         }
       },
       "desktop": {
@@ -1978,10 +1882,6 @@
           "description": "Dá prioridade ás aplicacións usadas con frecuencia e mostra un filtro de categoría Usadas recentemente",
           "label": "Ordenar por uso"
         },
-        "open-near-click-clipboard": {
-          "description": "Coloca o panel do portapapeis preto do clic na barra en vez de centralo ao longo da barra",
-          "label": "Abrir preto do clic"
-        },
         "open-near-click-control-center": {
           "description": "Coloca o panel do Centro de control preto do clic na barra en vez de centralo ao longo da barra",
           "label": "Abrir preto do clic"
@@ -1989,14 +1889,6 @@
         "open-near-click-launcher": {
           "description": "Coloca o panel do Launcher preto do clic na barra en vez de centralo ao longo da barra",
           "label": "Abrir preto do clic"
-        },
-        "open-near-click-session": {
-          "description": "Coloca o panel do menú de sesión preto do clic na barra en vez de centralo ao longo da barra",
-          "label": "Abrir preto do clic"
-        },
-        "placement-clipboard": {
-          "description": "Escolle se o portapapeis se anexa á barra ou flota nunha posición da pantalla escollida",
-          "label": "Colocación"
         },
         "placement-control-center": {
           "description": "Escolle se o Centro de control se anexa á barra ou flota nunha posición da pantalla escollida",
@@ -2006,32 +1898,12 @@
           "description": "Escolle se o Launcher se anexa á barra ou flota nunha posición da pantalla escollida",
           "label": "Colocación"
         },
-        "placement-polkit": {
-          "description": "Escolle se a solicitude de polkit se anexa á barra ou flota nunha posición da pantalla escollida",
-          "label": "Colocación"
-        },
-        "placement-session": {
-          "description": "Escolle se o menú de sesión se anexa á barra ou flota nunha posición da pantalla escollida",
-          "label": "Colocación"
-        },
-        "position-clipboard": {
-          "description": "Onde flota o portapapeis na pantalla; Seguir a barra manteno preto da barra",
-          "label": "Posición"
-        },
         "position-control-center": {
           "description": "Onde flota o Centro de control na pantalla; Seguir a barra manteno preto da barra",
           "label": "Posición"
         },
         "position-launcher": {
           "description": "Onde flota o Launcher na pantalla; Seguir a barra manteno preto da barra",
-          "label": "Posición"
-        },
-        "position-polkit": {
-          "description": "Onde flota a solicitude de polkit na pantalla; Seguir a barra mantena preto da barra",
-          "label": "Posición"
-        },
-        "position-session": {
-          "description": "Onde flota o menú de sesión na pantalla; Seguir a barra manteno preto da barra",
           "label": "Posición"
         },
         "shadow": {
@@ -2046,10 +1918,6 @@
         "session-actions": {
           "description": "Entradas do menú de enerxía, orde, comandos personalizados e iconas",
           "label": "Entradas"
-        },
-        "session-grid": {
-          "description": "Mostra as accións do panel de sesión nunha disposición en grade",
-          "label": "Disposición en grade"
         },
         "session-grid-columns": {
           "description": "Número de columnas para a disposición en grade",
@@ -2222,9 +2090,6 @@
         "background-opacity": {
           "label": "Opacidade do fondo"
         },
-        "contact-shadow": {
-          "label": "Sombra de contacto"
-        },
         "corner-bottom-left": {
           "label": "Radio inferior esquerdo"
         },
@@ -2254,9 +2119,6 @@
         },
         "main-axis-padding": {
           "label": "Recheo do eixo principal"
-        },
-        "opposite-edge-margin": {
-          "label": "Marxe do bordo oposto"
         },
         "position": {
           "label": "Posición"

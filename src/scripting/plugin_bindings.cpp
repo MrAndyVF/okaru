@@ -87,18 +87,6 @@ namespace {
     return out;
   }
 
-  std::optional<std::string> tableStringField(lua_State* L, int tableIndex, const char* key) {
-    lua_getfield(L, tableIndex, key);
-    std::optional<std::string> out;
-    if (lua_isstring(L, -1)) {
-      size_t len = 0;
-      const char* value = lua_tolstring(L, -1, &len);
-      out = std::string(value, len);
-    }
-    lua_pop(L, 1);
-    return out;
-  }
-
   std::string tableOptionalStringIndex(lua_State* L, int tableIndex, int rawIndex) {
     lua_rawgeti(L, tableIndex, rawIndex);
     std::string out;

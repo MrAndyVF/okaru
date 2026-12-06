@@ -96,7 +96,6 @@ struct BarMonitorOverride {
   std::optional<std::int32_t> widgetSpacing;      // gap between widgets within a section
   std::optional<bool> shadow;                     // use the global shell shadow on this bar
   std::optional<bool> contactShadow;              // dark gradient between attached panel and bar
-  std::optional<std::int32_t> panelOverlap;       // logical px the attached panel overlaps the bar edge (seam tuning)
   std::optional<float> capsuleThickness;          // capsule cross-size as a fraction of bar thickness
   std::optional<std::string> fontFamily;          // unset = inherit shell.font_family
   std::optional<float> scale;
@@ -175,7 +174,6 @@ struct BarConfig {
   // Logical px the attached panel overlaps the bar edge so their seam is hidden. The ideal value depends on the
   // compositor and the output's fractional scale (physical-pixel rounding), so it is exposed for per-bar/per-monitor
   // tuning. Negative values pull the panel away from the bar.
-  std::int32_t panelOverlap = 1;
   float capsuleThickness = 0.76F; // capsule cross-size as a fraction of bar thickness
   float scale = 1.0F;             // content scale multiplier for glyphs and text
   float fontScale = 1.0F;         // font scale multiplier, independent of content scale
@@ -255,9 +253,7 @@ struct SessionPanelActionConfig {
 
 struct ShellSessionConfig {
   std::vector<SessionPanelActionConfig> actions;
-  // Lay the session panel actions out over multiple rows of `gridColumns` instead of
-  // fitting them on a single row.
-  bool grid = false;
+  // OKARU: the session panel is always a grid of `gridColumns` columns.
   std::int32_t gridColumns = 3;
   bool showShortcuts = true;
   // Optional overrides for built-in session power commands. Empty = auto-detect at runtime.
@@ -1260,7 +1256,6 @@ struct ShellConfig {
   bool readlineShortcuts = false;
   AnimationConfig animation;
   std::string avatarPath;
-  bool settingsShowAdvanced = true;
   bool settingsWindowTranslucent = false;
   bool showLocation = true;
   bool appIconColorize = false;

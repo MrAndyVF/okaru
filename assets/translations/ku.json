@@ -932,20 +932,6 @@
           "label": "Pîvana NB"
         }
       },
-      "bar": {
-        "border": {
-          "label": "Sînor"
-        },
-        "thickness": {
-          "label": "Qalindî"
-        },
-        "widget-color": {
-          "label": "Rengê sepanokê"
-        },
-        "widget-icon-color": {
-          "label": "Rengê îkona sepanokê"
-        }
-      },
       "desktop": {
         "hot-corners-bottom-right-command": {
           "label": "Ferman"

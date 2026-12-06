@@ -1528,10 +1528,6 @@
           "label": "Topluluk Paleti",
           "search-placeholder": "Paletlerde ara..."
         },
-        "corner-roundness": {
-          "description": "Kullanıcı arayüzündeki kutuların ve kontrollerin köşe kavislerini ayarla",
-          "label": "Köşe Yuvarlaklığı"
-        },
         "custom-palette": {
           "description": "~/.config/okaru/palettes/ klasöründen özel bir palet seç",
           "label": "Özel Palet",
@@ -1609,95 +1605,19 @@
         "background-opacity": {
           "description": "Çubuğun arka plan şeffaflığı"
         },
-        "border": {
-          "description": "Çubuk kenarlığı için renk rolü; sabit hex renkleri de desteklenir",
-          "label": "Kenarlık"
-        },
-        "border-width": {
-          "description": "Çubuğun içe doğru kenarlık kalınlığı",
-          "label": "Kenarlık Kalınlığı"
-        },
         "center-widgets": {
           "description": "Çubuğun ortasındaki araçlar",
           "label": "Orta Araçlar"
         },
-        "concave-edge-corners": {
-          "description": "Çubuğun iki köşesine içbükey çentikler açar (Kenar Boşluğunun 0 olmasını gerektirir); Uç Boşlukları 0 olduğunda çubuğun iç kenarındaki köşeler oyulur, aksi takdirde ekran kenarına dokunan köşeler oyulur",
-          "label": "İçbükey Kenar Köşeleri"
-        },
-        "contact-shadow": {
-          "description": "Derinlik hissi vermek için çubuğa iliştirilmiş panel ile çubuk arasındaki koyu geçiş"
-        },
-        "content-padding": {
-          "description": "Çubuk içerik alanının iç boşluğu",
-          "label": "İçerik Boşluğu"
-        },
-        "content-scale": {
-          "description": "Çubuk içeriği için ölçek çarpanı",
-          "label": "İçerik Ölçeği"
-        },
-        "corner-bottom-left": {
-          "description": "Çubuk için sol alt köşe kavisi"
-        },
-        "corner-bottom-right": {
-          "description": "Çubuk için sağ alt köşe kavisi"
-        },
-        "corner-radius": {
-          "description": "Çubuğun köşe kavisi"
-        },
-        "corner-top-left": {
-          "description": "Çubuk için sol üst köşe kavisi"
-        },
-        "corner-top-right": {
-          "description": "Çubuk için sağ üst köşe kavisi"
-        },
         "dead-zone-action": {
           "description": "Çubuğun hiçbir araç bulunmayan kısımlarında çalıştırılacak eylem"
-        },
-        "edge-margin": {
-          "description": "Çubuk ile üzerinde bulunduğu ekran kenarı arasındaki boşluk; o kenara sıfır oturması için 0 piksel yapın"
-        },
-        "enabled": {
-          "description": "Bu çubuğu göster veya gizle"
         },
         "end-widgets": {
           "description": "Çubuğun sonundaki (sağ/alt) araçlar",
           "label": "Son Araçlar"
         },
-        "ends-margin": {
-          "description": "Çubuğu uzunluğu boyunca her iki ucundan kısaltır; tam genişlik veya tam yükseklik için 0 piksel yapın"
-        },
-        "font-family": {
-          "description": "Bu çubuğun araçları için yazı tipi ailesi; genel yazı tipini devralmak için boş bırakın (araçlara özel 'Yazı Tipi Ailesi' ayarı bunu ezer)",
-          "label": "Yazı Tipi Ailesi"
-        },
-        "font-weight": {
-          "description": "Bu çubuktaki araç yazıları için varsayılan kalınlık.",
-          "label": "Yazı Kalınlığı"
-        },
-        "hover-highlight": {
-          "description": "Fareyle üzerine gelinen aracı kendi ön plan rengiyle hafifçe renklendir",
-          "label": "Üzerine Gelme Vurgusu"
-        },
-        "layer": {
-          "description": "Çubuğu tam ekran uygulamaların üzerinde göstermek için Arayüz Katmanını kullanın; iliştirilmiş paneller çubuğu takip eder",
-          "label": "Wayland Katmanı"
-        },
-        "opposite-edge-margin": {
-          "description": "Çubuğun ekran kenarından uzak, iç kısmında fazladan ayrılmış boşluk; büyütülmüş pencereler sınırları yok saydığında kullanın"
-        },
-        "panel-overlap": {
-          "description": "İliştirilmiş bir panelin birleşim yerini gizlemek için çubuk kenarının üzerine bineceği piksel miktarı (çizgi veya boşluk görüyorsanız ayarlayın)",
-          "label": "Panel Örtüşmesi"
-        },
-        "position": {
-          "description": "Çubuğun ekranın hangi kenarında duracağı"
-        },
         "reserve-space": {
           "description": "Pencereleri çubuk kenarından uzağa it"
-        },
-        "shadow": {
-          "description": "Genel yüzey gölgesini çubuktan düşür"
         },
         "show-on-workspace-switch": {
           "description": "Aktif çalışma alanı değiştiğinde çubuğu kısa süreliğine göster",
@@ -1706,22 +1626,6 @@
         "start-widgets": {
           "description": "Çubuğun başındaki (sol/üst) araçlar",
           "label": "Baş Araçlar"
-        },
-        "thickness": {
-          "description": "Piksel cinsinden çubuk kalınlığı",
-          "label": "Kalınlık"
-        },
-        "widget-color": {
-          "description": "Bu çubuktaki araçlar için varsayılan simge ve yazı renk rolü; sabit hex renkleri de desteklenir",
-          "label": "Araç Rengi"
-        },
-        "widget-icon-color": {
-          "description": "Bu çubuktaki simgeler için araç rengini ezer; sabit hex renkleri de desteklenir",
-          "label": "Araç Simge Rengi"
-        },
-        "widget-spacing": {
-          "description": "Çubuktaki araçlar arasındaki boşluk",
-          "label": "Araç Boşluğu"
         }
       },
       "desktop": {
@@ -2262,10 +2166,6 @@
           "description": "Her bir başlat ve pano listesi elemanına yuvarlak bir arka plan çiz",
           "label": "Liste Öğesi Arka Planı"
         },
-        "open-near-click-clipboard": {
-          "description": "Çubuk bileşenine tıklayarak açıldığında panonun nerede konumlandırılacağı",
-          "label": "Çubuk Boyunca"
-        },
         "open-near-click-control-center": {
           "description": "Çubuk bileşenine tıklayarak açıldığında kontrol merkezinin nerede konumlandırılacağı",
           "label": "Çubuk Boyunca"
@@ -2274,17 +2174,9 @@
           "description": "Çubuk bileşenine tıklayarak açıldığında başlatın nerede konumlandırılacağı",
           "label": "Çubuk Boyunca"
         },
-        "open-near-click-session": {
-          "description": "Çubuk bileşenine tıklayarak açıldığında oturum panelinin nerede konumlandırılacağı",
-          "label": "Çubuk Boyunca"
-        },
         "panel-anchor-bar": {
           "description": "Panellerin açıldığında tutunacağı çubuk; paneli açan aracı, kısayolu veya rıhtımı takip etmesi için boş bırakın",
           "label": "Çapalanan Çubuk"
-        },
-        "placement-clipboard": {
-          "description": "Panonun çubuğa mı tutunacağını, yoksa ekranda seçilen konumda mı yer alacağını seçin",
-          "label": "Yerleşim"
         },
         "placement-control-center": {
           "description": "Kontrol Merkezinin çubuğa mı tutunacağını, yoksa ekranda seçilen konumda mı yer alacağını seçin",
@@ -2294,32 +2186,12 @@
           "description": "Başlatın çubuğa mı tutunacağını, yoksa ekranda seçilen konumda mı yer alacağını seçin",
           "label": "Yerleşim"
         },
-        "placement-polkit": {
-          "description": "Polkit doğrulamasının çubuğa mı tutunacağını, yoksa ekranda seçilen konumda mı yer alacağını seçin",
-          "label": "Yerleşim"
-        },
-        "placement-session": {
-          "description": "Oturum panelinin çubuğa mı tutunacağını, yoksa ekranda seçilen konumda mı yer alacağını seçin",
-          "label": "Yerleşim"
-        },
-        "position-clipboard": {
-          "description": "Panonun nerede açılacağı; Çubuğu Takip Et, çubuğa yakın olmasını sağlar",
-          "label": "Konum"
-        },
         "position-control-center": {
           "description": "Kontrol Merkezinin nerede açılacağı; Çubuğu Takip Et, çubuğa yakın olmasını sağlar",
           "label": "Konum"
         },
         "position-launcher": {
           "description": "Başlatın nerede açılacağı; Çubuğu Takip Et, çubuğa yakın olmasını sağlar",
-          "label": "Konum"
-        },
-        "position-polkit": {
-          "description": "Polkit doğrulamasının nerede açılacağı; Çubuğu Takip Et, çubuğa yakın olmasını sağlar",
-          "label": "Konum"
-        },
-        "position-session": {
-          "description": "Oturum panelinin nerede açılacağı; Çubuğu Takip Et, çubuğa yakın olmasını sağlar",
           "label": "Konum"
         },
         "shadow": {
@@ -2334,10 +2206,6 @@
         "session-actions": {
           "description": "Oturum paneli girdileri, sıralama, özel komutlar ve simgeler",
           "label": "Girdiler"
-        },
-        "session-grid": {
-          "description": "Oturum paneli eylemlerini bir ızgara düzeninde göster",
-          "label": "Izgara Düzeni"
         },
         "session-grid-columns": {
           "description": "Izgara düzeni için sütun sayısı",
@@ -2555,9 +2423,6 @@
         "background-opacity": {
           "label": "Arka Plan Şeffaflığı"
         },
-        "contact-shadow": {
-          "label": "Temas Gölgesi"
-        },
         "corner-bottom-left": {
           "label": "Sol Alt Kavis"
         },
@@ -2587,9 +2452,6 @@
         },
         "main-axis-padding": {
           "label": "Ana Eksen Boşluğu"
-        },
-        "opposite-edge-margin": {
-          "label": "Karşı Kenar Mesafesi"
         },
         "position": {
           "label": "Konum"

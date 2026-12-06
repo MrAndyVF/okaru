@@ -1470,10 +1470,6 @@
           "label": "Közösségi paletta",
           "search-placeholder": "Paletták keresése…"
         },
-        "corner-roundness": {
-          "description": "Sarokkerekítés méretezése a felület összes konténerén és vezérlőelemén",
-          "label": "Sarokkerekítés"
-        },
         "custom-palette": {
           "description": "Válassz egy palettát a ~/.config/okaru/palettes/ mappából",
           "label": "Egyéni paletta",
@@ -1551,92 +1547,16 @@
         "background-opacity": {
           "description": "A sáv háttér-átlátszatlansága"
         },
-        "border": {
-          "description": "A sávkeret színköre; fix hexadecimális színek is támogatottak",
-          "label": "Szegély"
-        },
-        "border-width": {
-          "description": "A sáv belső keretszélessége",
-          "label": "Szegélyszélesség"
-        },
         "center-widgets": {
           "description": "Widgetek a sáv közepén",
           "label": "Középső widgetek"
-        },
-        "concave-edge-corners": {
-          "description": "Véss be konkáv bevágásokat a sáv két sarkába (ehhez a szélső margó értékének 0-nak kell lennie). Ha a végmargó értéke 0, akkor a sáv belső szélén lévő sarkok kerülnek bevésésre; ellenkező esetben a képernyő széléhez érintkező sarkok kerülnek bevésésre.",
-          "label": "Konkáv szélek a sarkokban"
-        },
-        "contact-shadow": {
-          "description": "Sötét színátmenet a csatolt panel és a sáv között, amely mélységérzetet kelt az illesztésnél"
-        },
-        "content-padding": {
-          "description": "A sáv tartalomterületének belső margója",
-          "label": "Tartalom belső margója"
-        },
-        "content-scale": {
-          "description": "A sáv tartalmának méretezési tényezője",
-          "label": "Tartalom méretezése"
-        },
-        "corner-bottom-left": {
-          "description": "A sáv bal alsó sarkának sugara"
-        },
-        "corner-bottom-right": {
-          "description": "A sáv jobb alsó sarkának sugara"
-        },
-        "corner-radius": {
-          "description": "Sáv kerekítési sugara"
-        },
-        "corner-top-left": {
-          "description": "A sáv bal felső sarkának sugara"
-        },
-        "corner-top-right": {
-          "description": "A sáv jobb felső sarkának sugara"
-        },
-        "edge-margin": {
-          "description": "Távolság a legközelebbi képernyőszéltől; a pozitív értékek lebegtetik tőle a sávot"
-        },
-        "enabled": {
-          "description": "Sáv megjelenítése vagy elrejtése"
         },
         "end-widgets": {
           "description": "Widgetek a sáv végén (jobb oldalon/alul)",
           "label": "Záró widgetek"
         },
-        "ends-margin": {
-          "description": "A sáv két végétől mért behúzás a főtengely mentén"
-        },
-        "font-family": {
-          "description": "A sáv widgetjeinek betűtípusa; hagyd üresen a globális betűtípus örökléséhez (az egyes widgetek egyedi betűcsalád-beállításai felülbírálják ezt)",
-          "label": "Betűtípus"
-        },
-        "font-weight": {
-          "description": "A sáv widgetfeliratainak alapértelmezett betűvastagsága.",
-          "label": "Betűvastagság"
-        },
-        "hover-highlight": {
-          "description": "Az egérmutató alatt lévő widgetet halványan színezze be a saját előtérszínével",
-          "label": "Egér allatt megjelenő kiemelés"
-        },
-        "layer": {
-          "description": "Használj Átfedést, hogy a sávot teljes képernyős alkalmazások felett jelenítsd meg. A rögzített panelek követik a sávot.",
-          "label": "Wayland Réteg"
-        },
-        "opposite-edge-margin": {
-          "description": "Extra hely a sáv belső oldalán, a képernyő szélétől távol. Akkor használható, ha a maximális méretre nagyított ablakok figyelmen kívül hagyják a szegélyeket"
-        },
-        "panel-overlap": {
-          "description": "A rögzített Panel ennyi pixellel fedi át a Sáv szélét, hogy elrejtse az illesztést (állítsd, ha vonalat vagy rést látsz)",
-          "label": "Panel átfedés"
-        },
-        "position": {
-          "description": "A sáv melyik képernyőszélen helyezkedik el"
-        },
         "reserve-space": {
           "description": "Eltolja az ablakokat a sáv szélétől"
-        },
-        "shadow": {
-          "description": "A sávból vetíti a globális felületi árnyékot"
         },
         "show-on-workspace-switch": {
           "description": "Az aktív munkaterület megváltozásakor rövid ideig mutassa a sávot",
@@ -1645,22 +1565,6 @@
         "start-widgets": {
           "description": "Widgetek a sáv kezdő (bal/felső) oldalán",
           "label": "Indító Widgetek"
-        },
-        "thickness": {
-          "description": "Sáv vastagsága pixelben",
-          "label": "Vastagság"
-        },
-        "widget-color": {
-          "description": "Az ezen a sávon található widgetek alapértelmezett ikon- és felirat-színe; a fix hexadecimális színek is támogatottak",
-          "label": "Widget színe"
-        },
-        "widget-icon-color": {
-          "description": "Felülírja a sávon található ikonok widget-színét.",
-          "label": "Widgetikonszín"
-        },
-        "widget-spacing": {
-          "description": "Távolság a sáv widgetjei között",
-          "label": "Widgettérköz"
         }
       },
       "desktop": {
@@ -2171,10 +2075,6 @@
           "description": "Rajzoljon egy lekerekített hátteret minden indítóelem és vágólap-listaelem mögé",
           "label": "Listaelem háttér"
         },
-        "open-near-click-clipboard": {
-          "description": "Helyezze el a vágólap-panelt annak a sáv-widgetnek a közelében, amely megnyitotta. A sáv-indító nélküli ablakok középre vannak igazítva",
-          "label": "Sáv mentén"
-        },
         "open-near-click-control-center": {
           "description": "A vezérlőközpontot az azt megnyitó sáv-widget közelében, egyéb esetben pedig középen helyezze el.",
           "label": "Sáv mentén"
@@ -2183,17 +2083,9 @@
           "description": "A indító panelt az azt megnyitó sáv-widget közelében, egyéb esetben pedig középen helyezze el.",
           "label": "Sáv mentén"
         },
-        "open-near-click-session": {
-          "description": "A munkamenet panelt az azt megnyitó sáv-widget közelében, egyéb esetben pedig középen helyezze el.",
-          "label": "Sáv mentén"
-        },
         "panel-anchor-bar": {
           "description": "Melyik sávhoz kapcsolódnak a panelek, ha parancsikonnal vagy a dokkból nyitják meg őket. Ha üresen hagyod, akkor azt a widgetet követik, amelyik megnyitotta őket.",
           "label": "Sáv rögzítése"
-        },
-        "placement-clipboard": {
-          "description": "Válaszd ki, hogy a vágólap a sávhoz legyen rögzítve, vagy a képernyőn egy kiválasztott pozícióban lebegjen",
-          "label": "Elhelyezés"
         },
         "placement-control-center": {
           "description": "Válaszd ki, hogy a Vezérlőközpont a sávhoz legyen rögzítve, vagy a képernyőn egy kiválasztott pozícióban lebegjen",
@@ -2203,32 +2095,12 @@
           "description": "Válaszd ki, hogy az Indító a sávhoz legyen rögzítve, vagy a képernyőn egy kiválasztott pozícióban lebegjen",
           "label": "Elhelyezés"
         },
-        "placement-polkit": {
-          "description": "Válaszd ki, hogy a polkit felugró ablak a sávhoz legyen-e rögzítve, vagy a képernyőn egy megadott pozícióban lebegjen",
-          "label": "Elhelyezés"
-        },
-        "placement-session": {
-          "description": "Válaszd ki, hogy a munkamenet-panel a sávhoz legyen rögzítve, vagy a képernyőn egy kiválasztott pozícióban lebegjen",
-          "label": "Elhelyezés"
-        },
-        "position-clipboard": {
-          "description": "Ha a vágólap a képernyőn szabadon lebeg, a \"Sáv követése\" a sáv közelében tartja",
-          "label": "Pozíció"
-        },
         "position-control-center": {
           "description": "Ha a Vezérlőközpont a képernyőn szabadon lebeg, a \"Sáv követése\" a sáv közelében tartja",
           "label": "Pozíció"
         },
         "position-launcher": {
           "description": "Ha az Indító a képernyőn szabadon lebeg, a \"Sáv követése\" a sáv közelében tartja",
-          "label": "Pozíció"
-        },
-        "position-polkit": {
-          "description": "Ha a polkit-felugró ablak a képernyőn szabadon lebeg, a \"Sáv követése\" a sáv közelében tartja",
-          "label": "Pozíció"
-        },
-        "position-session": {
-          "description": "Ha a munkamenetpanel a képernyőn szabadon lebeg, a \"Sáv követése\" a sáv közelében tartja",
           "label": "Pozíció"
         },
         "shadow": {
@@ -2243,10 +2115,6 @@
         "session-actions": {
           "description": "Munkamenet-panelek bejegyzései, sorrendje, egyéni parancsai és ikonjai",
           "label": "Bejegyzések"
-        },
-        "session-grid": {
-          "description": "A munkamenet-panel műveleteinek rácsos elrendezésben történő megjelenítése",
-          "label": "Rácsos elrendezés"
         },
         "session-grid-columns": {
           "description": "A rácsos elrendezés oszlopainak száma",
@@ -2462,9 +2330,6 @@
         "background-opacity": {
           "label": "Háttér átlátszatlansága"
         },
-        "contact-shadow": {
-          "label": "Érintkezési árnyék"
-        },
         "corner-bottom-left": {
           "label": "Bal alsó sugár"
         },
@@ -2494,9 +2359,6 @@
         },
         "main-axis-padding": {
           "label": "Fő tengely kitöltés"
-        },
-        "opposite-edge-margin": {
-          "label": "A szemközti szél margója"
         },
         "position": {
           "label": "Pozíció"

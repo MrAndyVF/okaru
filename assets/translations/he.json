@@ -1518,10 +1518,6 @@
           "label": "פלטת קהילה",
           "search-placeholder": "חיפוש פלטות…"
         },
-        "corner-roundness": {
-          "description": "קנה מידה לרדיוס הפינות בכל רכיבי הממשק של המעטפת",
-          "label": "עיגול פינות"
-        },
         "custom-palette": {
           "description": "בחר פלטה מ-~/.config/okaru/palettes/",
           "label": "פלטת צבעים מותאמת אישית",
@@ -1599,99 +1595,19 @@
         "background-opacity": {
           "description": "אטימות הרקע של הסרגל"
         },
-        "border": {
-          "description": "תפקיד צבע עבור קו המתאר של הסרגל; ישנה תמיכה גם בצבעי hex קבועים",
-          "label": "מסגרת"
-        },
-        "border-width": {
-          "description": "עובי קו המתאר הפנימי של הסרגל",
-          "label": "רוחב מסגרת"
-        },
         "center-widgets": {
           "description": "וידג'טים במרכז הסרגל",
           "label": "וידג'טים מרכזיים"
         },
-        "concave-edge-corners": {
-          "description": "חריטת שקעים קעורים בשתיים מפינות הסרגל (דורש ש־Edge Margin יהיה 0); כאשר Ends Margin הוא 0, הפינות בקצה הפנימי של הסרגל נחרטות, אחרת הפינות הנוגעות בקצה המסך נחרטות",
-          "label": "פינות קצה קעורות"
-        },
-        "contact-shadow": {
-          "description": "מעבר צבע כהה בין חלונית צמודה לסרגל ליצירת תחושת עומק בקו החיבור"
-        },
-        "content-padding": {
-          "description": "ריפוד באזור התוכן של הסרגל",
-          "label": "ריפוד תוכן"
-        },
-        "content-scale": {
-          "description": "מקדם קנה מידה לתוכן הסרגל",
-          "label": "קנה מידת תוכן"
-        },
-        "corner-bottom-left": {
-          "description": "רדיוס הפינה השמאלית התחתונה של הסרגל"
-        },
-        "corner-bottom-right": {
-          "description": "רדיוס פינה ימנית תחתונה לסרגל"
-        },
-        "corner-radius": {
-          "description": "רדיוס פינות הסרגל"
-        },
-        "corner-top-left": {
-          "description": "רדיוס פינה שמאלית עליונה לסרגל"
-        },
-        "corner-top-right": {
-          "description": "רדיוס פינה ימנית עליונה לסרגל"
-        },
         "dead-zone-action": {
           "description": "פעולה שתרוץ על אזורים ריקים בסרגל"
-        },
-        "edge-margin": {
-          "description": "הרווח בין הסרגל לקצה המסך שאליו הוא צמוד; הגדר ל־0 פיקסלים כדי שיישב צמוד לקצה"
-        },
-        "enabled": {
-          "description": "הצג או הסתר את הסרגל הזה"
         },
         "end-widgets": {
           "description": "וידג'טים בצד הסיום (ימין/תחתון) של הסרגל",
           "label": "וידג'טים בסוף"
         },
-        "ends-margin": {
-          "description": "מקצר את הפס משני צדדיו לאורכו; הגדר ל-0 px לקבלת פס ברוחב מלא או בגובה מלא"
-        },
-        "font-family": {
-          "description": "גופן עבור הווידג'טים של סרגל זה; השאר ריק כדי לרשת את הגופן הכללי (הגדרת Font Family פר-ווידג'ט גוברת על הגדרה זו)",
-          "label": "משפחת גופן"
-        },
-        "font-scale": {
-          "description": "מקדם גודל לטקסט בכל הווידג'טים בסרגל זה; הגדרת font_scale לכל וידג'ט מוכפלת בערך זה",
-          "label": "קנה מידת גופן"
-        },
-        "font-weight": {
-          "description": "משקל ברירת מחדל לתוויות הווידג'טים בסרגל הזה.",
-          "label": "משקל גופן"
-        },
-        "hover-highlight": {
-          "description": "צובע בעדינות את הווידג'ט תחת סמן העכבר בצבע החזית שלו",
-          "label": "הדגשה בריחוף"
-        },
-        "layer": {
-          "description": "השתמש ב-Overlay להצגת הסרגל מעל יישומים במסך מלא; חלוניות מוצמדות עוקבות אחר הסרגל",
-          "label": "שכבת Wayland"
-        },
-        "opposite-edge-margin": {
-          "description": "שטח שמור נוסף בצד הפנימי של הסרגל, הרחק מקצה המסך; יש להשתמש כאשר חלונות מוגדלים מתעלמים מ־struts."
-        },
-        "panel-overlap": {
-          "description": "מספר הפיקסלים שפאנל צמוד חופף את קצה הסרגל כדי להסתיר את קו החיבור (יש לשנות אם רואים קו או רווח)",
-          "label": "חפיפת חלונית"
-        },
-        "position": {
-          "description": "באיזה קצה של המסך הסרגל יוצג"
-        },
         "reserve-space": {
           "description": "דחיית חלונות מקצה הסרגל"
-        },
-        "shadow": {
-          "description": "הטל צל גלובלי מהסרגל"
         },
         "show-on-workspace-switch": {
           "description": "חשיפה קצרה של הסרגל בעת החלפת סביבת עבודה",
@@ -1700,22 +1616,6 @@
         "start-widgets": {
           "description": "וידג'טים בצד ההתחלתי (שמאל/למעלה) של הסרגל",
           "label": "וידג'טים בהתחלה"
-        },
-        "thickness": {
-          "description": "עובי הסרגל בפיקסלים",
-          "label": "עובי"
-        },
-        "widget-color": {
-          "description": "תפקיד צבע ברירת המחדל לסמלים ולתוויות בווידג'טים בסרגל זה; נתמכים גם צבעי hex קבועים",
-          "label": "צבע הוידג'ט"
-        },
-        "widget-icon-color": {
-          "description": "דורס את צבע הווידג'ט עבור הסמלים בסרגל זה; קיימת גם תמיכה בצבעי hex קבועים.",
-          "label": "צבע סמל הווידג'ט"
-        },
-        "widget-spacing": {
-          "description": "מרווח בין ווידג'טים בסרגל",
-          "label": "ריווח וידג'טים"
         }
       },
       "desktop": {
@@ -2260,10 +2160,6 @@
           "description": "צייר רקע מעוגל מאחורי כל פריט ברשימת המשגר ובלוח הגזירים",
           "label": "רקע פריט רשימה"
         },
-        "open-near-click-clipboard": {
-          "description": "היכן יוצג לוח הגזירים בעת פתיחתו על ידי לחיצה על הווידג׳ט שבסרגל",
-          "label": "לאורך הסרגל"
-        },
         "open-near-click-control-center": {
           "description": "היכן יוצב מרכז הבקרה בעת פתיחתו על ידי לחיצה על הווידג'ט בסרגל",
           "label": "לאורך הסרגל"
@@ -2272,17 +2168,9 @@
           "description": "היכן יוצג המשגר בעת פתיחתו על ידי לחיצה על הווידג'ט שבסרגל",
           "label": "לאורך הסרגל"
         },
-        "open-near-click-session": {
-          "description": "היכן יוצב חלון ההפעלה בעת פתיחתו על ידי לחיצה על הווידג'ט שבסרגל",
-          "label": "לאורך הסרגל"
-        },
         "panel-anchor-bar": {
           "description": "הסרגל שאליו לוחות יצמדו בעת פתיחתם; יש להשאיר ריק כדי לעקוב אחר הווידג'ט, קיצור הדרך או ה־dock שפתחו אותם",
           "label": "סרגל עוגן"
-        },
-        "placement-clipboard": {
-          "description": "יש לבחור אם לוח העריכה יוצמד לסרגל או יצוף במיקום נבחר על המסך",
-          "label": "מיקום"
         },
         "placement-control-center": {
           "description": "יש לבחור אם מרכז הבקרה יוצמד לסרגל או יצוף במיקום נבחר על המסך",
@@ -2292,32 +2180,12 @@
           "description": "יש לבחור אם המשגר ייצמד לסרגל או יצוף במיקום נבחר על המסך",
           "label": "מיקום"
         },
-        "placement-polkit": {
-          "description": "יש לבחור אם חלונית ה־polkit תוצמד לסרגל או תצוף במיקום נבחר על המסך",
-          "label": "מיקום"
-        },
-        "placement-session": {
-          "description": "יש לבחור אם חלונית ההפעלה תוצמד לסרגל או תצוף במיקום נבחר על המסך",
-          "label": "מיקום"
-        },
-        "position-clipboard": {
-          "description": "היכן שהלוח צף על המסך; 'עקוב אחר הסרגל' משאיר אותו קרוב לסרגל",
-          "label": "מיקום"
-        },
         "position-control-center": {
           "description": "היכן שמרכז הבקרה צף על המסך; 'עקוב אחר הסרגל' משאיר אותו קרוב לסרגל",
           "label": "מיקום"
         },
         "position-launcher": {
           "description": "היכן שה-Launcher צף על המסך; 'עקוב אחר ה-Bar' משאיר אותו קרוב ל-Bar",
-          "label": "מיקום"
-        },
-        "position-polkit": {
-          "description": "היכן שחלון ה-polkit צף על המסך; 'עקוב אחר הסרגל' משאיר אותו קרוב לסרגל",
-          "label": "מיקום"
-        },
-        "position-session": {
-          "description": "היכן שהפאנל של הסשן צף על המסך; 'עקוב אחרי הבר' משאיר אותו קרוב לבר",
           "label": "מיקום"
         },
         "shadow": {
@@ -2332,10 +2200,6 @@
         "session-actions": {
           "description": "פריטי לוח הפעלה, סדר, פקודות מותאמות אישית וסמלים",
           "label": "רשומות"
-        },
-        "session-grid": {
-          "description": "הצג פעולות פאנל הפעלה בפריסת רשת",
-          "label": "פריסת רשת"
         },
         "session-grid-columns": {
           "description": "מספר העמודות לפריסת הרשת",
@@ -2553,9 +2417,6 @@
         "background-opacity": {
           "label": "אטימות הרקע"
         },
-        "contact-shadow": {
-          "label": "צל מגע"
-        },
         "corner-bottom-left": {
           "label": "רדיוס פינה שמאלית תחתונה"
         },
@@ -2585,9 +2446,6 @@
         },
         "main-axis-padding": {
           "label": "ריווח ציר ראשי"
-        },
-        "opposite-edge-margin": {
-          "label": "שוליים בצד הנגדי"
         },
         "position": {
           "label": "מיקום"

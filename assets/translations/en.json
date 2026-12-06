@@ -3008,10 +3008,6 @@
           "label": "Community Palette",
           "search-placeholder": "Search palettes…"
         },
-        "corner-roundness": {
-          "description": "Scale corner radius across shell UI containers and controls",
-          "label": "Corner Roundness"
-        },
         "custom-palette": {
           "description": "Choose a palette from ~/.config/okaru/palettes/",
           "label": "Custom Palette",
@@ -3114,14 +3110,6 @@
         "background-opacity": {
           "description": "Background opacity of the bar"
         },
-        "border": {
-          "description": "Color role for the bar outline; fixed hex colors are also supported",
-          "label": "Border"
-        },
-        "border-width": {
-          "description": "Inside outline width for the bar",
-          "label": "Border Width"
-        },
         "center-widgets": {
           "description": "Widgets in the center of the bar",
           "label": "Center Widgets"
@@ -3130,36 +3118,6 @@
           "description": "Allow the compositor to blur behind this bar when the background effect protocol is available",
           "label": "Compositor Blur"
         },
-        "concave-edge-corners": {
-          "description": "Carve concave notches into two of the bar's corners (requires Edge Margin to be 0); with Ends Margin at 0, the corners on the bar's inner edge are carved, otherwise the corners touching the screen edge are carved",
-          "label": "Concave Edge Corners"
-        },
-        "contact-shadow": {
-          "description": "Dark gradient between an attached panel and the bar to suggest depth at the seam"
-        },
-        "content-padding": {
-          "description": "Padding inside the bar content area",
-          "label": "Content Padding"
-        },
-        "content-scale": {
-          "description": "Scale factor for bar content",
-          "label": "Content Scale"
-        },
-        "corner-bottom-left": {
-          "description": "Bottom left corner radius for the bar"
-        },
-        "corner-bottom-right": {
-          "description": "Bottom right corner radius for the bar"
-        },
-        "corner-radius": {
-          "description": "Corner radius of the bar"
-        },
-        "corner-top-left": {
-          "description": "Top left corner radius for the bar"
-        },
-        "corner-top-right": {
-          "description": "Top right corner radius for the bar"
-        },
         "dead-zone-action": {
           "description": "Action run on the parts of the bar no widget covers"
         },
@@ -3167,54 +3125,12 @@
           "description": "Let clicks on the parts of the bar no widget covers reach the window below; dead zone actions stop firing",
           "label": "Click Through"
         },
-        "edge-margin": {
-          "description": "Gap between the bar and the screen edge it sits on; set to 0 px to sit flush against that edge"
-        },
-        "enabled": {
-          "description": "Show or hide this bar"
-        },
         "end-widgets": {
           "description": "Widgets on the end (right/bottom) side of the bar",
           "label": "End Widgets"
         },
-        "ends-margin": {
-          "description": "Shortens the bar from both ends along its length; set to 0 px for a full-width or full-height bar"
-        },
-        "font-family": {
-          "description": "Typeface for this bar's widgets; leave empty to inherit the global font (per-widget Font Family overrides this)",
-          "label": "Font Family"
-        },
-        "font-scale": {
-          "description": "Scale factor for text across all widgets on this bar; per-widget font_scale multiplies this",
-          "label": "Font Scale"
-        },
-        "font-weight": {
-          "description": "Default weight for widget labels on this bar.",
-          "label": "Font Weight"
-        },
-        "hover-highlight": {
-          "description": "Softly tint the widget under the mouse pointer with its own foreground color",
-          "label": "Hover Highlight"
-        },
-        "layer": {
-          "description": "Use Overlay to show the bar above fullscreen apps; attached panels follow the bar",
-          "label": "Wayland Layer"
-        },
-        "opposite-edge-margin": {
-          "description": "Extra reserved space on the inward side of the bar, away from the screen edge; use when maximized windows ignore struts"
-        },
-        "panel-overlap": {
-          "description": "Pixels an attached panel overlaps the bar edge to hide the seam (adjust if you see a line or gap)",
-          "label": "Panel Overlap"
-        },
-        "position": {
-          "description": "Which screen edge the bar sits on"
-        },
         "reserve-space": {
           "description": "Push windows away from the bar edge"
-        },
-        "shadow": {
-          "description": "Cast the global surface shadow from the bar"
         },
         "show-on-workspace-switch": {
           "description": "Briefly reveal the bar when the active workspace changes",
@@ -3227,22 +3143,6 @@
         "start-widgets": {
           "description": "Widgets on the start (left/top) side of the bar",
           "label": "Start Widgets"
-        },
-        "thickness": {
-          "description": "Bar thickness in pixels",
-          "label": "Thickness"
-        },
-        "widget-color": {
-          "description": "Default icon and label color role for widgets on this bar; fixed hex colors are also supported",
-          "label": "Widget Color"
-        },
-        "widget-icon-color": {
-          "description": "Overrides the widget color for icons on this bar; fixed hex colors are also supported",
-          "label": "Widget Icon Color"
-        },
-        "widget-spacing": {
-          "description": "Space between bar widgets",
-          "label": "Widget Spacing"
         }
       },
       "desktop": {
@@ -3765,52 +3665,20 @@
           "description": "Draw a rounded background behind each launcher and clipboard list item",
           "label": "List Item Background"
         },
-        "open-near-click-clipboard": {
-          "description": "When opened by clicking its bar widget, open the clipboard next to the widget instead of at its Position",
-          "label": "Open Near Clicked Widget"
-        },
         "open-near-click-control-center": {
           "description": "When opened by clicking its bar widget, open Control Center next to the widget instead of at its Position",
-          "label": "Open Near Clicked Widget"
-        },
-        "open-near-click-session": {
-          "description": "When opened by clicking its bar widget, open the session panel next to the widget instead of at its Position",
           "label": "Open Near Clicked Widget"
         },
         "panel-anchor-bar": {
           "description": "Bar panels attach to when opened; leave empty to follow the widget, shortcut, or dock that opened them",
           "label": "Anchor Bar"
         },
-        "placement-clipboard": {
-          "description": "Choose whether the clipboard attaches to the bar or floats at a chosen screen position",
-          "label": "Placement"
-        },
         "placement-control-center": {
           "description": "Choose whether Control Center attaches to the bar or floats at a chosen screen position",
           "label": "Placement"
         },
-        "placement-polkit": {
-          "description": "Choose whether the polkit prompt attaches to the bar or floats at a chosen screen position",
-          "label": "Placement"
-        },
-        "placement-session": {
-          "description": "Choose whether the session panel attaches to the bar or floats at a chosen screen position",
-          "label": "Placement"
-        },
-        "position-clipboard": {
-          "description": "Floating: where the clipboard sits on screen; Follow Bar keeps it near the bar. Attached: a position along the bar's edge aligns it to that end of the bar",
-          "label": "Position"
-        },
         "position-control-center": {
           "description": "Floating: where Control Center sits on screen; Follow Bar keeps it near the bar. Attached: a position along the bar's edge aligns it to that end of the bar",
-          "label": "Position"
-        },
-        "position-polkit": {
-          "description": "Floating: where the polkit prompt sits on screen; Follow Bar keeps it near the bar. Attached: a position along the bar's edge aligns it to that end of the bar",
-          "label": "Position"
-        },
-        "position-session": {
-          "description": "Floating: where the session panel sits on screen; Follow Bar keeps it near the bar. Attached: a position along the bar's edge aligns it to that end of the bar",
           "label": "Position"
         },
         "shadow": {
@@ -3829,10 +3697,6 @@
         "session-actions": {
           "description": "Session panel entries, order, custom commands, and icons",
           "label": "Entries"
-        },
-        "session-grid": {
-          "description": "Display session panel actions in a grid layout",
-          "label": "Grid Layout"
         },
         "session-grid-columns": {
           "description": "Number of columns for the grid layout",
@@ -4187,9 +4051,6 @@
         "background-opacity": {
           "label": "Background Opacity"
         },
-        "contact-shadow": {
-          "label": "Contact Shadow"
-        },
         "corner-bottom-left": {
           "label": "Bottom Left Radius"
         },
@@ -4219,9 +4080,6 @@
         },
         "main-axis-padding": {
           "label": "Main Axis Padding"
-        },
-        "opposite-edge-margin": {
-          "label": "Opposite Edge Margin"
         },
         "position": {
           "label": "Position"

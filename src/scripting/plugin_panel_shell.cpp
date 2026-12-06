@@ -12,14 +12,6 @@ namespace scripting {
       return std::ranges::any_of(entry.settings, [&](const ManifestField& field) { return field.key == key; });
     }
 
-    ManifestField makePlacementField(std::string_view entryId, std::string_view defaultValue) {
-      ManifestField field;
-      field.key = panelShellSettingKey(entryId, "placement");
-      field.type = ManifestFieldType::Select;
-      field.stringDefault = std::string(defaultValue);
-      return field;
-    }
-
     ManifestField makePositionField(std::string_view entryId, std::string_view defaultValue) {
       ManifestField field;
       field.key = panelShellSettingKey(entryId, "position");
@@ -33,14 +25,6 @@ namespace scripting {
       field.key = panelShellSettingKey(entryId, "layer");
       field.type = ManifestFieldType::Select;
       field.stringDefault = std::string(defaultValue);
-      return field;
-    }
-
-    ManifestField makeOpenNearClickField(std::string_view entryId, bool defaultValue) {
-      ManifestField field;
-      field.key = panelShellSettingKey(entryId, "open_near_click");
-      field.type = ManifestFieldType::Bool;
-      field.boolDefault = defaultValue;
       return field;
     }
 

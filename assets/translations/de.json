@@ -1518,10 +1518,6 @@
           "label": "Community-Palette",
           "search-placeholder": "Paletten suchen…"
         },
-        "corner-roundness": {
-          "description": "Skaliere den Eckenradius in Shell-UI-Containern und Steuerelementen",
-          "label": "Eckenrundung"
-        },
         "custom-palette": {
           "description": "Wähle eine Palette aus ~/.config/okaru/palettes/",
           "label": "Benutzerdefinierte Palette",
@@ -1599,99 +1595,19 @@
         "background-opacity": {
           "description": "Hintergrunddeckkraft der Leiste"
         },
-        "border": {
-          "description": "Farbe des Leistenumrisses; feste Hex-Farben werden ebenfalls unterstützt",
-          "label": "Rahmen"
-        },
-        "border-width": {
-          "description": "Innere Umrissbreite der Leiste",
-          "label": "Rahmenbreite"
-        },
         "center-widgets": {
           "description": "Widgets in der Mitte der Leiste",
           "label": "Mittlere Widgets"
         },
-        "concave-edge-corners": {
-          "description": "Erzeuge konkave Aussparungen in zwei Ecken der Leiste (erfordert einen Randabstand von 0); bei einem Endabstand von 0 werden die Ecken der inneren Leistenkante ausgespart, andernfalls werden die Ecken, die den Bildschirmrand berühren, ausgespart",
-          "label": "Konkave Randecken"
-        },
-        "contact-shadow": {
-          "description": "Dunkler Farbverlauf zwischen einem angedockten Panel und der Leiste, um Tiefe an der Nahtstelle anzudeuten"
-        },
-        "content-padding": {
-          "description": "Innenabstand im Inhaltsbereich der Leiste",
-          "label": "Inhaltsabstand"
-        },
-        "content-scale": {
-          "description": "Skalierungsfaktor für den Leisteninhalt",
-          "label": "Inhaltsskalierung"
-        },
-        "corner-bottom-left": {
-          "description": "Eckenradius unten links für die Leiste"
-        },
-        "corner-bottom-right": {
-          "description": "Eckenradius unten rechts für die Leiste"
-        },
-        "corner-radius": {
-          "description": "Eckenradius der Leiste"
-        },
-        "corner-top-left": {
-          "description": "Eckenradius oben links für die Leiste"
-        },
-        "corner-top-right": {
-          "description": "Eckenradius oben rechts für die Leiste"
-        },
         "dead-zone-action": {
           "description": "Aktion, die auf den Teilen der Leiste ausgeführt wird, auf denen sich kein Widget befindet"
-        },
-        "edge-margin": {
-          "description": "Abstand zwischen der Leiste und dem Bildschirmrand, an dem sie liegt; auf 0 px setzen, um bündig am Rand anzuliegen"
-        },
-        "enabled": {
-          "description": "Zeige diese Leiste an oder blende sie aus"
         },
         "end-widgets": {
           "description": "Widgets am Ende (rechts/unten) der Leiste",
           "label": "End-Widgets"
         },
-        "ends-margin": {
-          "description": "Verkürzt die Leiste an beiden Enden entlang ihrer Länge; auf 0 px setzen für eine volle Breite oder volle Höhe"
-        },
-        "font-family": {
-          "description": "Schriftart für die Widgets dieser Leiste; leer lassen, um die globale Schriftart zu übernehmen (eine widget-spezifische Schriftart überschreibt dies)",
-          "label": "Schriftart"
-        },
-        "font-scale": {
-          "description": "Skalierungsfaktor für Text aller Widgets auf dieser Leiste; wird mit dem font_scale des jeweiligen Widgets multipliziert",
-          "label": "Schriftskalierung"
-        },
-        "font-weight": {
-          "description": "Standard-Schriftstärke für Widget-Beschriftungen auf dieser Leiste",
-          "label": "Schriftstärke"
-        },
-        "hover-highlight": {
-          "description": "Färbe das Widget unter dem Mauszeiger dezent mit seiner eigenen Vordergrundfarbe ein",
-          "label": "Hover-Hervorhebung"
-        },
-        "layer": {
-          "description": "Verwende „Overlay“, um die Leiste über Vollbild-Apps anzuzeigen; angedockte Panels folgen der Leiste",
-          "label": "Wayland-Ebene"
-        },
-        "opposite-edge-margin": {
-          "description": "Zusätzlicher reservierter Platz auf der inneren Seite der Leiste, vom Bildschirmrand entfernt; nützlich, wenn maximierte Fenster Struts ignorieren"
-        },
-        "panel-overlap": {
-          "description": "Pixel, um die ein angedocktes Panel den Leistenrand überlappt, um die Nahtstelle zu verbergen (anpassen, falls du eine Linie oder Lücke siehst)",
-          "label": "Panel-Überlappung"
-        },
-        "position": {
-          "description": "An welchem Bildschirmrand die Leiste sitzt"
-        },
         "reserve-space": {
           "description": "Schiebe Fenster vom Leistenrand weg"
-        },
-        "shadow": {
-          "description": "Aktiviere den globalen Oberflächenschatten für die Leiste"
         },
         "show-on-workspace-switch": {
           "description": "Zeige die Leiste kurz, wenn sich der aktive Arbeitsbereich ändert",
@@ -1700,22 +1616,6 @@
         "start-widgets": {
           "description": "Widgets am Anfang (links/oben) der Leiste",
           "label": "Start-Widgets"
-        },
-        "thickness": {
-          "description": "Leistendicke in Pixeln",
-          "label": "Dicke"
-        },
-        "widget-color": {
-          "description": "Standardfarbe für Icons und Beschriftungen von Widgets auf dieser Leiste; feste Hex-Farben werden ebenfalls unterstützt",
-          "label": "Widget-Farbe"
-        },
-        "widget-icon-color": {
-          "description": "Überschreibt die Widget-Farbe für Icons in dieser Leiste; feste Hex-Farben werden ebenfalls unterstützt",
-          "label": "Widget-Icon-Farbe"
-        },
-        "widget-spacing": {
-          "description": "Abstand zwischen Leisten-Widgets",
-          "label": "Widget-Abstand"
         }
       },
       "desktop": {
@@ -2260,10 +2160,6 @@
           "description": "Zeichne einen abgerundeten Hintergrund hinter jedem Launcher- und Zwischenablage-Listeneintrag",
           "label": "Listeneintrag-Hintergrund"
         },
-        "open-near-click-clipboard": {
-          "description": "Wo die Zwischenablage platziert wird, wenn sie durch Klicken auf das Leisten-Widget geöffnet wird",
-          "label": "An der Leiste"
-        },
         "open-near-click-control-center": {
           "description": "Wo das Kontrollzentrum platziert wird, wenn es durch Klicken auf das Leisten-Widget geöffnet wird",
           "label": "An der Leiste"
@@ -2272,17 +2168,9 @@
           "description": "Wo der Launcher platziert wird, wenn er durch Klicken auf das Leisten-Widget geöffnet wird",
           "label": "An der Leiste"
         },
-        "open-near-click-session": {
-          "description": "Wo das Sitzungsmenü platziert wird, wenn es durch Klicken auf das Leisten-Widget geöffnet wird",
-          "label": "An der Leiste"
-        },
         "panel-anchor-bar": {
           "description": "Leiste, an der Panels angeheftet werden, wenn sie geöffnet werden; leer lassen, um dem Widget, Tastenkürzel oder Dock zu folgen, das sie geöffnet hat",
           "label": "Ankerleiste"
-        },
-        "placement-clipboard": {
-          "description": "Wähle, ob die Zwischenablage an der Leiste angedockt wird oder an einer gewählten Bildschirmposition schwebt",
-          "label": "Platzierung"
         },
         "placement-control-center": {
           "description": "Wähle, ob das Kontrollzentrum an der Leiste angedockt wird oder an einer gewählten Bildschirmposition schwebt",
@@ -2292,32 +2180,12 @@
           "description": "Wähle, ob der Launcher an der Leiste angedockt wird oder an einer gewählten Bildschirmposition schwebt",
           "label": "Platzierung"
         },
-        "placement-polkit": {
-          "description": "Wähle, ob die Polkit-Anfrage an der Leiste angedockt wird oder an einer gewählten Bildschirmposition schwebt",
-          "label": "Platzierung"
-        },
-        "placement-session": {
-          "description": "Wähle, ob das Sitzungsmenü an der Leiste angedockt wird oder an einer gewählten Bildschirmposition schwebt",
-          "label": "Platzierung"
-        },
-        "position-clipboard": {
-          "description": "Wo die Zwischenablage auf dem Bildschirm schwebt; „Leiste folgen“ hält die Position in der Nähe der Leiste",
-          "label": "Position"
-        },
         "position-control-center": {
           "description": "Wo das Kontrollzentrum auf dem Bildschirm schwebt; „Leiste folgen“ hält die Position in der Nähe der Leiste",
           "label": "Position"
         },
         "position-launcher": {
           "description": "Wo der Launcher auf dem Bildschirm schwebt; „Leiste folgen“ hält die Position in der Nähe der Leiste",
-          "label": "Position"
-        },
-        "position-polkit": {
-          "description": "Wo die Polkit-Anfrage auf dem Bildschirm schwebt; „Leiste folgen“ hält die Position in der Nähe der Leiste",
-          "label": "Position"
-        },
-        "position-session": {
-          "description": "Wo das Sitzungsmenü auf dem Bildschirm schwebt; „Leiste folgen“ hält die Position in der Nähe der Leiste",
           "label": "Position"
         },
         "shadow": {
@@ -2332,10 +2200,6 @@
         "session-actions": {
           "description": "Einträge des Sitzungsmenüs, Reihenfolge, benutzerdefinierte Befehle und Icons",
           "label": "Einträge"
-        },
-        "session-grid": {
-          "description": "Zeige Sitzungsmenü-Aktionen in einem Rasterlayout an",
-          "label": "Rasterlayout"
         },
         "session-grid-columns": {
           "description": "Anzahl der Spalten für das Rasterlayout",
@@ -2553,9 +2417,6 @@
         "background-opacity": {
           "label": "Hintergrunddeckkraft"
         },
-        "contact-shadow": {
-          "label": "Kontaktschatten"
-        },
         "corner-bottom-left": {
           "label": "Radius unten links"
         },
@@ -2585,9 +2446,6 @@
         },
         "main-axis-padding": {
           "label": "Hauptachsen-Innenabstand"
-        },
-        "opposite-edge-margin": {
-          "label": "Gegenüberliegender Randabstand"
         },
         "position": {
           "label": "Position"

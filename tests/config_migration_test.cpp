@@ -1108,6 +1108,36 @@ variant = "destructive"
     );
   }
 
+  void checkRedundantOptionsMigration() {
+    toml::table sidecar = toml::parse(R"(
+config_version = 28
+[shell]
+show_close_buttons = false
+settings_show_advanced = true
+[shell.session]
+grid = true
+grid_columns = 4
+[bar.default]
+panel_overlap = 2
+thickness = 25
+[bar.default.monitor.dp1]
+panel_overlap = -1
+)");
+    okaru::config::schema::Diagnostics diagnostics;
+    const int applied = okaru::config::applyPendingConfigMigrations(sidecar, 28, diagnostics);
+    expect(applied == okaru::config::currentConfigVersion(), "redundant options migration was not applied");
+    expect(!sidecar["shell"].as_table()->contains("show_close_buttons"), "show_close_buttons was not removed");
+    expect(!sidecar["shell"].as_table()->contains("settings_show_advanced"), "settings_show_advanced was not removed");
+    expect(!sidecar["shell"]["session"].as_table()->contains("grid"), "session grid was not removed");
+    expect(sidecar["shell"]["session"]["grid_columns"].value<std::int64_t>() == 4, "grid_columns was lost");
+    expect(!sidecar["bar"]["default"].as_table()->contains("panel_overlap"), "bar panel_overlap was not removed");
+    expect(sidecar["bar"]["default"]["thickness"].value<std::int64_t>() == 25, "other bar keys were lost");
+    expect(
+        !sidecar["bar"]["default"]["monitor"]["dp1"].as_table()->contains("panel_overlap"),
+        "monitor panel_overlap was not removed"
+    );
+  }
+
   void checkNativeUpdatesMigration() {
     toml::table sidecar = toml::parse(R"(
 config_version = 23
@@ -1438,6 +1468,7 @@ int main() {
   checkNativePhoneMigration();
   checkLockscreenCleanupMigration();
   checkSessionHoldMigration();
+  checkRedundantOptionsMigration();
   checkNativeUpdatesMigration();
   checkNativeVpnMigration();
   checkStorePalettesMigration();

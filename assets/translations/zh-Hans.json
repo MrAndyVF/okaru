@@ -1776,10 +1776,6 @@
           "label": "社区配色方案",
           "search-placeholder": "搜索配色方案…"
         },
-        "corner-roundness": {
-          "description": "缩放 Shell UI 容器和控件的圆角半径",
-          "label": "圆角缩放"
-        },
         "custom-palette": {
           "description": "从 ~/.config/okaru/palettes/ 中选择配色方案",
           "label": "自定义配色方案",
@@ -1874,14 +1870,6 @@
         "background-opacity": {
           "description": "状态栏的背景不透明度"
         },
-        "border": {
-          "description": "状态栏轮廓的颜色；支持固定的十六进制颜色值",
-          "label": "边框"
-        },
-        "border-width": {
-          "description": "状态栏内部轮廓的宽度",
-          "label": "边框宽度"
-        },
         "center-widgets": {
           "description": "状态栏中央的小组件",
           "label": "中央小组件"
@@ -1890,36 +1878,6 @@
           "description": "合成器支持背景模糊时，允许模糊状态栏后方内容",
           "label": "合成器模糊"
         },
-        "concave-edge-corners": {
-          "description": "将状态栏的两个角转为内凹圆角（要求“边缘边距”为 0）。当“两端边距”为 0 时，将状态栏内侧边缘的两个角转为内凹；非 0 时，将外侧边缘（贴近屏幕边缘）的两个角转为内凹",
-          "label": "边缘内凹圆角"
-        },
-        "contact-shadow": {
-          "description": "在吸附面板与状态栏之间添加深色渐变，增强层次感"
-        },
-        "content-padding": {
-          "description": "状态栏内容区域内的内边距",
-          "label": "内容内边距"
-        },
-        "content-scale": {
-          "description": "状态栏内容的缩放比例",
-          "label": "内容缩放"
-        },
-        "corner-bottom-left": {
-          "description": "状态栏左下角的圆角半径"
-        },
-        "corner-bottom-right": {
-          "description": "状态栏右下角的圆角半径"
-        },
-        "corner-radius": {
-          "description": "状态栏的圆角半径"
-        },
-        "corner-top-left": {
-          "description": "状态栏左上角的圆角半径"
-        },
-        "corner-top-right": {
-          "description": "状态栏右上角的圆角半径"
-        },
         "dead-zone-action": {
           "description": "在状态栏未被小组件覆盖的区域执行的操作"
         },
@@ -1927,54 +1885,12 @@
           "description": "允许点击未被小组件覆盖的状态栏空白区域时穿透至下方窗口；空白区域操作将停止触发",
           "label": "点击穿透"
         },
-        "edge-margin": {
-          "description": "状态栏与其所在屏幕边缘的间距；设为 0 时紧贴屏幕边缘"
-        },
-        "enabled": {
-          "description": "显示或隐藏状态栏"
-        },
         "end-widgets": {
           "description": "状态栏末端（右侧/底部）的小组件",
           "label": "末端小组件"
         },
-        "ends-margin": {
-          "description": "状态栏两端与屏幕边缘的距离；设为 0 时显示为全宽或全高"
-        },
-        "font-family": {
-          "description": "状态栏小组件的字体；留空时继承全局字体（单独设置的小组件字体将覆盖此项）",
-          "label": "字体"
-        },
-        "font-scale": {
-          "description": "状态栏小组件文本的缩放比例；各小组件的字体缩放会在此基础上叠加",
-          "label": "字体缩放"
-        },
-        "font-weight": {
-          "description": "状态栏小组件标签的默认字重。",
-          "label": "字重"
-        },
-        "hover-highlight": {
-          "description": "鼠标悬停时，使用小组件自身的前景色为其轻微着色",
-          "label": "悬停高亮"
-        },
-        "layer": {
-          "description": "使用 Overlay 可使状态栏显示在全屏应用上方，Top 则在全屏时被覆盖；吸附面板会跟随状态栏",
-          "label": "Wayland 层级"
-        },
-        "opposite-edge-margin": {
-          "description": "在状态栏内侧额外预留的空间；当最大化窗口忽略 struts 时可使用此选项"
-        },
-        "panel-overlap": {
-          "description": "吸附面板与状态栏边缘重叠的像素值，用于隐藏接缝（若看到线条或间隙可调整此值）",
-          "label": "面板重叠"
-        },
-        "position": {
-          "description": "状态栏所在的屏幕边缘"
-        },
         "reserve-space": {
           "description": "为状态栏预留屏幕空间"
-        },
-        "shadow": {
-          "description": "为状态栏投射全局表面阴影"
         },
         "show-on-workspace-switch": {
           "description": "切换活动工作区时短暂显示状态栏",
@@ -1987,22 +1903,6 @@
         "start-widgets": {
           "description": "状态栏起始（左侧/顶部）的小组件",
           "label": "起始小组件"
-        },
-        "thickness": {
-          "description": "状态栏厚度（像素）",
-          "label": "厚度"
-        },
-        "widget-color": {
-          "description": "状态栏小组件图标和标签的默认颜色；支持固定的十六进制颜色值",
-          "label": "小组件颜色"
-        },
-        "widget-icon-color": {
-          "description": "覆盖状态栏小组件图标的颜色；支持固定的十六进制颜色值",
-          "label": "小组件图标颜色"
-        },
-        "widget-spacing": {
-          "description": "状态栏小组件之间的间距",
-          "label": "小组件间距"
         }
       },
       "desktop": {
@@ -2639,10 +2539,6 @@
           "description": "为每个启动器和剪贴板列表项绘制圆角背景",
           "label": "列表项背景"
         },
-        "open-near-click-clipboard": {
-          "description": "通过点击状态栏小组件打开时，将剪贴板显示在小组件旁，而非固定的“屏幕位置”",
-          "label": "在被点击的小组件旁打开"
-        },
         "open-near-click-control-center": {
           "description": "通过点击状态栏小组件打开时，将控制中心显示在小组件旁，而非固定的“屏幕位置”",
           "label": "在被点击的小组件旁打开"
@@ -2651,17 +2547,9 @@
           "description": "通过点击状态栏小组件打开时，将启动器显示在小组件旁，而非固定的“屏幕位置”",
           "label": "在被点击的小组件旁打开"
         },
-        "open-near-click-session": {
-          "description": "通过点击状态栏小组件打开时，将会话面板显示在小组件旁，而非固定的“屏幕位置”",
-          "label": "在被点击的小组件旁打开"
-        },
         "panel-anchor-bar": {
           "description": "面板打开时依附的状态栏；留空时跟随打开面板的小组件、快捷项或 Dock",
           "label": "锚定状态栏"
-        },
-        "placement-clipboard": {
-          "description": "选择剪贴板是附着于状态栏，还是在指定屏幕位置浮动",
-          "label": "显示模式"
         },
         "placement-control-center": {
           "description": "选择控制中心是附着于状态栏，还是在指定屏幕位置浮动",
@@ -2671,32 +2559,12 @@
           "description": "选择启动器是附着于状态栏，还是在指定屏幕位置浮动",
           "label": "显示模式"
         },
-        "placement-polkit": {
-          "description": "选择 Polkit 弹窗是附着于状态栏，还是在指定屏幕位置浮动",
-          "label": "显示模式"
-        },
-        "placement-session": {
-          "description": "选择会话面板是附着于状态栏，还是在指定屏幕位置浮动",
-          "label": "显示模式"
-        },
-        "position-clipboard": {
-          "description": "悬浮模式：剪贴板在屏幕上的显示位置，选择“跟随状态栏”可使其保持在状态栏附近；吸附模式：沿状态栏边缘的位置，使其与状态栏对应一端对齐",
-          "label": "屏幕位置"
-        },
         "position-control-center": {
           "description": "悬浮模式：控制中心在屏幕上的显示位置，选择“跟随状态栏”可使其保持在状态栏附近；吸附模式：沿状态栏边缘的位置，使其与状态栏对应一端对齐",
           "label": "屏幕位置"
         },
         "position-launcher": {
           "description": "悬浮模式：启动器在屏幕上的显示位置，选择“跟随状态栏”可使其保持在状态栏附近；吸附模式：沿状态栏边缘的位置，使其与状态栏对应一端对齐",
-          "label": "屏幕位置"
-        },
-        "position-polkit": {
-          "description": "悬浮模式：Polkit 弹窗在屏幕上的显示位置，选择“跟随状态栏”可使其保持在状态栏附近；吸附模式：沿状态栏边缘的位置，使其与状态栏对应一端对齐",
-          "label": "屏幕位置"
-        },
-        "position-session": {
-          "description": "悬浮模式：会话面板在屏幕上的显示位置，选择“跟随状态栏”可使其保持在状态栏附近；吸附模式：沿状态栏边缘的位置，使其与状态栏对应一端对齐",
           "label": "屏幕位置"
         },
         "shadow": {
@@ -2711,10 +2579,6 @@
         "session-actions": {
           "description": "会话面板操作、排列顺序、自定义命令及图标配置",
           "label": "会话操作"
-        },
-        "session-grid": {
-          "description": "以网格布局显示会话面板操作",
-          "label": "网格布局"
         },
         "session-grid-columns": {
           "description": "网格布局的列数",
@@ -2985,9 +2849,6 @@
         "background-opacity": {
           "label": "背景不透明度"
         },
-        "contact-shadow": {
-          "label": "接触阴影"
-        },
         "corner-bottom-left": {
           "label": "左下圆角"
         },
@@ -3017,9 +2878,6 @@
         },
         "main-axis-padding": {
           "label": "两端内边距"
-        },
-        "opposite-edge-margin": {
-          "label": "内侧边缘边距"
         },
         "position": {
           "label": "位置"

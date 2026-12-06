@@ -1756,10 +1756,6 @@
           "label": "Palette community",
           "search-placeholder": "Cerca palette..."
         },
-        "corner-roundness": {
-          "description": "Scala il raggio degli angoli nei contenitori e della shell UI",
-          "label": "Arrotondamento angoli"
-        },
         "custom-palette": {
           "description": "Scegli una palette da ~/.config/okaru/palettes/",
           "label": "Palette personalizzata",
@@ -1854,14 +1850,6 @@
         "background-opacity": {
           "description": "Opacità dello sfondo della barra"
         },
-        "border": {
-          "description": "Ruolo colore per il contorno della barra; sono supportati anche codici colore in formato esadecimale",
-          "label": "Bordo"
-        },
-        "border-width": {
-          "description": "Larghezza del contorno interno della barra",
-          "label": "Larghezza bordo"
-        },
         "center-widgets": {
           "description": "Widget al centro della barra",
           "label": "Widget centrali"
@@ -1870,87 +1858,15 @@
           "description": "Consenti al compositor di sfocare lo sfondo dietro questa barra quando è disponibile il protocollo per gli effetti di sfondo",
           "label": "Sfocatura compositor"
         },
-        "concave-edge-corners": {
-          "description": "Intaglia delle tacche concave in due degli angoli della barra (è necessario che il margine del bordo sia impostato a 0); Se il margine delle estremità è impostato su 0, vengono intagliati gli angoli sul bordo interno della barra, in caso contrario, vengono intagliati gli angoli che toccano il bordo dello schermo",
-          "label": "Angoli del bordo concavi"
-        },
-        "contact-shadow": {
-          "description": "Gradiente scuro tra un pannello attaccato e la barra per suggerire profondità nel punto di contatto"
-        },
-        "content-padding": {
-          "description": "Spaziatura interna nell'area contenuto della barra",
-          "label": "Spaziatura contenuto"
-        },
-        "content-scale": {
-          "description": "Fattore di scala per il contenuto della barra",
-          "label": "Scala contenuto"
-        },
-        "corner-bottom-left": {
-          "description": "Raggio angolo in basso a sinistra della barra"
-        },
-        "corner-bottom-right": {
-          "description": "Raggio angolo in basso a destra della barra"
-        },
-        "corner-radius": {
-          "description": "Raggio degli angoli della barra"
-        },
-        "corner-top-left": {
-          "description": "Raggio angolo in alto a sinistra della barra"
-        },
-        "corner-top-right": {
-          "description": "Raggio angolo in alto a destra della barra"
-        },
         "dead-zone-action": {
           "description": "L'azione viene eseguita sulle parti della barra che nessun widget copre"
-        },
-        "edge-margin": {
-          "description": "Spazio tra la barra e il bordo dello schermo su cui si trova; imposta a 0 px per posizinarlo a filo con quel bordo"
-        },
-        "enabled": {
-          "description": "Mostra o nasconde questa barra"
         },
         "end-widgets": {
           "description": "Widget sul lato finale (destra/basso) della barra",
           "label": "Widget finali"
         },
-        "ends-margin": {
-          "description": "Accorcia la barra da entrambe le estremità lungo la sua lunghezza; imposta a 0 px per una barra a larghezza intera o a tutta altezza"
-        },
-        "font-family": {
-          "description": "Font per questo widget nella barra; lascia vuoto per ereditare quello globale (Famiglia font per-widget lo sovrascrive)",
-          "label": "Famiglia font"
-        },
-        "font-scale": {
-          "description": "Fattore di scala per il testo su tutti i widget di questa barra; font_scale per widget moltiplica questo fattore",
-          "label": "Scala del font"
-        },
-        "font-weight": {
-          "description": "Peso predefinito per le etichette widget su questa barra.",
-          "label": "Peso carattere"
-        },
-        "hover-highlight": {
-          "description": "Colora leggermente il widget sotto il puntatore del mouse con il proprio colore di primo piano",
-          "label": "Evidenzia al passaggio del mouse"
-        },
-        "layer": {
-          "description": "Usa Overlay per mostrare la barra sopra le app a schermo intero; i pannelli attaccati seguono la barra",
-          "label": "Layer Wayland"
-        },
-        "opposite-edge-margin": {
-          "description": "Spazio extra riservato sul lato interno della barra, lontano dal bordo dello schermo; utilizzare quando le finestre ingrandite ignorano gli struts"
-        },
-        "panel-overlap": {
-          "description": "Pixel con cui un pannello attaccato si sovrappone al bordo della barra per nascondere il punto di contatto (regola se vedi una linea o uno spazio)",
-          "label": "Sovrapposizione pannello"
-        },
-        "position": {
-          "description": "Su quale bordo dello schermo si trova la barra"
-        },
         "reserve-space": {
           "description": "Allontana le finestre dal bordo della barra"
-        },
-        "shadow": {
-          "description": "Proietta l'ombra globale della superficie dalla barra"
         },
         "show-on-workspace-switch": {
           "description": "Mostra brevemente la barra quando l'area di lavoro attiva cambia",
@@ -1963,22 +1879,6 @@
         "start-widgets": {
           "description": "Widget sul lato iniziale (sinistra/alto) della barra",
           "label": "Widget iniziali"
-        },
-        "thickness": {
-          "description": "Spessore barra in pixel",
-          "label": "Spessore"
-        },
-        "widget-color": {
-          "description": "Ruolo colore predefinito per icone ed etichette dei widget su questa barra; sono supportati anche codici colore in formato esadecimale",
-          "label": "Colore widget"
-        },
-        "widget-icon-color": {
-          "description": "Sostituisce il colore del widget per le icone su questa barra; sono supportati anche codici colore in formato esadecimale",
-          "label": "Colore icona widget"
-        },
-        "widget-spacing": {
-          "description": "Spazio tra i widget della barra",
-          "label": "Spaziatura widget"
         }
       },
       "desktop": {
@@ -2611,10 +2511,6 @@
           "description": "Disegna uno sfondo arrotondato dietro ogni elemento dell'elenco di avvio e appunti",
           "label": "Sfondo elenco item"
         },
-        "open-near-click-clipboard": {
-          "description": "Dove vengono posizionati gli appunti quando vengono aperti facendo clic sul widget della barra",
-          "label": "Lungo la barra"
-        },
         "open-near-click-control-center": {
           "description": "Dove si posiziona il Centro di Controllo quando viene aperto facendo clic sul widget della barra",
           "label": "Lungo la barra"
@@ -2623,17 +2519,9 @@
           "description": "Dove viene posizionato il launcher quando viene aperto facendo clic sul widget della barra",
           "label": "Lungo la barra"
         },
-        "open-near-click-session": {
-          "description": "Dove si posiziona il pannello della sessione quando viene aperto cliccando sul widget della barra",
-          "label": "Lungo la barra"
-        },
         "panel-anchor-bar": {
           "description": "I pannelli della barra si attaccano quando vengono aperti; lascia vuoto per seguire il widget, il collegamento o il dock che li ha aperti",
           "label": "Barra di ancoraggio"
-        },
-        "placement-clipboard": {
-          "description": "Scegli se il pannello appunti si attacca alla barra, fluttua vicino a essa o si apre centrato",
-          "label": "Posizionamento"
         },
         "placement-control-center": {
           "description": "Scegli se il Centro di controllo si attacca alla barra o fluttua in una posizione scelta",
@@ -2643,32 +2531,12 @@
           "description": "Scegli se il launcher si attacca alla barra o fluttua in una posizione scelta",
           "label": "Posizionamento"
         },
-        "placement-polkit": {
-          "description": "Scegli se il prompt di polkit è attaccato alla barra o fluttua nella posizione prescelta dello schermo",
-          "label": "Posizionamento"
-        },
-        "placement-session": {
-          "description": "Scegli se il pannello di sessione si attacca alla barra, fluttua vicino ad essa o si apre centrato",
-          "label": "Posizionamento"
-        },
-        "position-clipboard": {
-          "description": "Dove il pannello appunti appare sullo schermo; Segui la barra lo mantiene vicino ad essa",
-          "label": "Posizione"
-        },
         "position-control-center": {
           "description": "Dove il centro di controllo appare sullo schermo; Segui la barra lo mantiene vicino ad essa",
           "label": "Posizione"
         },
         "position-launcher": {
           "description": "Dove il launcher appare sullo schermo; Segui la barra lo mantiene vicino ad essa",
-          "label": "Posizione"
-        },
-        "position-polkit": {
-          "description": "Dove il prompt di polkit fluttua sullo schermo; Segui la barra lo mantiene vicino ad essa",
-          "label": "Posizione"
-        },
-        "position-session": {
-          "description": "Dove il menu di sessione appare sullo schermo; Segui la barra lo mantiene vicino ad essa",
           "label": "Posizione"
         },
         "shadow": {
@@ -2683,10 +2551,6 @@
         "session-actions": {
           "description": "Voci del pannello Sessione, ordine, comandi personalizzati e icone",
           "label": "Voci"
-        },
-        "session-grid": {
-          "description": "Visualizza le azioni del pannello sessione in un layout a griglia",
-          "label": "Layout griglia"
         },
         "session-grid-columns": {
           "description": "Numero di colonne per il layout a griglia",
@@ -2953,9 +2817,6 @@
         "background-opacity": {
           "label": "Opacità sfondo"
         },
-        "contact-shadow": {
-          "label": "Ombra contatto"
-        },
         "corner-bottom-left": {
           "label": "Raggio basso sinistra"
         },
@@ -2985,9 +2846,6 @@
         },
         "main-axis-padding": {
           "label": "Spaziatura asse principale"
-        },
-        "opposite-edge-margin": {
-          "label": "Margine bordo opposto"
         },
         "position": {
           "label": "Posizione"

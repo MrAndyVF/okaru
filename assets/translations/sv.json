@@ -892,19 +892,10 @@
         }
       },
       "panels": {
-        "placement-clipboard": {
-          "label": "Placering"
-        },
         "placement-control-center": {
           "label": "Placering"
         },
         "placement-launcher": {
-          "label": "Placering"
-        },
-        "placement-polkit": {
-          "label": "Placering"
-        },
-        "placement-session": {
           "label": "Placering"
         }
       },

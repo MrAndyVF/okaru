@@ -1195,10 +1195,6 @@
           "label": "Paleta społeczności",
           "search-placeholder": "Szukaj palet…"
         },
-        "corner-roundness": {
-          "description": "Skaluj promień narożników w całym interfejsie shela",
-          "label": "Zaokrąglenie narożników"
-        },
         "custom-palette": {
           "description": "Wybierz paletę z ~/.config/okaru/palettes/",
           "label": "Niestandardowa paleta",
@@ -1260,93 +1256,20 @@
         "background-opacity": {
           "description": "Krycie tła paska"
         },
-        "border": {
-          "description": "Rola koloru obramowania paska; obsługiwane są również ustalone kolory heksadecymalne",
-          "label": "Obramowanie"
-        },
-        "border-width": {
-          "description": "Szerokość obramowania wewnętrznego paska",
-          "label": "Szerokość obramowania"
-        },
         "center-widgets": {
           "description": "Widżety w środku paska",
           "label": "Widżety centralne"
-        },
-        "contact-shadow": {
-          "description": "Ciemny gradient między dołączonym panelem a paskiem, aby zasugerować głębię na połączeniu"
-        },
-        "content-padding": {
-          "description": "Wypełnienie wewnątrz obszaru zawartości paska",
-          "label": "Wypełnienie zawartości"
-        },
-        "content-scale": {
-          "description": "Współczynnik skali dla zawartości paska",
-          "label": "Skala zawartości"
-        },
-        "corner-bottom-left": {
-          "description": "Promień dolnego lewego narożnika paska"
-        },
-        "corner-bottom-right": {
-          "description": "Promień dolnego prawego narożnika paska"
-        },
-        "corner-radius": {
-          "description": "Promień narożnika paska"
-        },
-        "corner-top-left": {
-          "description": "Promień górnego lewego narożnika paska"
-        },
-        "corner-top-right": {
-          "description": "Promień górnego prawego narożnika paska"
-        },
-        "edge-margin": {
-          "description": "Odległość od najbliższej krawędzi ekranu; wartości dodatnie oddzielają pasek od niej"
-        },
-        "enabled": {
-          "description": "Pokaż lub ukryj ten pasek"
         },
         "end-widgets": {
           "description": "Widżety na końcu (prawo/dół) paska",
           "label": "Widżety końcowe"
         },
-        "ends-margin": {
-          "description": "Wciącie z każdego końca paska wzdłuż jego głównej osi"
-        },
-        "font-weight": {
-          "description": "Domyślna grubość czcionki dla etykiet widżetów na tym pasku",
-          "label": "Grubość czcionki"
-        },
-        "layer": {
-          "description": "Użyj Nakładki, aby wyświetlać pasek nad aplikacjami pełnoekranowymi; przyczepione panele podążają za paskiem",
-          "label": "Warstwa Wayland"
-        },
-        "panel-overlap": {
-          "description": "Piksele, na które dołączony panel nakłada się na krawędź paska, aby ukryć połączenie (dostosuj, jeśli widzisz linię lub lukę)",
-          "label": "Nakładanie panelu"
-        },
-        "position": {
-          "description": "Która krawędź ekranu znajduje się pasek"
-        },
         "reserve-space": {
           "description": "Odsuń okna od krawędzi paska"
-        },
-        "shadow": {
-          "description": "Rzuć globalny cień powierzchni z paska"
         },
         "start-widgets": {
           "description": "Widżety na początek (lewo/góra) paska",
           "label": "Widżety początkowe"
-        },
-        "thickness": {
-          "description": "Grubość paska w pikselach",
-          "label": "Grubość"
-        },
-        "widget-color": {
-          "description": "Domyślna rola koloru ikony i etykiety dla widżetów na tym pasku; obsługiwane są również ustalone kolory heksadecymalne",
-          "label": "Kolor widżetu"
-        },
-        "widget-spacing": {
-          "description": "Przestrzeń między widżetami paska",
-          "label": "Odstęp między widżetami"
         }
       },
       "desktop": {
@@ -1681,10 +1604,6 @@
           "description": "Pokaż ikony aplikacji w wynikach launchera",
           "label": "Pokaż ikony aplikacji"
         },
-        "open-near-click-clipboard": {
-          "description": "Umieść panel schowka blisko kliknięcia na pasku zamiast wyśrodkowywać go wzdłuż paska",
-          "label": "Otwórz w pobliżu klikniętego widżetu"
-        },
         "open-near-click-control-center": {
           "description": "Umieść panel Centrum sterowania blisko kliknięcia na pasku zamiast wyśrodkowywać go wzdłuż paska",
           "label": "Wzdłuż Paska"
@@ -1693,24 +1612,12 @@
           "description": "Umieść panel launchera blisko kliknięcia na pasku zamiast wyśrodkowywać go wzdłuż paska",
           "label": "Wzdłuż Paska"
         },
-        "open-near-click-session": {
-          "description": "Umieść panel menu sesji blisko kliknięcia na pasku zamiast wyśrodkowywać go wzdłuż paska",
-          "label": "Wzdłuż Paska"
-        },
-        "placement-clipboard": {
-          "description": "Zdecyduj czy schowek przyczepia się do paska, czy unosi się w wybranej pozycji na ekranie",
-          "label": "Umiejscowienie"
-        },
         "placement-control-center": {
           "description": "Zdecyduj czy Centrum Sterowania przyczepia się do paska, czy unosi się w wybranej pozycji na ekranie",
           "label": "Umiejscowienie"
         },
         "placement-launcher": {
           "description": "Zdecyduj czy program uruchamiający przyczepia się do paska, czy unosi się w wybranej pozycji na ekranie",
-          "label": "Umiejscowienie"
-        },
-        "placement-session": {
-          "description": "Zdecyduj czy panel sesji przyczepia się do paska, czy unosi się w wybranej pozycji na ekranie",
           "label": "Umiejscowienie"
         },
         "shadow": {
@@ -1880,9 +1787,6 @@
         },
         "background-opacity": {
           "label": "Krycie tła"
-        },
-        "contact-shadow": {
-          "label": "Cień kontaktu"
         },
         "corner-bottom-left": {
           "label": "Promień dolnego lewego rogu"

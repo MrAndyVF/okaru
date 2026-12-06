@@ -1220,10 +1220,6 @@
           "label": "Community-palet",
           "search-placeholder": "Paletten zoeken..."
         },
-        "corner-roundness": {
-          "description": "Schaal de hoekradius over shell-UI-containers en -knoppen",
-          "label": "Hoekronding"
-        },
         "custom-palette": {
           "description": "Kies een palet uit ~/.config/okaru/palettes/",
           "label": "Aangepast palet",
@@ -1285,97 +1281,20 @@
         "background-opacity": {
           "description": "Achtergrondtransparantie van de balk"
         },
-        "border": {
-          "description": "Kleurrol voor de balkomtrek; vaste hex-kleuren worden ook ondersteund",
-          "label": "Rand"
-        },
-        "border-width": {
-          "description": "Binnenste randbreedte voor de balk",
-          "label": "Randbreedte"
-        },
         "center-widgets": {
           "description": "Widgets in het midden van de balk",
           "label": "Midden-widgets"
-        },
-        "contact-shadow": {
-          "description": "Donker verloop tussen een vastgemaakt paneel en de balk om diepte bij de naad te suggereren"
-        },
-        "content-padding": {
-          "description": "Opvulling binnen het balkinhoudsgebied",
-          "label": "Inhoudsopvulling"
-        },
-        "content-scale": {
-          "description": "Schaalfactor voor balkinhoud",
-          "label": "Inhoudsschaal"
-        },
-        "corner-bottom-left": {
-          "description": "Radius links onder voor de balk"
-        },
-        "corner-bottom-right": {
-          "description": "Radius rechts onder voor de balk"
-        },
-        "corner-radius": {
-          "description": "Hoekradius van de balk"
-        },
-        "corner-top-left": {
-          "description": "Radius links boven voor de balk"
-        },
-        "corner-top-right": {
-          "description": "Radius rechts boven voor de balk"
-        },
-        "edge-margin": {
-          "description": "Afstand tot de dichtstbijzijnde schermrand; positieve waarden laten de balk zweven"
-        },
-        "enabled": {
-          "description": "Toon of verberg deze balk"
         },
         "end-widgets": {
           "description": "Widgets aan het einde (rechts/onder) van de balk",
           "label": "Eind-widgets"
         },
-        "ends-margin": {
-          "description": "Inspringing vanaf elk uiteinde van de balk langs de hoofdas"
-        },
-        "font-weight": {
-          "description": "Standaarddikte voor widgetlabels op deze balk.",
-          "label": "Lettertypedikte"
-        },
-        "layer": {
-          "description": "Gebruik Overlay om de balk boven schermvullende apps te tonen. Vastgemaakte panelen volgen de balk.",
-          "label": "Wayland-laag"
-        },
-        "panel-overlap": {
-          "description": "Pixels waarmee een vastgemaakt paneel de balkrand overlapt om de naad te verbergen; pas aan als je een lijn of gat ziet",
-          "label": "Paneeloverlap"
-        },
-        "position": {
-          "description": "Op welke schermrand de balk zich bevindt"
-        },
         "reserve-space": {
           "description": "Houd vensters weg van de balkrand"
-        },
-        "shadow": {
-          "description": "Werp de wereldwijde oppervlakteschaduw vanaf de balk"
         },
         "start-widgets": {
           "description": "Widgets aan het begin (links/boven) van de balk",
           "label": "Begin-widgets"
-        },
-        "thickness": {
-          "description": "Balkdikte in pixels",
-          "label": "Dikte"
-        },
-        "widget-color": {
-          "description": "Standaard kleurrol voor icoon en label voor widgets op deze balk; vaste hex-kleuren worden ook ondersteund",
-          "label": "Widgetkleur"
-        },
-        "widget-icon-color": {
-          "description": "Hiermee wordt de widgetkleur voor iconen op deze balk overschreven; vaste hex-kleuren worden ook ondersteund",
-          "label": "kleur van het widget-icoon"
-        },
-        "widget-spacing": {
-          "description": "Ruimte tussen balkwidgets",
-          "label": "Widget-tussenruimte"
         }
       },
       "desktop": {
@@ -1727,10 +1646,6 @@
         "launcher-sort-by-usage": {
           "label": "Sorteer op Gebruik"
         },
-        "open-near-click-clipboard": {
-          "description": "Positioneer het klembordpaneel dicht bij de klik op de balk in plaats van het langs de balk te centreren",
-          "label": "Openen nabij klik"
-        },
         "open-near-click-control-center": {
           "description": "Positioneer het controlecentrumpaneel dicht bij de klik op de balk in plaats van het langs de balk te centreren",
           "label": "Openen nabij klik"
@@ -1739,24 +1654,12 @@
           "description": "Positioneer het launcherpaneel dicht bij de klik op de balk in plaats van het langs de balk te centreren",
           "label": "Openen nabij klik"
         },
-        "open-near-click-session": {
-          "description": "Positioneer het sessiemenupaneel dicht bij de klik op de balk in plaats van het langs de balk te centreren",
-          "label": "Openen nabij klik"
-        },
-        "placement-clipboard": {
-          "description": "Kies of het klembord zich vastmaakt aan de balk, er dichtbij zweeft of gecentreerd opent",
-          "label": "Plaatsing"
-        },
         "placement-control-center": {
           "description": "Kies of het controlecentrum zich vastmaakt aan de balk, er dichtbij zweeft of gecentreerd opent",
           "label": "Plaatsing"
         },
         "placement-launcher": {
           "description": "Kies of Launcher zich vastmaakt aan de balk, er dichtbij zweeft of gecentreerd opent",
-          "label": "Plaatsing"
-        },
-        "placement-session": {
-          "description": "Kies of het sessiemenu zich vastmaakt aan de balk, er dichtbij zweeft of gecentreerd opent",
           "label": "Plaatsing"
         },
         "shadow": {
@@ -1926,9 +1829,6 @@
         },
         "background-opacity": {
           "label": "Achtergrondtransparantie"
-        },
-        "contact-shadow": {
-          "label": "Naadschaduw"
         },
         "corner-bottom-left": {
           "label": "Radius linksonder"

@@ -379,12 +379,6 @@ namespace {
     return staging;
   }
 
-  void putOptionalString(toml::table& table, std::string_view key, const std::optional<std::string>& value) {
-    if (value.has_value() && !value->empty()) {
-      table.insert_or_assign(std::string(key), *value);
-    }
-  }
-
   [[nodiscard]] std::string formatToml(const toml::table& table) {
     std::ostringstream out;
     out << toml::toml_formatter{

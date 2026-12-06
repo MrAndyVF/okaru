@@ -111,9 +111,6 @@ settings_window_translucent = true
     [shell.screenshot]
     confirm_region = true
 
-    [shell.session]
-    grid = true
-
 [theme]
 mode = "light"
 source = "wallpaper"

@@ -1780,10 +1780,6 @@
           "label": "Paletă din comunitate",
           "search-placeholder": "Caută palete…"
         },
-        "corner-roundness": {
-          "description": "Scalează raza colțurilor pentru containerele și controalele interfeței shell-ului",
-          "label": "Rotunjimea colțurilor"
-        },
         "custom-palette": {
           "description": "Alege o paletă din ~/.config/okaru/palettes/",
           "label": "Paletă personalizată",
@@ -1878,14 +1874,6 @@
         "background-opacity": {
           "description": "Opacitatea fundalului barei"
         },
-        "border": {
-          "description": "Rolul culorii pentru conturul barei; sunt acceptate și culori hex fixe",
-          "label": "Chenar"
-        },
-        "border-width": {
-          "description": "Grosimea conturului interior al barei",
-          "label": "Grosime chenar"
-        },
         "center-widgets": {
           "description": "Widgeturile din centrul barei",
           "label": "Widgeturi centrale"
@@ -1894,36 +1882,6 @@
           "description": "Permite compositorului să estompeze în spatele acestei bare când protocolul de efect de fundal este disponibil",
           "label": "Estompare compositor"
         },
-        "concave-edge-corners": {
-          "description": "Decupează crestături concave în două dintre colțurile barei (necesită Margine față de muchie 0); cu Marginea capetelor la 0, sunt decupate colțurile de pe muchia interioară a barei, altfel colțurile care ating muchia ecranului",
-          "label": "Colțuri concave la muchie"
-        },
-        "contact-shadow": {
-          "description": "Gradient întunecat între un panou atașat și bară pentru a sugera adâncimea la îmbinare"
-        },
-        "content-padding": {
-          "description": "Spațiul interior din zona de conținut a barei",
-          "label": "Spațiu interior conținut"
-        },
-        "content-scale": {
-          "description": "Factor de scalare pentru conținutul barei",
-          "label": "Scara conținutului"
-        },
-        "corner-bottom-left": {
-          "description": "Raza colțului stânga jos pentru bară"
-        },
-        "corner-bottom-right": {
-          "description": "Raza colțului dreapta jos pentru bară"
-        },
-        "corner-radius": {
-          "description": "Raza colțurilor barei"
-        },
-        "corner-top-left": {
-          "description": "Raza colțului stânga sus pentru bară"
-        },
-        "corner-top-right": {
-          "description": "Raza colțului dreapta sus pentru bară"
-        },
         "dead-zone-action": {
           "description": "Acțiunea executată pe porțiunile barei neacoperite de widgeturi"
         },
@@ -1931,54 +1889,12 @@
           "description": "Permite clicurilor pe porțiunile barei neacoperite de widgeturi să ajungă la fereastra de dedesubt; acțiunile zonei moarte nu se mai declanșează",
           "label": "Trecere prin clic"
         },
-        "edge-margin": {
-          "description": "Distanța dintre bară și muchia ecranului pe care se află; setează 0 px pentru a sta lipită de acea muchie"
-        },
-        "enabled": {
-          "description": "Arată sau ascunde această bară"
-        },
         "end-widgets": {
           "description": "Widgeturile din partea de sfârșit (dreapta/jos) a barei",
           "label": "Widgeturi la sfârșit"
         },
-        "ends-margin": {
-          "description": "Scurtează bara de la ambele capete pe lungimea ei; setează 0 px pentru o bară pe toată lățimea sau înălțimea"
-        },
-        "font-family": {
-          "description": "Fontul pentru widgeturile acestei bare; lasă gol pentru a moșteni fontul global (Familia de fonturi a widgetului individual suprascrie această setare)",
-          "label": "Familia de fonturi"
-        },
-        "font-scale": {
-          "description": "Factor de scalare pentru textul din toate widgeturile acestei bare; font_scale al widgetului individual îl multiplică",
-          "label": "Scara fontului"
-        },
-        "font-weight": {
-          "description": "Grosimea implicită pentru etichetele widgeturilor de pe această bară.",
-          "label": "Grosimea fontului"
-        },
-        "hover-highlight": {
-          "description": "Nuanțează discret widgetul de sub cursor cu propria culoare de prim-plan",
-          "label": "Evidențiere la hover"
-        },
-        "layer": {
-          "description": "Folosește Suprapunere pentru a afișa bara deasupra aplicațiilor pe tot ecranul; panourile atașate urmează bara",
-          "label": "Strat Wayland"
-        },
-        "opposite-edge-margin": {
-          "description": "Spațiu suplimentar rezervat pe partea interioară a barei, departe de muchia ecranului; folosește când ferestrele maximizate ignoră strut-urile"
-        },
-        "panel-overlap": {
-          "description": "Pixeli cu care un panou atașat se suprapune peste muchia barei pentru a ascunde îmbinarea (ajustează dacă vezi o linie sau un spațiu)",
-          "label": "Suprapunere panou"
-        },
-        "position": {
-          "description": "Pe ce muchie a ecranului se află bara"
-        },
         "reserve-space": {
           "description": "Împinge ferestrele departe de muchia barei"
-        },
-        "shadow": {
-          "description": "Aruncă umbra globală a suprafețelor din bară"
         },
         "show-on-workspace-switch": {
           "description": "Arată scurt bara când se schimbă spațiul de lucru activ",
@@ -1991,22 +1907,6 @@
         "start-widgets": {
           "description": "Widgeturile din partea de început (stânga/sus) a barei",
           "label": "Widgeturi la început"
-        },
-        "thickness": {
-          "description": "Grosimea barei în pixeli",
-          "label": "Grosime"
-        },
-        "widget-color": {
-          "description": "Rolul implicit al culorii pictogramei și etichetei pentru widgeturile de pe această bară; sunt acceptate și culori hex fixe",
-          "label": "Culoarea widgeturilor"
-        },
-        "widget-icon-color": {
-          "description": "Suprascrie culoarea widgeturilor pentru pictogramele de pe această bară; sunt acceptate și culori hex fixe",
-          "label": "Culoarea pictogramelor widgeturilor"
-        },
-        "widget-spacing": {
-          "description": "Spațiul dintre widgeturile barei",
-          "label": "Spațiere widgeturi"
         }
       },
       "desktop": {
@@ -2647,10 +2547,6 @@
           "description": "Desenează un fundal rotunjit în spatele fiecărui element din listele lansatorului și clipboardului",
           "label": "Fundalul elementelor din listă"
         },
-        "open-near-click-clipboard": {
-          "description": "Când este deschis prin clic pe widgetul său din bară, deschide clipboardul lângă widget în loc de poziția sa",
-          "label": "Deschide lângă widgetul apăsat"
-        },
         "open-near-click-control-center": {
           "description": "Când este deschis prin clic pe widgetul său din bară, deschide centrul de control lângă widget în loc de poziția sa",
           "label": "Deschide lângă widgetul apăsat"
@@ -2659,17 +2555,9 @@
           "description": "Când este deschis prin clic pe widgetul său din bară, deschide lansatorul lângă widget în loc de poziția sa",
           "label": "Deschide lângă widgetul apăsat"
         },
-        "open-near-click-session": {
-          "description": "Când este deschis prin clic pe widgetul său din bară, deschide panoul de sesiune lângă widget în loc de poziția sa",
-          "label": "Deschide lângă widgetul apăsat"
-        },
         "panel-anchor-bar": {
           "description": "Bara de care se atașează panourile când sunt deschise; lasă gol pentru a urma widgetul, comanda rapidă sau dock-ul care le-a deschis",
           "label": "Bară de ancorare"
-        },
-        "placement-clipboard": {
-          "description": "Alege dacă clipboardul se atașează la bară sau plutește la o poziție aleasă pe ecran",
-          "label": "Plasare"
         },
         "placement-control-center": {
           "description": "Alege dacă centrul de control se atașează la bară sau plutește la o poziție aleasă pe ecran",
@@ -2679,32 +2567,12 @@
           "description": "Alege dacă lansatorul se atașează la bară sau plutește la o poziție aleasă pe ecran",
           "label": "Plasare"
         },
-        "placement-polkit": {
-          "description": "Alege dacă solicitarea polkit se atașează la bară sau plutește la o poziție aleasă pe ecran",
-          "label": "Plasare"
-        },
-        "placement-session": {
-          "description": "Alege dacă panoul de sesiune se atașează la bară sau plutește la o poziție aleasă pe ecran",
-          "label": "Plasare"
-        },
-        "position-clipboard": {
-          "description": "Flotant: unde se află clipboardul pe ecran; Urmează bara îl menține lângă bară. Atașat: o poziție de-a lungul marginii barei îl aliniază la acel capăt al barei",
-          "label": "Poziție"
-        },
         "position-control-center": {
           "description": "Flotant: unde se află centrul de control pe ecran; Urmează bara îl menține lângă bară. Atașat: o poziție de-a lungul marginii barei îl aliniază la acel capăt al barei",
           "label": "Poziție"
         },
         "position-launcher": {
           "description": "Flotant: unde se află lansatorul pe ecran; Urmează bara îl menține lângă bară. Atașat: o poziție de-a lungul marginii barei îl aliniază la acel capăt al barei",
-          "label": "Poziție"
-        },
-        "position-polkit": {
-          "description": "Flotant: unde se află solicitarea polkit pe ecran; Urmează bara o menține lângă bară. Atașat: o poziție de-a lungul marginii barei o aliniază la acel capăt al barei",
-          "label": "Poziție"
-        },
-        "position-session": {
-          "description": "Flotant: unde se află panoul de sesiune pe ecran; Urmează bara îl menține lângă bară. Atașat: o poziție de-a lungul marginii barei îl aliniază la acel capăt al barei",
           "label": "Poziție"
         },
         "shadow": {
@@ -2719,10 +2587,6 @@
         "session-actions": {
           "description": "Intrările panoului de sesiune, ordinea, comenzile personalizate și pictogramele",
           "label": "Intrări"
-        },
-        "session-grid": {
-          "description": "Afișează acțiunile panoului de sesiune într-o grilă",
-          "label": "Aspect grilă"
         },
         "session-grid-columns": {
           "description": "Numărul de coloane pentru aspectul grilă",
@@ -3001,9 +2865,6 @@
         "background-opacity": {
           "label": "Opacitatea fundalului"
         },
-        "contact-shadow": {
-          "label": "Umbră de contact"
-        },
         "corner-bottom-left": {
           "label": "Raza colțului stânga jos"
         },
@@ -3033,9 +2894,6 @@
         },
         "main-axis-padding": {
           "label": "Spațiu interior pe axa principală"
-        },
-        "opposite-edge-margin": {
-          "label": "Margine față de muchia opusă"
         },
         "position": {
           "label": "Poziție"

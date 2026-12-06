@@ -107,18 +107,12 @@ std::size_t SessionPanel::entryCountForLayout() const {
   return effectiveActions().size();
 }
 
-bool SessionPanel::gridEnabled() const { return m_config != nullptr && m_config->config().shell.session.grid; }
-
+// OKARU: el menú de sesión siempre es un grid de `grid_columns` columnas.
 std::size_t SessionPanel::visibleColumnCount() const {
   const std::size_t n = std::max<std::size_t>(1, entryCountForLayout());
-  if (gridEnabled()) {
-    const auto columns = static_cast<std::size_t>(std::max(1, m_config->config().shell.session.gridColumns));
-    return std::min(columns, n);
-  }
-  if (n <= kMaxColumns) {
-    return n;
-  }
-  return std::min<std::size_t>(kMaxColumns, (n + 1) / 2);
+  const int configured =
+      m_config != nullptr ? m_config->config().shell.session.gridColumns : ShellSessionConfig{}.gridColumns;
+  return std::min(static_cast<std::size_t>(std::max(1, configured)), n);
 }
 
 std::size_t SessionPanel::visibleRowCount() const {

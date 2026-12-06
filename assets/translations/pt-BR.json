@@ -1826,10 +1826,6 @@
           "label": "Paleta da Comunidade",
           "search-placeholder": "Busque paletas..."
         },
-        "corner-roundness": {
-          "description": "Dimensionar o raio dos cantos em contêineres e controles da interface do usuário do shell",
-          "label": "Arredondamento dos Cantos"
-        },
         "custom-palette": {
           "description": "Escolha uma paleta em ~/.config/okaru/palettes/",
           "label": "Paleta Personalizada",
@@ -1924,14 +1920,6 @@
         "background-opacity": {
           "description": "Opacidade do plano de fundo da barra"
         },
-        "border": {
-          "description": "Função de cor para o contorno da barra; cores hexadecimais fixas também são suportadas",
-          "label": "Borda"
-        },
-        "border-width": {
-          "description": "Largura interna do contorno da barra",
-          "label": "Largura da Borda"
-        },
         "center-widgets": {
           "description": "Widgets no centro da barra",
           "label": "Widgets Centrais"
@@ -1940,36 +1928,6 @@
           "description": "Permitir que o compositor borre atrás desta barra quando o protocolo de efeito de plano de fundo estiver disponível",
           "label": "Borragem de Compositor"
         },
-        "concave-edge-corners": {
-          "description": "Cria entalhes côncavos em dois dos cantos da barra (requer Margem da Borda em 0); Com Margem das Extremidades em 0, os entalhes aparecem na borda interna da barra; caso contrário, aparecem nos cantos que tocam a borda da tela",
-          "label": "Cantos com Bordas Côncavas"
-        },
-        "contact-shadow": {
-          "description": "Gradiente escuro entre um painel anexado e a barra para sugerir profundidade na junção"
-        },
-        "content-padding": {
-          "description": "Espaçamento interno da área de conteúdo da barra",
-          "label": "Espaçamento Interno do Conteúdo"
-        },
-        "content-scale": {
-          "description": "Fator de escala para o conteúdo da barra",
-          "label": "Escala do Conteúdo"
-        },
-        "corner-bottom-left": {
-          "description": "Raio do canto inferior esquerdo da barra"
-        },
-        "corner-bottom-right": {
-          "description": "Raio do canto inferior direito da barra"
-        },
-        "corner-radius": {
-          "description": "Raio dos cantos da barra"
-        },
-        "corner-top-left": {
-          "description": "Raio do canto superior esquerdo da barra"
-        },
-        "corner-top-right": {
-          "description": "Raio do canto superior direito da barra"
-        },
         "dead-zone-action": {
           "description": "Ação executada nas partes da barra que não são cobertas widgets"
         },
@@ -1977,54 +1935,12 @@
           "description": "Deixe que cliques em partes da barra que não está coberta por widgets alcancem a janela abaixo; ações de zonas mortas não acionarão",
           "label": "Clicar Através"
         },
-        "edge-margin": {
-          "description": "Espaço entre a barra e a borda da tela em que ela está; defina como 0 px para alinhar exatamente com a borda"
-        },
-        "enabled": {
-          "description": "Exibir ou ocultar esta barra"
-        },
         "end-widgets": {
           "description": "Widgets no final (direita/inferior) da barra",
           "label": "Widgets Finais"
         },
-        "ends-margin": {
-          "description": "Encurta a barra nas duas extremidades ao longo do comprimento; defina como 0 px para uma barra com largura ou altura total"
-        },
-        "font-family": {
-          "description": "Fonte a ser usada nos widgets desta barra; deixe em branco para herdar a fonte global (Família de fontes definida para cada widget tem prioridade sobre esta)",
-          "label": "Família da Fonte"
-        },
-        "font-scale": {
-          "description": "Fator de escala para texto em todos widgets nesta barra; por widget font_scale multiplies this",
-          "label": "Escala de Fonte"
-        },
-        "font-weight": {
-          "description": "Peso padrão para os rótulos dos widgets nesta barra.",
-          "label": "Peso da Fonte"
-        },
-        "hover-highlight": {
-          "description": "Colore suavemente o widget sob o ponteiro do mouse com sua própria cor de primeiro plano",
-          "label": "Destaque ao Passar o Mouse"
-        },
-        "layer": {
-          "description": "Use Overlay para mostrar a barra  acima de apps em tela cheia; painéis acoplados acompanham a barra",
-          "label": "Camada Wayland"
-        },
-        "opposite-edge-margin": {
-          "description": "Espaço extra reservado no lado interno da barra, afastado da borda da tela; use quando janelas maximizadas ignorarem os struts"
-        },
-        "panel-overlap": {
-          "description": "Os pixels de um painel anexado se sobrepõem à borda da barra para ocultar a emenda (ajuste se você vir uma linha ou lacuna)",
-          "label": "Sobreposição do Painel"
-        },
-        "position": {
-          "description": "Em qual borda da tela a barra está posicionada"
-        },
         "reserve-space": {
           "description": "Afastar as janelas da borda da barra"
-        },
-        "shadow": {
-          "description": "Projete a sombra da superfície global a partir da barra"
         },
         "show-on-workspace-switch": {
           "description": "Mostra brevemente a barra quando o espaço de trabalho ativo é alterado",
@@ -2037,22 +1953,6 @@
         "start-widgets": {
           "description": "Widgets no lado inicial (esquerdo/superior) da barra",
           "label": "Widgets Iniciais"
-        },
-        "thickness": {
-          "description": "Espessura da barra em pixels",
-          "label": "Espessura"
-        },
-        "widget-color": {
-          "description": "Cor padrão de ícone e rótulo para widgets nesta barra; cores hexadecimais fixas também são suportadas",
-          "label": "Cor do Widget"
-        },
-        "widget-icon-color": {
-          "description": "Substitui a cor do widget para ícones nesta barra; cores hexadecimais fixas também são suportadas",
-          "label": "Cor do Ícone do Widget"
-        },
-        "widget-spacing": {
-          "description": "Espaço entre os widgets da barra",
-          "label": "Espaçamento dos Widgets"
         }
       },
       "desktop": {
@@ -2697,10 +2597,6 @@
           "description": "Adicionar um fundo arredondado em cada item do launcher e da área de transferência",
           "label": "Fundo dos Itens de Lista"
         },
-        "open-near-click-clipboard": {
-          "description": "Quando aberto ao clicar no widget de sua barra, abrir a área de transferência próxima ao widget ao invés de sua Posição",
-          "label": "Abrir Próximo ao Widget Clicado"
-        },
         "open-near-click-control-center": {
           "description": "Quando aberto ao clicar no widget de sua barra, abrir a Central de Configurações próxima ao widget ao invés de sua Posição",
           "label": "Abrir Próximo ao Widget Clicado"
@@ -2709,17 +2605,9 @@
           "description": "Quando aberto ao clicar no widget de sua barra, abrir o Launcher próximo ao widget ao invés de sua Posição",
           "label": "Abrir Próximo ao Widget Clicado"
         },
-        "open-near-click-session": {
-          "description": "Quando aberto ao clicar no widget de sua barra, abrir o Painel de Sessão próximo ao widget ao invés de sua Posição",
-          "label": "Abrir Próximo ao Widget Clicado"
-        },
         "panel-anchor-bar": {
           "description": "Barra à qual os painéis se anexam quando abertos; Deixe vazio para seguir o widget, atalho ou Dock que os abriu",
           "label": "Barra Âncora"
-        },
-        "placement-clipboard": {
-          "description": "Escolha se a área de transferência fica acoplada à barra ou flutua em uma posição escolhida na tela",
-          "label": "Posicionamento"
         },
         "placement-control-center": {
           "description": "Escolha se a Central de Controle fica acoplada à barra ou flutua em uma posição escolhida na tela",
@@ -2729,32 +2617,12 @@
           "description": "Escolha se o launcher fica acoplado à barra ou flutua em uma posição escolhida na tela",
           "label": "Posicionamento"
         },
-        "placement-polkit": {
-          "description": "Escolha se a caixa de diálogo do polkit fica acoplada à barra ou flutua em uma posição escolhida na tela",
-          "label": "Posicionamento"
-        },
-        "placement-session": {
-          "description": "Escolha se o menu de sessão fica acoplado à barra ou flutua em uma posição escolhida na tela",
-          "label": "Posicionamento"
-        },
-        "position-clipboard": {
-          "description": "Fluturante: onde a Área de Transferência fica na tela; Seguir Barra mantém-na perto da barra. Anexado: uma posição ao longo da extremidade da barra alinha-a ao fim da barra",
-          "label": "Posição"
-        },
         "position-control-center": {
           "description": "Fluturante: onde a Central de Controle fica na tela; Seguir Barra mantém-na perto da barra. Anexado: uma posição ao longo da extremidade da barra alinha-a ao fim da barra",
           "label": "Posição"
         },
         "position-launcher": {
           "description": "Fluturante: onde o Launcher fica na tela; Seguir Barra mantém-no perto da barra. Anexado: uma posição ao longo da extremidade da barra alinha-o ao fim da barra",
-          "label": "Posição"
-        },
-        "position-polkit": {
-          "description": "Fluturante: onde a Caixa de Diálogo polkit fica na tela; Seguir Barra mantém-no perto da barra. Anexado: uma posição ao longo da extremidade da barra alinha-a ao fim da barra",
-          "label": "Posição"
-        },
-        "position-session": {
-          "description": "Fluturante: onde o Painel de Sessão fica na tela; Seguir Barra mantém-no perto da barra. Anexado: uma posição ao longo da extremidade da barra alinha-o ao fim da barra",
           "label": "Posição"
         },
         "shadow": {
@@ -2769,10 +2637,6 @@
         "session-actions": {
           "description": "Entradas do painel de sessão, ordem, comandos personalizados e ícones",
           "label": "Entradas"
-        },
-        "session-grid": {
-          "description": "Exibe as ações do painel de sessão em um layout de grade",
-          "label": "Layout de Grade"
         },
         "session-grid-columns": {
           "description": "Número de colunas para o layout em grade",
@@ -3055,9 +2919,6 @@
         "background-opacity": {
           "label": "Opacidade do Plano de Fundo"
         },
-        "contact-shadow": {
-          "label": "Sombra de Contato"
-        },
         "corner-bottom-left": {
           "label": "Raio Inferior Esquerdo"
         },
@@ -3087,9 +2948,6 @@
         },
         "main-axis-padding": {
           "label": "Espaçamento no Eixo Principal"
-        },
-        "opposite-edge-margin": {
-          "label": "Margem Interna"
         },
         "position": {
           "label": "Posição"

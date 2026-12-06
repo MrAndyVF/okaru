@@ -1515,10 +1515,6 @@
           "label": "Samfunnspalett",
           "search-placeholder": "Leita i palettar ..."
         },
-        "corner-roundness": {
-          "description": "Høva inn hyrneradius gjennom alle ilåta og styringar i skalgrensesnittet",
-          "label": "Rundingsgrad på hyrno"
-        },
         "custom-palette": {
           "description": "Vel ein palett frå ~/.config/okaru/palettes/",
           "label": "Sjølvvald palett",
@@ -1596,95 +1592,19 @@
         "background-opacity": {
           "description": "Bakgrunnsuklårleik til stonga"
         },
-        "border": {
-          "description": "Leten for stongomritet; hex-leter er stødde òg.",
-          "label": "Omrit"
-        },
-        "border-width": {
-          "description": "Indre omritsbreidde til stonga",
-          "label": "Omritsbreidde"
-        },
         "center-widgets": {
           "description": "Nøytlar midt i stonga",
           "label": "Nøytlar i midten"
         },
-        "concave-edge-corners": {
-          "description": "Skòra runde skard i to av stonghyrno (krev randmarg = 0); med endemarg = 0 vert hyrno på den indre randa skòra, elles er det hyrno som råkar skjermranda.",
-          "label": "Innvendes randhyrno"
-        },
-        "contact-shadow": {
-          "description": "Mørk letgradient mellom ei bunden fjøl og stonga for å ymta på djupn i saumen"
-        },
-        "content-padding": {
-          "description": "Utfylling i innhaldsområdet på stonga",
-          "label": "Innhaldsutfylling"
-        },
-        "content-scale": {
-          "description": "Storleikstilhøve for stonginnhald",
-          "label": "Innhaldsskala"
-        },
-        "corner-bottom-left": {
-          "description": "Hyrneradius botn venstre på stonga"
-        },
-        "corner-bottom-right": {
-          "description": "Hyrneradius botn høgre på stonga"
-        },
-        "corner-radius": {
-          "description": "Hyrneradius på stonga"
-        },
-        "corner-top-left": {
-          "description": "Hyrneradius topp venstre på stonga"
-        },
-        "corner-top-right": {
-          "description": "Hyrneradius topp høgre på stonga"
-        },
         "dead-zone-action": {
           "description": "Gjerning som køyrer på stongdelane utan nøytel på"
-        },
-        "edge-margin": {
-          "description": "Avstand mellom stonga og nærmaste skjermrand; set til 0 px for å sitja på den randa"
-        },
-        "enabled": {
-          "description": "Vis eller gøym denne stonga"
         },
         "end-widgets": {
           "description": "Nøytlar på enden (høgre / botn) av stonga",
           "label": "Endenøytlar"
         },
-        "ends-margin": {
-          "description": "Styttar stonga frå kvar ende; set til 0 px for full-breidde eller full-høgd"
-        },
-        "font-family": {
-          "description": "Skrifttype for nøytlane på denne stonga; haldt dette tomt for å erva standardskrifttypen (skriftætt per-nøytel overstyrer dette)",
-          "label": "Skrifttype"
-        },
-        "font-weight": {
-          "description": "Standardvekt for nøytelmerkelappar på denne stonga.",
-          "label": "Skriftvekt"
-        },
-        "hover-highlight": {
-          "description": "Lett leta nøytelen under musepeikaren med eigen let",
-          "label": "Framheving ved sviv"
-        },
-        "layer": {
-          "description": "Bruk Overlag for å visa stonga over appar i fullskjerm; bundne fjøler fylgjer stonga.",
-          "label": "Wayland-lag"
-        },
-        "opposite-edge-margin": {
-          "description": "Tilleggsrom på innersida av stonga, bort frå skjermranda; bruk når fullauka ruter ikkje vyrder stag"
-        },
-        "panel-overlap": {
-          "description": "Kor mykje ei bunden fjøl går inn over stongranda for å gøyma saumen, i piksel (måta til om du ser ei lina eller eit gap)",
-          "label": "Paneloverlapp"
-        },
-        "position": {
-          "description": "Kva for skjerm stonga sit på"
-        },
         "reserve-space": {
           "description": "Skyv ruter bort frå stongranda"
-        },
-        "shadow": {
-          "description": "Kasta den ålmenne flateskuggen frå stonga"
         },
         "show-on-workspace-switch": {
           "description": "Openberr stonga ein augneblink når arbeidsromet med åtgaum skifter",
@@ -1693,22 +1613,6 @@
         "start-widgets": {
           "description": "Nøytlar på byrjinga (venstre / topp) av stonga",
           "label": "Byrjingsnøytlar"
-        },
-        "thickness": {
-          "description": "Stongtjukn i piksel",
-          "label": "Tjukn"
-        },
-        "widget-color": {
-          "description": "Standardlet for merke og merkelappar til nøytlar på denne stonga; hex-leter er stødde òg.",
-          "label": "Nøytellet"
-        },
-        "widget-icon-color": {
-          "description": "Overstyrer nøytelleten for merke på denne stonga; hex-leter er stødde òg",
-          "label": "Nøytelmerkelet"
-        },
-        "widget-spacing": {
-          "description": "Rom mellom stongnøytlar",
-          "label": "Nøytelmellomrom"
         }
       },
       "desktop": {
@@ -2245,10 +2149,6 @@
           "description": "Teikna ein avrunda bakgrunn bak kvar veljar- og tavlelisteoppslag",
           "label": "Bakgrunn fo listeoppslag"
         },
-        "open-near-click-clipboard": {
-          "description": "Der tavlefjøla er når du opnar henne med eit trykk på stongnøytelen",
-          "label": "Langs med stonga"
-        },
         "open-near-click-control-center": {
           "description": "Der Styreromsfjøla er når du opnar henne med eit trykk på stongnøytelen",
           "label": "Langs med stonga"
@@ -2257,17 +2157,9 @@
           "description": "Der veljarfjøla er når du opnar henne med eit trykk på stongnøytelen",
           "label": "Langs med stonga"
         },
-        "open-near-click-session": {
-          "description": "Der øyktefjøla er når du opnar henne med eit trykk på stongnøytelen",
-          "label": "Langs med stonga"
-        },
         "panel-anchor-bar": {
           "description": "Stongfjøler bind seg til dette når dei er opna; haldt dette tomt for å fylgja nøytelen, snarvegen eller festepunktet som opna dei",
           "label": "Ankra stong"
-        },
-        "placement-clipboard": {
-          "description": "Vel om tavla er bunden til stonga eller flyter i ein stad du vel",
-          "label": "Stad"
         },
         "placement-control-center": {
           "description": "Vel om Styreromet er bunden til stonga eller flyter i ein stad du vel",
@@ -2277,32 +2169,12 @@
           "description": "Vel om programveljaren er bunden til stongaeller flyter i ein stad du vel",
           "label": "Stad"
         },
-        "placement-polkit": {
-          "description": "Vel om polkitleieteksten er bunden til stonga eller flyter i ein stad du vel",
-          "label": "Stadsetjing"
-        },
-        "placement-session": {
-          "description": "Vel om øyktefjøla er bunden til stonga eller flyter i ein stad du vel",
-          "label": "Stad"
-        },
-        "position-clipboard": {
-          "description": "Det utklippstavla flyt på skjermen; Fylg stonga held henne nær stonga",
-          "label": "Stad"
-        },
         "position-control-center": {
           "description": "Der Styreromet flyt på skjermen; Fylg stonga held det nært stonga",
           "label": "Stad"
         },
         "position-launcher": {
           "description": "Der programveljaren flyt på skjermen; Fylg stonga held han nær stonga",
-          "label": "Stad"
-        },
-        "position-polkit": {
-          "description": "Der polkitleietekst flyt på skjermen; Fylg stonga held han nær stonga",
-          "label": "Stad"
-        },
-        "position-session": {
-          "description": "Der øyktefjøla flyt på skjermen; Fylg stonga held henne nær stonga",
           "label": "Stad"
         },
         "shadow": {
@@ -2317,10 +2189,6 @@
         "session-actions": {
           "description": "Øykteval, rekkjefylgje, sjølvvalde kommandoar og merke",
           "label": "Val"
-        },
-        "session-grid": {
-          "description": "Vis gjerder på øyktefjøla i rutenett",
-          "label": "Rutenett"
         },
         "session-grid-columns": {
           "description": "Kor mange søyler rutenettet har",
@@ -2538,9 +2406,6 @@
         "background-opacity": {
           "label": "Bakgrunnsuklårleik"
         },
-        "contact-shadow": {
-          "label": "Møteskugge"
-        },
         "corner-bottom-left": {
           "label": "Radius botn venstre"
         },
@@ -2570,9 +2435,6 @@
         },
         "main-axis-padding": {
           "label": "Utfylling langs med hovudlina"
-        },
-        "opposite-edge-margin": {
-          "label": "Motsette randavstand"
         },
         "position": {
           "label": "Stad"
