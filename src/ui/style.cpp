@@ -4,14 +4,13 @@
 
 namespace {
 
-  float g_cornerRadiusScale = 1.0F;
+  float g_cornerRadiusScale = 0.0F; // OKARU: esquinas rectas en todo el sistema
   bool g_buttonBordersEnabled = true;
   bool g_inputBordersEnabled = true;
   bool g_popupBordersEnabled = true;
   bool g_rtl = false;
   bool g_popupShadowsEnabled = true;
   bool g_cardBordersEnabled = true;
-  bool g_closeButtonsEnabled = true;
 
 } // namespace
 
@@ -62,8 +61,6 @@ namespace Style {
   bool popupShadowsEnabled() noexcept { return g_popupShadowsEnabled; }
   void setPopupShadowsEnabled(bool enabled) { g_popupShadowsEnabled = enabled; }
 
-  bool closeButtonsEnabled() noexcept { return g_closeButtonsEnabled; }
-  void setCloseButtonsEnabled(bool enabled) { g_closeButtonsEnabled = enabled; }
 
   float scaledRadius(float radius, float localScale) noexcept { return radius * localScale * g_cornerRadiusScale; }
 

@@ -19,7 +19,6 @@ namespace okaru::config::schema {
 
   // Shell.
   inline constexpr Range<float> kAnimationSpeedRange{0.1F, 4.0F, 0.05F};
-  inline constexpr Range<float> kCornerRadiusScaleRange{0.0F, 2.0F, 0.05F};
   inline constexpr Range<std::int64_t> kLauncherWidthRange{560, 1100, 10};
   inline constexpr Range<std::int64_t> kNotificationWidthRange{240, 500, 10};
   inline constexpr Range<std::int64_t> kScreenCornersSizeRange{1, 100, 1};
@@ -35,7 +34,6 @@ namespace okaru::config::schema {
 
   // Bar.
   inline constexpr Range<std::int64_t> kBarAutoHideDelayMsRange{0, 600000, 1000};
-  inline constexpr Range<float> kBarFontScaleRange{0.2F, 2.5F, 0.01F};
   inline constexpr Range<float> kBarCapsuleBorderWidthRange{0.0F, 8.0F, 0.5F};
   inline constexpr Range<std::int64_t> kBarCapsuleAccordionMsRange{0, 2000, 25};
 

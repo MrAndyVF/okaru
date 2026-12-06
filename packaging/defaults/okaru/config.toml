@@ -111,9 +111,6 @@ settings_window_translucent = true
     [shell.screenshot]
     confirm_region = true
 
-    [shell.session]
-    grid = true
-
 [theme]
 mode = "light"
 source = "wallpaper"
@@ -121,7 +118,7 @@ wallpaper_scheme = "m3-tonal-spot"
 pure_black_dark = true
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "hyprtoolkit", "kcolorscheme", "kitty", "qt" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "hyprtoolkit", "foot", "kcolorscheme", "qt" ]
     community_ids = [
         "claude-code",
         "zen-browser",
@@ -155,7 +152,7 @@ icon_size = 32
 item_spacing = 6
 launcher_position = "start"
 margin_edge = 10
-pinned = [ "dev.okaru.Files", "firefox", "kitty", "org.localsend.localsend_app" ]
+pinned = [ "dev.okaru.Files", "firefox", "foot", "org.localsend.localsend_app" ]
 reserve_space = true
 show_dots = true
 show_running = true

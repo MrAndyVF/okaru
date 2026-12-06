@@ -1084,11 +1084,6 @@
       "custom-schedule-times": "사용자 정의 일정에는 HH:MM 형식의 일출 및 일몰 시간이 모두 필요합니다.",
       "export-config": "설정 내보내기 저장에 실패했습니다.",
       "export-wallpaper-palette": "배경 화면 팔레트를 사용자 팔레트로 저장할 수 없습니다.",
-      "monitor-override": {
-        "create": "모니터 재정의를 생성할 수 없습니다.",
-        "delete": "모니터 재정의를 삭제할 수 없습니다.",
-        "rename": "모니터 재정의의 이름을 변경할 수 없습니다."
-      },
       "reset-page": "일부 설정을 초기화하는 데 실패했습니다.",
       "support-report": "지원 보고서 저장에 실패했습니다.",
       "sync-greeter": "OKARU Greeter와 모양을 동기화할 수 없습니다.",
@@ -1362,10 +1357,6 @@
         "top-right": "상단 우측"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "연결됨",
-          "floating": "플로팅"
-        },
         "panel-transparency": {
           "glass": "유리",
           "soft": "부드럽게",
@@ -1437,14 +1428,6 @@
       "panels": {
         "layer": {
           "label": "레이어"
-        },
-        "open-near-click": {
-          "description": "바 위젯을 클릭하여 패널이 배치되는 위치",
-          "label": "클릭한 위젯 근처에서 열기"
-        },
-        "placement": {
-          "description": "패널을 바에 연결하거나 바 가장자리 근처에 플로팅으로 설정",
-          "label": "배치"
         },
         "position": {
           "description": "패널이 플로팅일 때 화면 위치",
@@ -1569,10 +1552,6 @@
           "label": "커뮤니티 팔레트",
           "search-placeholder": "팔레트 검색…"
         },
-        "corner-roundness": {
-          "description": "쉘 UI 컨테이너 및 컨트롤 전반에 걸쳐 모서리 반지름 조절",
-          "label": "모서리 둥글기"
-        },
         "custom-palette": {
           "description": "~/.config/okaru/palettes/에서 팔레트 선택",
           "label": "사용자 팔레트",
@@ -1653,98 +1632,19 @@
         "background-opacity": {
           "description": "바의 배경 불투명도"
         },
-        "border": {
-          "description": "바 외곽선의 색상 역할. 고정 Hex 색상도 지원됩니다",
-          "label": "테두리"
-        },
-        "border-width": {
-          "description": "바의 내부 외곽선 너비",
-          "label": "테두리 너비"
-        },
         "center-widgets": {
           "description": "바의 가운데에 위치한 위젯",
           "label": "가운데 위젯"
         },
-        "concave-edge-corners": {
-          "description": "바의 모서리 두 곳에 오목한 홈을 파냅니다(가장자리 여백이 0이어야 함). 끝단 여백이 0이면 바의 안쪽 테두리 모서리가 파이고, 0이 아니면 화면 가장자리에 닿은 모서리가 파입니다.",
-          "label": "오목한 가장자리 모서리"
-        },
-        "contact-shadow": {
-          "description": "연결된 패널과 바 사이에 어두운 그라데이션을 적용하여 접합부의 입체감을 표현"
-        },
-        "content-padding": {
-          "description": "바 콘텐츠 영역 내부 여백",
-          "label": "콘텐츠 여백"
-        },
-        "content-scale": {
-          "description": "바 콘텐츠의 크기 배율",
-          "label": "콘텐츠 배율"
-        },
-        "corner-bottom-left": {
-          "description": "바의 왼쪽 하단 모서리 반지름"
-        },
-        "corner-bottom-right": {
-          "description": "바의 오른쪽 하단 모서리 반지름"
-        },
-        "corner-radius": {
-          "description": "바의 모서리 반지름"
-        },
-        "corner-top-left": {
-          "description": "바의 왼쪽 상단 모서리 반지름"
-        },
-        "corner-top-right": {
-          "description": "바의 오른쪽 상단 모서리 반지름"
-        },
         "dead-zone-action": {
           "description": "위젯이 덮고 있지 않은 바 영역을 클릭할 때 실행할 작업입니다. 기본값으로 두려면 비워두세요"
-        },
-        "edge-margin": {
-          "description": "바와 바가 위치한 화면 가장자리 사이의 간격입니다. 화면 가장자리에 완전히 밀착시키려면 0 px로 설정하세요"
-        },
-        "enabled": {
-          "description": "이 바를 표시하거나 숨깁니다"
         },
         "end-widgets": {
           "description": "바의 끝 (오른쪽/아래) 쪽에 위치한 위젯",
           "label": "끝 위젯"
         },
-        "ends-margin": {
-          "description": "바 길이 방향의 양쪽 끝에서 바를 줄입니다. 0px로 설정하면 전체 너비 또는 전체 높이의 바가 됩니다"
-        },
-        "font-family": {
-          "description": "이 바의 위젯에 사용할 글꼴. 비워 두면 전역 글꼴을 상속합니다 (위젯별 글꼴 패밀리 설정이 이를 재정의합니다)",
-          "label": "글꼴 패밀리"
-        },
-        "font-scale": {
-          "label": "폰트 크기"
-        },
-        "font-weight": {
-          "description": "이 바의 위젯 레이블 기본 두께.",
-          "label": "글꼴 두께"
-        },
-        "hover-highlight": {
-          "description": "마우스 포인터 아래의 위젯을 해당 전경 색상으로 부드럽게 틴팅",
-          "label": "마우스 오버 하이라이트"
-        },
-        "layer": {
-          "description": "오버레이를 사용하여 전체 화면 앱 위로 바를 표시합니다. 연결된 패널도 바의 설정을 따릅니다.",
-          "label": "Wayland 레이어"
-        },
-        "opposite-edge-margin": {
-          "description": "바의 안쪽(화면 가장자리 반대편)에 할당할 추가 예약 공간. 최대화된 창이 Strut을 무시하고 침범할 때 사용하세요"
-        },
-        "panel-overlap": {
-          "description": "이음새를 숨기기 위해 연결된 패널이 바 가장자리와 겹치는 픽셀 수 (선이나 간격이 보이면 조정하세요)",
-          "label": "패널 겹침"
-        },
-        "position": {
-          "description": "바가 위치할 화면 가장자리"
-        },
         "reserve-space": {
           "description": "창을 바 가장자리에서 밀어냅니다"
-        },
-        "shadow": {
-          "description": "바에서 전역 표면 그림자를 드리웁니다"
         },
         "show-on-workspace-switch": {
           "description": "활성 작업 공간이 변경될 때 바를 잠깐 표시",
@@ -1753,22 +1653,6 @@
         "start-widgets": {
           "description": "바의 시작 (왼쪽/위) 쪽에 위치한 위젯",
           "label": "시작 위젯"
-        },
-        "thickness": {
-          "description": "바 두께 (픽셀)",
-          "label": "두께"
-        },
-        "widget-color": {
-          "description": "이 바의 위젯 기본 아이콘 및 레이블 색상 역할. 고정 Hex 색상도 지원됩니다",
-          "label": "위젯 색상"
-        },
-        "widget-icon-color": {
-          "description": "이 바의 아이콘에만 위젯 색상을 재정의합니다. 고정 Hex 색상도 지원됩니다",
-          "label": "위젯 아이콘 색상"
-        },
-        "widget-spacing": {
-          "description": "바 위젯 사이의 간격",
-          "label": "위젯 간격"
         }
       },
       "desktop": {
@@ -2302,64 +2186,16 @@
           "description": "각 런처 및 클립보드 목록 항목 뒤에 둥근 배경 그리기",
           "label": "목록 항목 배경"
         },
-        "open-near-click-clipboard": {
-          "description": "클립보드 패널을 연 바 위젯 근처에 클립보드 패널을 위치시킵니다. 바 트리거 없이 열리는 경우에는 가운데에 위치합니다",
-          "label": "클릭한 위젯 근처에서 열기"
-        },
-        "open-near-click-control-center": {
-          "description": "제어 센터를 연 바 위젯 근처에 제어 센터를 위치시킵니다. 바 트리거 없이 열리는 경우에는 가운데에 위치합니다",
-          "label": "클릭한 위젯 근처에서 열기"
-        },
         "open-near-click-launcher": {
           "description": "런처를 연 바 위젯 근처에 런처를 위치시킵니다. 바 트리거 없이 열리는 경우에는 가운데에 위치합니다",
           "label": "클릭한 위젯 근처에서 열기"
-        },
-        "open-near-click-session": {
-          "description": "세션 패널을 연 바 위젯 근처에 세션 패널을 위치시킵니다. 바 트리거 없이 열리는 경우에는 가운데에 위치합니다",
-          "label": "클릭한 위젯 근처에서 열기"
-        },
-        "panel-anchor-bar": {
-          "description": "단축키 또는 독에서 열릴 때 패널이 연결될 바. 비워 두면 패널을 연 위젯을 따릅니다",
-          "label": "앵커 바"
-        },
-        "placement-clipboard": {
-          "description": "클립보드를 바에 연결하거나 선택한 화면 위치에 플로팅할지 선택",
-          "label": "배치"
-        },
-        "placement-control-center": {
-          "description": "제어 센터를 바에 연결하거나 선택한 화면 위치에 플로팅할지 선택",
-          "label": "배치"
         },
         "placement-launcher": {
           "description": "런처를 바에 연결하거나 선택한 화면 위치에 플로팅할지 선택",
           "label": "배치"
         },
-        "placement-polkit": {
-          "description": "polkit 프롬프트를 바에 연결하거나 선택한 화면 위치에 플로팅할지 선택",
-          "label": "배치"
-        },
-        "placement-session": {
-          "description": "세션 패널을 바에 연결하거나 선택한 화면 위치에 플로팅할지 선택",
-          "label": "배치"
-        },
-        "position-clipboard": {
-          "description": "클립보드가 화면에서 플로팅될 위치. 바 따르기는 바 근처에 유지합니다",
-          "label": "위치"
-        },
-        "position-control-center": {
-          "description": "제어 센터가 화면에서 플로팅될 위치. 바 따르기는 바 근처에 유지합니다",
-          "label": "위치"
-        },
         "position-launcher": {
           "description": "런처가 화면에서 플로팅될 위치. 바 따르기는 바 근처에 유지합니다",
-          "label": "위치"
-        },
-        "position-polkit": {
-          "description": "polkit 프롬프트가 화면에서 플로팅될 위치. 바 따르기는 바 근처에 유지합니다",
-          "label": "위치"
-        },
-        "position-session": {
-          "description": "세션 패널이 화면에서 플로팅될 위치. 바 따르기는 바 근처에 유지합니다",
           "label": "위치"
         },
         "shadow": {
@@ -2374,10 +2210,6 @@
         "session-actions": {
           "description": "세션 패널 항목, 순서, 사용자 명령어 및 아이콘",
           "label": "항목"
-        },
-        "session-grid": {
-          "description": "세션 패널 작업을 그리드 레이아웃으로 표시",
-          "label": "그리드 레이아웃"
         },
         "session-grid-columns": {
           "description": "그리드 레이아웃의 열 수",
@@ -2607,9 +2439,6 @@
         "background-opacity": {
           "label": "배경 불투명도"
         },
-        "contact-shadow": {
-          "label": "접촉 그림자"
-        },
         "corner-bottom-left": {
           "label": "왼쪽 하단 반지름"
         },
@@ -2639,9 +2468,6 @@
         },
         "main-axis-padding": {
           "label": "주 축 여백"
-        },
-        "opposite-edge-margin": {
-          "label": "반대 가장자리 여백"
         },
         "position": {
           "label": "위치"
@@ -3350,10 +3176,6 @@
         "custom-image-colorize": {
           "description": "위젯 아이콘 색상 설정으로 사용자 정의 이미지를 틴팅",
           "label": "사용자 정의 이미지 채색"
-        },
-        "detached-panel": {
-          "description": "서랍을 바에 합치는 대신 자체 배경을 가진 플로팅 패널로 열기",
-          "label": "분리된 패널"
         },
         "device": {
           "description": "모니터링 또는 제어할 장치",

@@ -12,14 +12,6 @@ namespace scripting {
       return std::ranges::any_of(entry.settings, [&](const ManifestField& field) { return field.key == key; });
     }
 
-    ManifestField makePlacementField(std::string_view entryId, std::string_view defaultValue) {
-      ManifestField field;
-      field.key = panelShellSettingKey(entryId, "placement");
-      field.type = ManifestFieldType::Select;
-      field.stringDefault = std::string(defaultValue);
-      return field;
-    }
-
     ManifestField makePositionField(std::string_view entryId, std::string_view defaultValue) {
       ManifestField field;
       field.key = panelShellSettingKey(entryId, "position");
@@ -36,14 +28,6 @@ namespace scripting {
       return field;
     }
 
-    ManifestField makeOpenNearClickField(std::string_view entryId, bool defaultValue) {
-      ManifestField field;
-      field.key = panelShellSettingKey(entryId, "open_near_click");
-      field.type = ManifestFieldType::Bool;
-      field.boolDefault = defaultValue;
-      return field;
-    }
-
     [[nodiscard]] std::string settingString(
         const std::unordered_map<std::string, WidgetSettingValue>& settings, std::string_view key,
         std::string_view fallback
@@ -56,22 +40,6 @@ namespace scripting {
         return *value;
       }
       return std::string(fallback);
-    }
-
-    [[nodiscard]] bool settingBool(
-        const std::unordered_map<std::string, WidgetSettingValue>& settings, std::string_view key, bool fallback
-    ) {
-      const auto it = settings.find(std::string(key));
-      if (it == settings.end()) {
-        return fallback;
-      }
-      if (const auto* value = std::get_if<bool>(&it->second)) {
-        return *value;
-      }
-      if (const auto* value = std::get_if<std::int64_t>(&it->second)) {
-        return *value != 0;
-      }
-      return fallback;
     }
 
   } // namespace
@@ -108,16 +76,6 @@ namespace scripting {
     }
   }
 
-  PanelPlacement panelPlacementFromString(std::string_view value, PanelPlacement fallback) noexcept {
-    if (value == "attached") {
-      return PanelPlacement::Floating; // OKARU: "attached" se lee como flotante
-    }
-    if (value == "floating") {
-      return PanelPlacement::Floating;
-    }
-    return fallback;
-  }
-
   bool isValidPanelPosition(std::string_view value) noexcept { return std::ranges::contains(kPanelPositions, value); }
 
   bool isValidPanelKeyboardFocus(std::string_view value) noexcept {
@@ -137,17 +95,12 @@ namespace scripting {
       const PluginEntry& entry, const std::unordered_map<std::string, WidgetSettingValue>& settings
   ) {
     PluginPanelShellConfig config;
-    const std::string placementKey = panelShellSettingKey(entry.id, "placement");
     const std::string positionKey = panelShellSettingKey(entry.id, "position");
-    const std::string openNearClickKey = panelShellSettingKey(entry.id, "open_near_click");
     const std::string layerKey = panelShellSettingKey(entry.id, "layer");
-    config.placement = PanelPlacement::Floating; // OKARU: sin attached
-    (void)placementKey;
     config.position = settingString(settings, positionKey, entry.panelPositionDefault);
     if (!isValidPanelPosition(config.position)) {
       config.position = entry.panelPositionDefault;
     }
-    config.openNearClick = settingBool(settings, openNearClickKey, entry.panelOpenNearClickDefault);
     config.layer = settingString(settings, layerKey, entry.panelLayerDefault);
     if (!isValidPanelLayer(config.layer)) {
       config.layer = entry.panelLayerDefault;

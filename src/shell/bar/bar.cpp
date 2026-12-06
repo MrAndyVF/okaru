@@ -763,8 +763,7 @@ namespace {
         && a.marginEnds == b.marginEnds
         && a.marginEdge == b.marginEdge
         && a.shadow == b.shadow
-        && sameShadowSurface
-        && a.monitorOverrides == b.monitorOverrides;
+        && sameShadowSurface;
   }
 
   bool barSurfaceOrderRequiresRecreate(const std::vector<BarConfig>& previous, const std::vector<BarConfig>& next) {

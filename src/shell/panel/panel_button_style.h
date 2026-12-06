@@ -5,13 +5,8 @@
 
 namespace panel_button_style {
 
-  inline void configureHeaderIconButton(Button& button, float scale) {
-    button.setVariant(ButtonVariant::Default);
-    button.setGlyphSize(Style::fontSizeBody * scale);
-    button.setMinWidth(Style::controlHeightSm * scale);
-    button.setMinHeight(Style::controlHeightSm * scale);
-    button.setPadding(Style::spaceXs * scale);
-    button.setRadius(Style::scaledRadiusMd(scale));
-  }
+  // Acciones de icono en cabeceras: fantasma, igual que la ✕ de cerrar. Los botones con recuadro quedan para las
+  // acciones principales.
+  inline void configureHeaderIconButton(Button& button, float /*scale*/) { button.setVariant(ButtonVariant::Ghost); }
 
 } // namespace panel_button_style

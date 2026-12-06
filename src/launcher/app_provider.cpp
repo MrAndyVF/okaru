@@ -73,20 +73,6 @@ namespace {
     return std::max({nameScore, genericScore, keywordScore, catScore, idScore, execScore});
   }
 
-  double scoreAction(std::string_view pattern, const DesktopAction& action) {
-    if (pattern.empty()) {
-      return 0.0;
-    }
-
-    double nameScore = FuzzyMatch::score(pattern, action.nameLower) * 5.0;
-    if (FuzzyMatch::isMatch(nameScore) && action.nameLower.starts_with(pattern)) {
-      nameScore += 500.0;
-    }
-    const double execScore = FuzzyMatch::score(pattern, action.execLower);
-
-    return std::max(nameScore, execScore);
-  }
-
   struct AppCategoryDef {
     std::string_view id;
     std::string_view glyph;

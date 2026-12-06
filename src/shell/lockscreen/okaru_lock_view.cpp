@@ -7,6 +7,7 @@
 #include "render/scene/node.h"
 #include "ui/builders.h"
 #include "ui/controls/box.h"
+#include "ui/controls/glyph.h"
 #include "ui/controls/image.h"
 #include "ui/controls/input.h"
 #include "ui/controls/label.h"
@@ -32,43 +33,17 @@ namespace lockscreen {
     constexpr Color kFieldFill = rgba(0.0F, 0.0F, 0.0F, 0.35F);
     constexpr std::size_t kMaxDots = 24;
     constexpr float kLogoAspect = kOkaruLogoAspect;
-    // Tipografía pixelada para el usuario, a juego con los bloques del logo (paquete ttf-bigblueterminal-nerd).
-    constexpr const char* kPixelFont = "BigBlueTermPlus Nerd Font";
+    // La fuente de OKARU (paquete ttf-jetbrains-mono-nerd), igual que el nombre del logo.
+    constexpr const char* kFont = "JetBrainsMono Nerd Font";
 
     std::string hexOf(const Color& c) {
       const auto ch = [](float v) { return static_cast<int>(std::lround(std::clamp(v, 0.0F, 1.0F) * 255.0F)); };
       return std::format("#{:02x}{:02x}{:02x}", ch(c.r), ch(c.g), ch(c.b));
     }
 
-    // Copia de un SVG de assets con un relleno cambiado de color, en $XDG_RUNTIME_DIR (se rehace al cambiar
-    // la paleta): el kanji del logo en el acento, el candado en acento o rojo.
-    std::string tintedAsset(const std::string& asset, std::string_view fill, const std::string& hex) {
-      std::ifstream in(paths::assetPath(asset));
-      std::stringstream buffer;
-      buffer << in.rdbuf();
-      std::string svg = buffer.str();
-      if (svg.empty()) {
-        return {};
-      }
-      if (const auto at = svg.find(fill); at != std::string::npos) {
-        std::string replaced(fill);
-        replaced.replace(replaced.size() - 8, 7, hex); // fill="#rrggbb": el color son los 7 antes de la comilla
-        svg.replace(at, fill.size(), replaced);
-      }
-      const char* runtime = std::getenv("XDG_RUNTIME_DIR");
-      const std::filesystem::path dir = runtime != nullptr && runtime[0] != '\0'
-          ? std::filesystem::path(runtime)
-          : std::filesystem::temp_directory_path();
-      std::string stem = std::filesystem::path(asset).stem().string();
-      const auto path = dir / std::format("okaru-lock-{}-{}.svg", stem, hex.substr(1));
-      std::ofstream(path, std::ios::trunc) << svg;
-      return path.string();
-    }
-
-    // Todo el texto en la tipografía pixelada, a juego con los bloques del logo y los iconos.
     Label* addLabel(Node& root, std::int32_t zIndex) {
       Label* out = nullptr;
-      auto label = ui::label({.out = &out, .fontFamily = std::string(kPixelFont), .maxLines = 1});
+      auto label = ui::label({.out = &out, .fontFamily = std::string(kFont), .maxLines = 1});
       label->setZIndex(zIndex);
       root.addChild(std::move(label));
       return out;
@@ -84,7 +59,7 @@ namespace lockscreen {
 
   } // namespace
 
-  std::string okaruLogoPath(const Color& kanji, const Color& name) {
+  std::string okaruLogoPath(const Color& from, const Color& to) {
     std::ifstream in(paths::assetPath("okaru-logo.svg"));
     std::stringstream buffer;
     buffer << in.rdbuf();
@@ -92,24 +67,39 @@ namespace lockscreen {
     if (svg.empty()) {
       return {};
     }
-    const std::string kanjiHex = hexOf(kanji);
-    const std::string nameHex = hexOf(name);
-    const auto recolor = [&svg](std::string_view from, const std::string& to) {
-      if (const auto at = svg.find(from); at != std::string::npos) {
-        std::string replaced(from);
-        replaced.replace(replaced.size() - 8, 7, to); // fill="#rrggbb": el color son los 7 antes de la comilla
-        svg.replace(at, from.size(), replaced);
+    const std::string fromHex = hexOf(from);
+    const std::string toHex = hexOf(to);
+    const auto recolor = [&svg](std::string_view stop, const std::string& hex) {
+      if (const auto at = svg.find(stop); at != std::string::npos) {
+        svg.replace(at + stop.size() - 8, 7, hex); // stop-color="#rrggbb": el color son los 7 antes de la comilla
       }
     };
-    recolor("id=\"kanji\" fill=\"#7095c8\"", kanjiHex);
-    recolor("id=\"name\" fill=\"#ffffff\"", nameHex);
-    recolor("id=\"shadow\" fill=\"#ffffff\"", nameHex);
+    recolor("stop-color=\"#7095c8\"", fromHex);
+    recolor("stop-color=\"#c89570\"", toHex);
     const char* runtime = std::getenv("XDG_RUNTIME_DIR");
     const std::filesystem::path dir = runtime != nullptr && runtime[0] != '\0' ? std::filesystem::path(runtime)
                                                                                : std::filesystem::temp_directory_path();
-    const auto path = dir / std::format("okaru-logo-{}-{}.svg", kanjiHex.substr(1), nameHex.substr(1));
+    const auto path = dir / std::format("okaru-logo-{}-{}.svg", fromHex.substr(1), toHex.substr(1));
     std::ofstream(path, std::ios::trunc) << svg;
     return path.string();
+  }
+
+  Color readableOnDark(const Color& color) {
+    const auto luminance = [](const Color& c) {
+      const auto lin = [](float v) { return v <= 0.03928F ? v / 12.92F : std::pow((v + 0.055F) / 1.055F, 2.4F); };
+      return 0.2126F * lin(c.r) + 0.7152F * lin(c.g) + 0.0722F * lin(c.b);
+    };
+    float h = 0.0F;
+    float s = 0.0F;
+    float l = 0.0F;
+    rgbToHsl(color, h, s, l);
+    s = std::max(s, 0.45F); // un tono apagado se vuelve gris al aclararlo
+    Color out = hsl(h, s, l, color.a);
+    while (luminance(out) < 0.40F && l < 0.95F) {
+      l += 0.02F;
+      out = hsl(h, s, l, color.a);
+    }
+    return out;
   }
 
   void OkaruLockView::build(Node& root) {
@@ -117,7 +107,7 @@ namespace lockscreen {
     root.addChild(ui::image({.out = &m_logo, .fit = ImageFit::Contain}));
     m_logo->setZIndex(3);
     m_user = addLabel(root, 3);
-    root.addChild(ui::image({.out = &m_lockIcon, .fit = ImageFit::Contain}));
+    root.addChild(ui::glyph({.out = &m_lockIcon, .glyph = "lock-filled"}));
     m_lockIcon->setZIndex(3);
     root.addChild(ui::box({.out = &m_field, .configure = [](Box& box) { box.setZIndex(3); }}));
     m_fieldText = addLabel(root, 5);
@@ -160,9 +150,9 @@ namespace lockscreen {
     }
     m_buttons.clear();
     for (auto& action : actions) {
-      ActionButton button{.iconName = action.icon};
+      ActionButton button{};
       auto box = ui::box({.out = &button.box});
-      box->addChild(ui::image({.out = &button.icon, .fit = ImageFit::Contain}));
+      box->addChild(ui::glyph({.out = &button.icon, .glyph = action.icon}));
       auto area = ui::inputArea({.out = &button.area});
       area->setOnEnter([this, box = button.box, label = action.label](const InputArea::PointerData&) {
         box->setFill(rgba(1.0F, 1.0F, 1.0F, 0.14F));
@@ -207,12 +197,13 @@ namespace lockscreen {
   }
 
   void OkaruLockView::syncLogo(Renderer& renderer, int heightPx) {
-    const std::string accent = hexOf(colorForRole(ColorRole::Primary));
-    const std::string key = std::format("{}@{}", accent, heightPx);
+    const Color from = readableOnDark(colorForRole(ColorRole::Primary));
+    const Color to = readableOnDark(colorForRole(ColorRole::Tertiary));
+    const std::string key = std::format("{}{}@{}", hexOf(from), hexOf(to), heightPx);
     if (key == m_logoKey) {
       return;
     }
-    const std::string path = okaruLogoPath(colorForRole(ColorRole::Primary), rgba(1.0F, 1.0F, 1.0F, 1.0F));
+    const std::string path = okaruLogoPath(from, to);
     // Se rasteriza con el lado mayor al ancho que va a ocupar.
     const int targetSize = static_cast<int>(std::lround(static_cast<float>(heightPx) * kLogoAspect));
     if (!path.empty() && m_logo->setSourceFile(renderer, path, targetSize, false)) {
@@ -224,13 +215,14 @@ namespace lockscreen {
     setVisible(true);
     const float s = std::clamp(height / 1080.0F, 0.7F, 2.0F); // todo escala con la altura (1080 p = 1)
     const Color accent = colorForRole(ColorRole::Primary);
+    const Color accentOnDark = readableOnDark(accent);
     const Color error = colorForRole(ColorRole::Error);
 
     m_veil->setStyle(RoundedRectStyle{.fill = kVeil, .fillMode = FillMode::Solid});
     m_veil->setPosition(0.0F, 0.0F);
     m_veil->setSize(width, height);
 
-    // Logo: 郁 (acento) + OKARU, centrado un poco por encima de la mitad.
+    // Logo: 郁 + OKARU con el degradado de la paleta, centrado un poco por encima de la mitad.
     const float logoHeight = std::round(150.0F * s);
     const float logoWidth = std::round(logoHeight * kLogoAspect);
     syncLogo(renderer, static_cast<int>(logoHeight));
@@ -257,25 +249,19 @@ namespace lockscreen {
     m_field->setStyle(
         RoundedRectStyle{
             .fill = kFieldFill,
-            .border = state.statusError ? error : accent,
+            .border = state.statusError ? error : accentOnDark,
             .fillMode = FillMode::Solid,
             .borderWidth = std::max(2.0F, std::round(2.0F * s)),
         }
     );
     m_field->setPosition(fieldX, fieldY);
     m_field->setSize(fieldW, fieldH);
-    // Iconos de 12 px de rejilla: múltiplos enteros para que cada pixel quede nítido.
-    const float lockSize = std::round(12.0F * std::max(2.0F, std::round(2.0F * s)));
-    const std::string lockHex = hexOf(state.statusError ? error : accent);
-    const std::string lockKey = std::format("{}@{}", lockHex, lockSize);
-    if (lockKey != m_lockIconKey) {
-      const std::string path = tintedAsset("pixel-icons/lock.svg", "fill=\"#ffffff\"", lockHex);
-      if (!path.empty() && m_lockIcon->setSourceFile(renderer, path, static_cast<int>(lockSize), false)) {
-        m_lockIconKey = lockKey;
-      }
-    }
+    const float lockSize = std::round(26.0F * s);
+    m_lockIcon->setGlyphSize(lockSize);
+    m_lockIcon->setColor(state.statusError ? error : accentOnDark);
     m_lockIcon->setPosition(fieldX - lockSize - 18.0F * s, std::round(fieldY + (fieldH - lockSize) * 0.5F));
     m_lockIcon->setSize(lockSize, lockSize);
+    m_lockIcon->measure(renderer); // centra la tinta del glifo en su caja
     if (m_input != nullptr) {
       m_input->setOpacity(0.0F);
       m_input->setControlHeight(fieldH);
@@ -290,7 +276,7 @@ namespace lockscreen {
       m_fieldText->setColor(kText);
       m_fieldText->setText(dots);
     } else {
-      // Mismo tamaño y tono que el usuario: con el gris tenue la fuente pixelada se veía distinta.
+      // Mismo tamaño y tono que el usuario.
       m_fieldText->setFontSize(22.0F * s);
       m_fieldText->setColor(kMuted);
       m_fieldText->setText(state.placeholder);
@@ -322,13 +308,11 @@ namespace lockscreen {
       button.box->setFill(rgba(1.0F, 1.0F, 1.0F, 0.0F));
       button.box->setBorder(kFaint, 1.0F);
       button.box->setSize(buttonSize, buttonSize);
-      (void)button.icon->setSourceFile(
-          renderer, paths::assetPath("pixel-icons/" + button.iconName + ".svg").string(), static_cast<int>(iconSize),
-          false
-      );
-      button.icon->setOpacity(0.94F);
+      button.icon->setGlyphSize(iconSize);
+      button.icon->setColor(kText);
       button.icon->setPosition(std::round((buttonSize - iconSize) * 0.5F), std::round((buttonSize - iconSize) * 0.5F));
       button.icon->setSize(iconSize, iconSize);
+      button.icon->measure(renderer);
       button.area->setPosition(0.0F, 0.0F);
       button.area->setSize(buttonSize, buttonSize);
     }
@@ -346,6 +330,43 @@ namespace lockscreen {
     m_actionHint->setColor(kMuted);
     if (!m_hovered.empty()) {
       placeCentered(renderer, *m_actionHint, width, rowY - 30.0F * s);
+    }
+
+    // Posiciones finales para la entrada en cascada (applyReveal las desplaza desde aquí).
+    m_revealShift = 18.0F * s;
+    m_revealItems.clear();
+    const auto add = [this](Node* node, int step) {
+      if (node != nullptr) {
+        m_revealItems.push_back({.node = node, .x = node->x(), .y = node->y(), .step = step});
+      }
+    };
+    add(m_logo, 0);
+    add(m_user, 1);
+    for (Node* node : std::initializer_list<Node*>{m_lockIcon, m_field, m_fieldText, m_status}) {
+      add(node, 2);
+    }
+    add(m_actions, 3);
+    add(m_actionHint, 3);
+    applyReveal();
+  }
+
+  void OkaruLockView::setReveal(float reveal) {
+    reveal = std::clamp(reveal, 0.0F, 1.0F);
+    if (reveal == m_reveal) {
+      return;
+    }
+    m_reveal = reveal;
+    applyReveal();
+  }
+
+  void OkaruLockView::applyReveal() {
+    // Cada paso ocupa el 40 % del recorrido y empieza un 12 % después del anterior; el primero, al 30 %, cuando
+    // la transición ya dejó ver el centro.
+    for (const auto& item : m_revealItems) {
+      const float t = std::clamp((m_reveal - 0.30F - 0.12F * static_cast<float>(item.step)) / 0.40F, 0.0F, 1.0F);
+      const float eased = 1.0F - (1.0F - t) * (1.0F - t) * (1.0F - t);
+      item.node->setOpacity(eased);
+      item.node->setPosition(item.x, std::round(item.y + (1.0F - eased) * m_revealShift));
     }
   }
 

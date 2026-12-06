@@ -57,14 +57,9 @@ namespace okaru::config::schema {
   // schemas are consumed by hand-written loops in config_service/config_export
   // rather than a single section writeTable.
   //
-  //  - barFieldsSchema: every concrete BarConfig field EXCEPT position/name.
-  //    Used for the base bar (read + write) and the resolve-and-flatten write of
-  //    each monitor override.
-  //  - barMonitorOverrideSchema: the parallel optional fields of a monitor
-  //    override, used for READ only (overrides serialize via barFieldsSchema on
-  //    the resolved bar).
+  //  - barFieldsSchema: the BarConfig fields a user can set (OKARU: lanes and
+  //    experience only; the look of the bar is fixed).
   const Schema<BarConfig>& barFieldsSchema();
-  const Schema<BarMonitorOverride>& barMonitorOverrideSchema();
 
   // True if `path` (a `{section, key, ...}` override path, e.g. {"shell","ui_scale"}
   // or {"bar","default","monitor","DP-1","thickness"}) resolves to a real key in the

@@ -1028,11 +1028,6 @@
       "custom-schedule-times": "Un horari personalitzat necessita una hora de sortida i de posta de sol en format HH:MM.",
       "export-config": "No s'ha pogut desar l'exportació de la configuració.",
       "export-wallpaper-palette": "No s'ha pogut desar la paleta del fons de pantalla com a paleta personalitzada.",
-      "monitor-override": {
-        "create": "No s'ha pogut crear la sobrescriptura de monitor.",
-        "delete": "No s'ha pogut eliminar la sobrescriptura de monitor.",
-        "rename": "No s'ha pogut canviar el nom de la sobrescriptura de monitor."
-      },
       "reset-page": "No s'han pogut restablir alguns paràmetres.",
       "support-report": "No s'ha pogut desar l'informe d'assistència.",
       "sync-greeter": "No s'ha pogut sincronitzar l'aparença amb el OKARU Greeter.",
@@ -1292,10 +1287,6 @@
         "top-right": "Superior dreta"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Adjunt",
-          "floating": "Flotant"
-        },
         "panel-transparency": {
           "glass": "Vidre",
           "soft": "Suau",
@@ -1365,14 +1356,6 @@
     "plugins": {
       "browse-store": "Explora els connectors",
       "panels": {
-        "open-near-click": {
-          "description": "On se situa el panell quan s'obre en clicar el giny de la barra",
-          "label": "Al llarg de la barra"
-        },
-        "placement": {
-          "description": "Ancora el panell a la barra o fes-lo flotar prop del seu extrem",
-          "label": "Ubicació"
-        },
         "position": {
           "description": "Posició a la pantalla quan el panell flota",
           "label": "Posició"
@@ -1494,10 +1477,6 @@
           "label": "Paleta de la comunitat",
           "search-placeholder": "Cerca paletes…"
         },
-        "corner-roundness": {
-          "description": "Escala el radi de les cantonades en els contenidors i controls de la interfície del shell",
-          "label": "Arrodoniment de cantonades"
-        },
         "custom-palette": {
           "description": "Tria una paleta de ~/.config/okaru/palettes/",
           "label": "Paleta personalitzada",
@@ -1575,95 +1554,19 @@
         "background-opacity": {
           "description": "Opacitat del fons de la barra"
         },
-        "border": {
-          "description": "Color de la vora de la barra; també s'admeten colors hex fixos",
-          "label": "Vora"
-        },
-        "border-width": {
-          "description": "Amplada de la vora interior de la barra",
-          "label": "Amplada de la vora"
-        },
         "center-widgets": {
           "description": "Widgets al centre de la barra",
           "label": "Widgets centrals"
         },
-        "concave-edge-corners": {
-          "description": "Talla osques còncaves a dues cantonades de la barra (cal que el marge de vora sigui 0); amb el marge dels extrems a 0, es tallen les cantonades de la vora interior de la barra, altrament es tallen les cantonades que toquen la vora de la pantalla",
-          "label": "Cantonades còncaves"
-        },
-        "contact-shadow": {
-          "description": "Gradient fosc entre un panell adjunt i la barra per suggerir profunditat a la unió"
-        },
-        "content-padding": {
-          "description": "Farcit interior de l'àrea de contingut de la barra",
-          "label": "Farcit del contingut"
-        },
-        "content-scale": {
-          "description": "Factor d'escala per al contingut de la barra",
-          "label": "Escala del contingut"
-        },
-        "corner-bottom-left": {
-          "description": "Radi de la cantonada inferior esquerra de la barra"
-        },
-        "corner-bottom-right": {
-          "description": "Radi de la cantonada inferior dreta de la barra"
-        },
-        "corner-radius": {
-          "description": "Radi de les cantonades de la barra"
-        },
-        "corner-top-left": {
-          "description": "Radi de la cantonada superior esquerra de la barra"
-        },
-        "corner-top-right": {
-          "description": "Radi de la cantonada superior dreta de la barra"
-        },
         "dead-zone-action": {
           "description": "Acció executada a les parts de la barra que cap giny cobreix"
-        },
-        "edge-margin": {
-          "description": "Espai entre la barra i la vora de la pantalla on se situa; posa 0 px perquè quedi arran d'aquesta vora"
-        },
-        "enabled": {
-          "description": "Mostra o amaga aquesta barra"
         },
         "end-widgets": {
           "description": "Widgets al final (dreta/avall) de la barra",
           "label": "Widgets del final"
         },
-        "ends-margin": {
-          "description": "Escurça la barra des de tots dos extrems al llarg de la seva longitud; posa 0 px per a una barra d'amplada o alçada completa"
-        },
-        "font-family": {
-          "description": "Tipus de lletra per als ginys d'aquesta barra; deixa buit per heretar el tipus de lletra global (el tipus de lletra per giny el sobreescriu)",
-          "label": "Tipus de lletra"
-        },
-        "font-weight": {
-          "description": "Pes per defecte de les etiquetes dels widgets d'aquesta barra.",
-          "label": "Pes de la lletra"
-        },
-        "hover-highlight": {
-          "description": "Tenyeix suaument el giny sota el punter del ratolí amb el seu propi color de primer pla",
-          "label": "Realçat en passar el cursor"
-        },
-        "layer": {
-          "description": "Utilitza Overlay per mostrar la barra per sobre de les aplicacions a pantalla completa; els panells adjunts segueixen la barra",
-          "label": "Capa Wayland"
-        },
-        "opposite-edge-margin": {
-          "description": "Espai extra reservat al costat interior de la barra, allunyat de la vora de la pantalla; útil quan les finestres maximitzades ignoren els struts"
-        },
-        "panel-overlap": {
-          "description": "Píxels que un panell adjunt se superposa a la vora de la barra per amagar la unió (ajusta si veus una línia o espai)",
-          "label": "Superposició del panell"
-        },
-        "position": {
-          "description": "A quina vora de la pantalla se situa la barra"
-        },
         "reserve-space": {
           "description": "Empeny les finestres lluny de la vora de la barra"
-        },
-        "shadow": {
-          "description": "Projecta l'ombra global de la superfície des de la barra"
         },
         "show-on-workspace-switch": {
           "description": "Mostra breument la barra quan canvia l'espai de treball actiu",
@@ -1672,22 +1575,6 @@
         "start-widgets": {
           "description": "Widgets a l'inici (esquerra/amunt) de la barra",
           "label": "Widgets d'inici"
-        },
-        "thickness": {
-          "description": "Gruix de la barra en píxels",
-          "label": "Gruix"
-        },
-        "widget-color": {
-          "description": "Color d'icona i etiqueta per defecte per als widgets d'aquesta barra; també s'admeten colors hex fixos",
-          "label": "Color del widget"
-        },
-        "widget-icon-color": {
-          "description": "Sobreescriu el color del widget per a les icones d'aquesta barra; també s'admeten colors hex fixos",
-          "label": "Color d'icona del widget"
-        },
-        "widget-spacing": {
-          "description": "Espai entre els widgets de la barra",
-          "label": "Espaiat dels widgets"
         }
       },
       "desktop": {
@@ -2232,64 +2119,16 @@
           "description": "Dibuixa un fons arrodonit darrere de cada element de llista del llançador i del porta-retalls",
           "label": "Fons de l'element de llista"
         },
-        "open-near-click-clipboard": {
-          "description": "On se situa el porta-retalls quan s'obre en clicar el giny de la barra",
-          "label": "Al llarg de la barra"
-        },
-        "open-near-click-control-center": {
-          "description": "On se situa el Centre de control quan s'obre en clicar el giny de la barra",
-          "label": "Al llarg de la barra"
-        },
         "open-near-click-launcher": {
           "description": "On se situa el llançador quan s'obre en clicar el giny de la barra",
           "label": "Al llarg de la barra"
-        },
-        "open-near-click-session": {
-          "description": "On se situa el panell de sessió quan s'obre en clicar el giny de la barra",
-          "label": "Al llarg de la barra"
-        },
-        "panel-anchor-bar": {
-          "description": "Barra a la qual s'ancoren els panells en obrir-se; deixa-ho buit per seguir el giny, drecera o dock que els ha obert",
-          "label": "Barra d'ancoratge"
-        },
-        "placement-clipboard": {
-          "description": "Tria si el porta-retalls s'ancora a la barra o flota en una posició escollida de la pantalla",
-          "label": "Ubicació"
-        },
-        "placement-control-center": {
-          "description": "Tria si el Centre de control s'ancora a la barra o flota en una posició escollida de la pantalla",
-          "label": "Ubicació"
         },
         "placement-launcher": {
           "description": "Tria si el llançador s'ancora a la barra o flota en una posició escollida de la pantalla",
           "label": "Ubicació"
         },
-        "placement-polkit": {
-          "description": "Tria si la sol·licitud de polkit s'ancora a la barra o flota en una posició escollida de la pantalla",
-          "label": "Ubicació"
-        },
-        "placement-session": {
-          "description": "Tria si el panell de sessió s'ancora a la barra o flota en una posició escollida de la pantalla",
-          "label": "Ubicació"
-        },
-        "position-clipboard": {
-          "description": "On flota el porta-retalls a la pantalla; «Segueix la barra» el manté a prop de la barra",
-          "label": "Posició"
-        },
-        "position-control-center": {
-          "description": "On flota el Centre de control a la pantalla; «Segueix la barra» el manté a prop de la barra",
-          "label": "Posició"
-        },
         "position-launcher": {
           "description": "On flota el llançador a la pantalla; «Segueix la barra» el manté a prop de la barra",
-          "label": "Posició"
-        },
-        "position-polkit": {
-          "description": "On flota la sol·licitud de polkit a la pantalla; «Segueix la barra» la manté a prop de la barra",
-          "label": "Posició"
-        },
-        "position-session": {
-          "description": "On flota el panell de sessió a la pantalla; «Segueix la barra» el manté a prop de la barra",
           "label": "Posició"
         },
         "shadow": {
@@ -2304,10 +2143,6 @@
         "session-actions": {
           "description": "Entrades del panell de sessió, ordre, ordres personalitzades i icones",
           "label": "Entrades"
-        },
-        "session-grid": {
-          "description": "Mostra les accions del panell de sessió en una disposició de graella",
-          "label": "Disposició en graella"
         },
         "session-grid-columns": {
           "description": "Nombre de columnes per a la disposició en graella",
@@ -2525,9 +2360,6 @@
         "background-opacity": {
           "label": "Opacitat del fons"
         },
-        "contact-shadow": {
-          "label": "Ombra de contacte"
-        },
         "corner-bottom-left": {
           "label": "Radi inferior esquerre"
         },
@@ -2557,9 +2389,6 @@
         },
         "main-axis-padding": {
           "label": "Farcit de l'eix principal"
-        },
-        "opposite-edge-margin": {
-          "label": "Marge del costat oposat"
         },
         "position": {
           "label": "Posició"
@@ -3207,10 +3036,6 @@
         "custom-image-colorize": {
           "description": "Tinta la imatge personalitzada amb el color d'icona del widget",
           "label": "Acoloreix la imatge personalitzada"
-        },
-        "detached-panel": {
-          "description": "Obre el calaix com a panell flotant en lloc d'ancorar-lo a la vora de la barra",
-          "label": "Panell desacoblat"
         },
         "device": {
           "description": "Dispositiu a monitoritzar o controlar",

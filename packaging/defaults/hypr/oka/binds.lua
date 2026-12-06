@@ -54,8 +54,8 @@ local function move(dir)
 	end
 end
 
--- === Aplicaciones de fábrica (kitty de install.sh y okaru-files de OKARU) ===
-hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty"))
+-- === Aplicaciones de fábrica (foot de install.sh y okaru-files de OKARU) ===
+hl.bind("SUPER + Return", hl.dsp.exec_cmd("foot"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("okaru-files"))
 
 -- === OKARU ===

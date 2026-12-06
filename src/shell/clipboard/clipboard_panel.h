@@ -41,7 +41,6 @@ public:
   [[nodiscard]] LayerShellKeyboard keyboardMode() const override { return LayerShellKeyboard::Exclusive; }
   [[nodiscard]] bool handleGlobalKey(std::uint32_t sym, std::uint32_t modifiers, bool pressed, bool preedit) override;
   [[nodiscard]] InputArea* initialFocusArea() const override;
-  [[nodiscard]] PanelPlacement panelPlacement() const noexcept override;
 
 private:
   void doLayout(Renderer& renderer, float width, float height) override;

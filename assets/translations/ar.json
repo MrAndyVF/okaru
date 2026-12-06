@@ -1063,11 +1063,6 @@
       "custom-schedule-times": "يحتاج الجدول المخصص إلى وقت للشروق ووقت للغروب بصيغة HH:MM.",
       "export-config": "فشل حفظ تصدير الإعدادات.",
       "export-wallpaper-palette": "تعذر حفظ ألوان الخلفية كلوحة ألوان مخصصة.",
-      "monitor-override": {
-        "create": "تعذر إنشاء تجاوز للشاشة.",
-        "delete": "تعذر حذف تجاوز الشاشة.",
-        "rename": "تعذر إعادة تسمية تجاوز الشاشة."
-      },
       "reset-page": "فشل إعادة ضبط بعض الإعدادات.",
       "support-report": "فشل حفظ تقرير الدعم.",
       "sync-greeter": "تعذرت مزامنة المظهر مع OKARU Greeter.",
@@ -1336,10 +1331,6 @@
         "top-right": "أعلى اليمين"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "ملتصق",
-          "floating": "عائم"
-        },
         "panel-transparency": {
           "glass": "زجاجي",
           "soft": "ناعم",
@@ -1415,14 +1406,6 @@
         "layer": {
           "description": "طبقة الغلاف المستخدمة عندما تكون اللوحة عائمة",
           "label": "طبقة"
-        },
-        "open-near-click": {
-          "description": "فتح اللوحة بالقرب من ودجت الذي أنشطها",
-          "label": "الفتح بالقرب من النقر"
-        },
-        "placement": {
-          "description": "ربط اللوحة بالشريط أو جعلها تعوم بالقرب من حافته",
-          "label": "الموضع"
         },
         "position": {
           "description": "موقع الشاشة عندما تكون اللوحة عائمة",
@@ -1546,10 +1529,6 @@
           "label": "لوحة ألوان المجتمع",
           "search-placeholder": "البحث في لوحات الألوان..."
         },
-        "corner-roundness": {
-          "description": "مقياس انحناء الزوايا للحاويات وعناصر التحكم",
-          "label": "انحناء الزوايا"
-        },
         "custom-palette": {
           "description": "اختر لوحة ألوان من ~/.config/okaru/palettes/",
           "label": "لوحة ألوان مخصصة",
@@ -1631,99 +1610,19 @@
         "background-opacity": {
           "description": "شفافية خلفية الشريط"
         },
-        "border": {
-          "description": "دور اللون لحدود الشريط؛ يدعم Hex الثابت أيضاً",
-          "label": "الحدود"
-        },
-        "border-width": {
-          "description": "عرض الحدود الداخلية للشريط",
-          "label": "عرض الحدود"
-        },
         "center-widgets": {
           "description": "ودجت في منتصف الشريط",
           "label": "ودجت المنتصف"
         },
-        "concave-edge-corners": {
-          "description": "حفر زوايا مقعرة في زاويتين من الشريط (يتطلب أن يكون هامش الحافة 0)؛ عند جعل هامش الأطراف 0، تُحفر الزوايا على الحافة الداخلية للشريط، وإلا تُحفر الزوايا الملامسة لحافة الشاشة",
-          "label": "زوايا حافة مقعرة"
-        },
-        "contact-shadow": {
-          "description": "تدرج داكن بين اللوحة الملتصقة والشريط لإعطاء عمق"
-        },
-        "content-padding": {
-          "description": "الهامش الداخلي لمنطقة محتوى الشريط",
-          "label": "هامش المحتوى"
-        },
-        "content-scale": {
-          "description": "معامل التكبير لمحتوى الشريط",
-          "label": "مقياس المحتوى"
-        },
-        "corner-bottom-left": {
-          "description": "نصف قطر الزاوية السفلية اليسرى للشريط"
-        },
-        "corner-bottom-right": {
-          "description": "نصف قطر الزاوية السفلية اليمنى للشريط"
-        },
-        "corner-radius": {
-          "description": "نصف قطر زوايا الشريط"
-        },
-        "corner-top-left": {
-          "description": "نصف قطر الزاوية العلوية اليسرى للشريط"
-        },
-        "corner-top-right": {
-          "description": "نصف قطر الزاوية العلوية اليمنى للشريط"
-        },
         "dead-zone-action": {
           "description": "الإجراء الذي يتم تشغيله على أجزاء الشريط التي لا تغطيها أي قطعة"
-        },
-        "edge-margin": {
-          "description": "الفجوة بين الشريط وحافة الشاشة. اجعله 0 px ليكون ملاصقاً."
-        },
-        "enabled": {
-          "description": "إظهار أو إخفاء هذا الشريط"
         },
         "end-widgets": {
           "description": "ودجت في نهاية الشريط (يمين/أسفل)",
           "label": "ودجت النهاية"
         },
-        "ends-margin": {
-          "description": "تقصير الشريط من الطرفين. اجعله 0 px لشريط بكامل الطول."
-        },
-        "font-family": {
-          "description": "خط ودجت هذا الشريط؛ اتركه فارغاً لوراثة الخط العام.",
-          "label": "عائلة الخط"
-        },
-        "font-scale": {
-          "description": "معامل التكبير/التصغير للنص في جميع ودجتات واجهة المستخدم الموجودة على هذا الشريط؛ ويُضرب هذا المعامل في قيمة font_scale الخاصة بكل عنصر على حدة",
-          "label": "مقياس الخط"
-        },
-        "font-weight": {
-          "description": "وزن الخط الافتراضي لتسميات ودجت في هذا الشريط.",
-          "label": "وزن الخط"
-        },
-        "hover-highlight": {
-          "description": "تلوين الودجت الموجودة تحت مؤشر الفأرة بلطف باستخدام لون المقدمة الخاص بها",
-          "label": "تمييز عند التمرير"
-        },
-        "layer": {
-          "description": "استخدم \"غطاء فوقي\" لإظهار الشريط فوق التطبيقات بشاشة كاملة.",
-          "label": "طبقة Wayland"
-        },
-        "opposite-edge-margin": {
-          "description": "مساحة محجوزة إضافية في الجانب الداخلي للشريط"
-        },
-        "panel-overlap": {
-          "description": "عدد البكسلات التي تتداخل بها اللوحة الملتصقة مع حافة الشريط لإخفاء الشق",
-          "label": "تداخل اللوحة"
-        },
-        "position": {
-          "description": "حافة الشاشة التي يقع عليها الشريط"
-        },
         "reserve-space": {
           "description": "إبعاد النوافذ عن حافة الشريط"
-        },
-        "shadow": {
-          "description": "إسقاط ظل السطح العام من الشريط"
         },
         "show-on-workspace-switch": {
           "description": "إظهار الشريط لفترة قصيرة عند تغيير مساحة العمل النشطة",
@@ -1732,22 +1631,6 @@
         "start-widgets": {
           "description": "ودجت في بداية الشريط (يسار/أعلى)",
           "label": "ودجت البداية"
-        },
-        "thickness": {
-          "description": "سمك الشريط بالبكسل",
-          "label": "السمك"
-        },
-        "widget-color": {
-          "description": "دور اللون الافتراضي للأيقونات والتسميات في هذا الشريط",
-          "label": "لون ودجت"
-        },
-        "widget-icon-color": {
-          "description": "يتجاوز لون ودجت للأيقونات فقط في هذا الشريط",
-          "label": "لون أيقونة ودجت"
-        },
-        "widget-spacing": {
-          "description": "المسافة بين ودجت الشريط",
-          "label": "تباعد ودجت"
         }
       },
       "desktop": {
@@ -2292,64 +2175,16 @@
           "description": "رسم خلفية مستديرة خلف كل عنصر في قائمة المشغل والحافظة",
           "label": "خلفية عنصر القائمة"
         },
-        "open-near-click-clipboard": {
-          "description": "وضع لوحة الحافظة بالقرب من مكان النقر بدلاً من التوسيط",
-          "label": "الفتح بالقرب من النقر"
-        },
-        "open-near-click-control-center": {
-          "description": "وضع مركز التحكم بالقرب من مكان النقر بدلاً من التوسيط",
-          "label": "الفتح بالقرب من النقر"
-        },
         "open-near-click-launcher": {
           "description": "وضع لوحة المشغل بالقرب من مكان النقر بدلاً من التوسيط",
           "label": "الفتح بالقرب من النقر"
-        },
-        "open-near-click-session": {
-          "description": "وضع قائمة الجلسة بالقرب من مكان النقر بدلاً من التوسيط",
-          "label": "الفتح بالقرب من النقر"
-        },
-        "panel-anchor-bar": {
-          "description": "شريط اللوحة الذي تتصل به عند فتحها؛ اتركه فارغاً لتتبع الودجت أو الاختصار أو المنصة التي فتحت اللوحة",
-          "label": "شريط الارتساء"
-        },
-        "placement-clipboard": {
-          "description": "تحديد ما إذا كانت الحافظة تتصل بالشريط أو تعوم في موقع محدد",
-          "label": "الموضع"
-        },
-        "placement-control-center": {
-          "description": "تحديد ما إذا كان مركز التحكم يتصل بالشريط أو يعوم",
-          "label": "الموضع"
         },
         "placement-launcher": {
           "description": "تحديد ما إذا كان المشغل يتصل بالشريط أو يعوم",
           "label": "الموضع"
         },
-        "placement-polkit": {
-          "description": "تحديد ما إذا كان نافذة Polkit تتصل بالشريط أو تعوم",
-          "label": "الموضع"
-        },
-        "placement-session": {
-          "description": "تحديد ما إذا كانت قائمة الجلسة تتصل بالشريط أو تعوم",
-          "label": "الموضع"
-        },
-        "position-clipboard": {
-          "description": "مكان عوم الحافظة - خيار متابعة الشريط يبقيها قريبة منه",
-          "label": "الموقع"
-        },
-        "position-control-center": {
-          "description": "مكان عوم مركز التحكم - خيار متابعة الشريط يبقيه قريباً منه",
-          "label": "الموقع"
-        },
         "position-launcher": {
           "description": "مكان عوم المشغل - خيار متابعة الشريط يبقيه قريباً منه",
-          "label": "الموقع"
-        },
-        "position-polkit": {
-          "description": "مكان عوم نافذة Polkit - خيار متابعة الشريط يبقيها قريبة منه",
-          "label": "الموقع"
-        },
-        "position-session": {
-          "description": "مكان عوم قائمة الجلسة - خيار متابعة الشريط يبقيها قريبة منه",
           "label": "الموقع"
         },
         "shadow": {
@@ -2364,10 +2199,6 @@
         "session-actions": {
           "description": "مدخلات قائمة الطاقة، ترتيبها، أوامرها المخصصة، وأيقوناتها",
           "label": "المدخلات"
-        },
-        "session-grid": {
-          "description": "عرض إجراءات لوحة الجلسة في تخطيط شبكي",
-          "label": "تخطيط الشبكة"
         },
         "session-grid-columns": {
           "description": "عدد أعمدة تخطيط الشبكة",
@@ -2585,9 +2416,6 @@
         "background-opacity": {
           "label": "شفافية الخلفية"
         },
-        "contact-shadow": {
-          "label": "ظل التلامس"
-        },
         "corner-bottom-left": {
           "label": "نصف قطر الزاوية السفلية اليسرى"
         },
@@ -2617,9 +2445,6 @@
         },
         "main-axis-padding": {
           "label": "هامش المحور الرئيسي"
-        },
-        "opposite-edge-margin": {
-          "label": "هامش الحافة المقابلة"
         },
         "position": {
           "label": "الموقع"
@@ -3361,10 +3186,6 @@
         "custom-image-colorize": {
           "description": "تظليل الصورة المخصصة بلون أيقونة ودجت",
           "label": "تلوين الصورة المخصصة"
-        },
-        "detached-panel": {
-          "description": "فتح الدرج كلوحة عائمة بخلفيتها الخاصة بدلاً من الاندمج مع الشريط",
-          "label": "لوحة منفصلة"
         },
         "device": {
           "description": "الجهاز المراد مراقبته أو التحكم به",

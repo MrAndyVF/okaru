@@ -160,7 +160,6 @@ public:
   [[nodiscard]] bool isOverrideOnlyCalendarAccount(std::string_view id) const;
   [[nodiscard]] bool canMoveBarOverride(std::string_view name, int direction) const;
   [[nodiscard]] bool canDeleteBarOverride(std::string_view name) const;
-  [[nodiscard]] bool isOverrideOnlyMonitorOverride(std::string_view barName, std::string_view match) const;
   [[nodiscard]] bool isOverrideOnlyDockMonitorOverride(std::string_view tableName) const;
   bool createBarOverride(std::string_view name);
   bool renameBarOverride(std::string_view oldName, std::string_view newName);
@@ -270,7 +269,6 @@ private:
   toml::table m_overridesTable;
   toml::table m_persistedOverridesTable;
   std::unordered_set<std::string> m_configFileBarNames;
-  std::unordered_map<std::string, std::unordered_set<std::string>> m_configFileMonitorOverrideNames;
   std::unordered_set<std::string> m_configFileDockMonitorOverrideNames;
   std::unordered_set<std::string> m_configFileCalendarAccountNames;
   std::string m_defaultWallpaperPath;

@@ -15,14 +15,6 @@ TrayDrawerPanel::TrayDrawerPanel(TrayService* tray, ConfigService* config) : m_t
 
 TrayDrawerPanel::~TrayDrawerPanel() = default;
 
-PanelPlacement TrayDrawerPanel::panelPlacement() const noexcept {
-  if (m_config == nullptr) {
-    return PanelPlacement::Attached;
-  }
-  return tray::resolvedTrayOptions(*m_config).options.detachedPanel ? PanelPlacement::Floating
-                                                                    : PanelPlacement::Attached;
-}
-
 std::optional<float> TrayDrawerPanel::currentDrawerItemSize() const {
   return m_config != nullptr ? tray::resolvedTrayOptions(*m_config).drawerItemSize : std::nullopt;
 }

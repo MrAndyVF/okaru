@@ -36,5 +36,4 @@ kind = "path"
 location = "tests/config_validate/plugin-source"
 
 [plugin_settings."okaru/wallhaven"]
-browser_placement = "floating"
-browser_position = "center"
+browser_layer = "overlay"

@@ -84,7 +84,7 @@ position  = "left"
 auto_hide = true
 ```
 
-Selectors use the same rules as bar monitor overrides: an exact connector name such as `eDP-1`, or a word-boundary token in the output description. `match` defaults to the subtable name, so `[dock.monitor."DP-1"]` works without an explicit `match` key.
+Selectors match an exact connector name such as `eDP-1`, or a word-boundary token in the output description. `match` defaults to the subtable name, so `[dock.monitor."DP-1"]` works without an explicit `match` key.
 
 Every dock setting can be overridden, including `enabled`, layout, appearance, auto-hide behavior, running-app filtering, launcher settings, and `pinned`. To show the dock only on selected outputs, set global `enabled = false` and use `enabled = true` in those outputs' overrides. With global `enabled = true`, an override can suppress the dock on an output with `enabled = false`.
 

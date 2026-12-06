@@ -70,7 +70,8 @@ void OkaruCapturePanel::create() {
       .gap = Style::spaceMd * scale,
       .padding = Style::spaceLg * scale,
   });
-  root->addChild(
+  auto top = ui::row({.align = FlexAlign::Center, .gap = Style::spaceSm * scale});
+  top->addChild(
       ui::segmented({
           .options =
               std::vector<ui::SegmentedOption>{
@@ -80,12 +81,25 @@ void OkaruCapturePanel::create() {
           .selectedIndex = m_tab,
           .scale = scale,
           .equalSegmentWidths = true,
+          .flexGrow = 1.0F,
           .onChange = [this](std::size_t index) {
             m_tab = index;
             markDirty();
           },
       })
   );
+  if (!openedFromBar()) {
+    top->addChild(
+        ui::button({
+            .glyph = "x",
+            .variant = ButtonVariant::Ghost,
+            .tooltip = i18n::tr("common.actions.close"),
+            .onClick = [] { PanelManager::instance().close(); },
+        })
+    );
+  }
+  root->addChild(std::move(top));
+
   root->addChild(ui::column({.out = &m_body, .align = FlexAlign::Stretch, .gap = Style::spaceSm * scale}));
   setRoot(std::move(root));
   m_dirty = true;
