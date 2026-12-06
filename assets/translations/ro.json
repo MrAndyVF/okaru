@@ -1837,10 +1837,6 @@
           "description": "Fixează modul luminos sau întunecat propriu OKARU; Urmează îl menține sincronizat cu modul de temă",
           "label": "Modul de temă al shell-ului"
         },
-        "show-close-buttons": {
-          "description": "Arată butoanele de închidere pe panouri, notificări pop-up, pop-upuri, dialoguri și fereastra de setări",
-          "label": "Arată butoanele de închidere"
-        },
         "sync-color-scheme": {
           "description": "Setează preferința de sistem întunecat/luminos, citită de browsere și alte aplicații, astfel încât să urmeze modul de temă",
           "label": "Sincronizează schema de culori a aplicațiilor"

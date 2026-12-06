@@ -134,9 +134,9 @@ void OkaruDashboardPanel::applyDetail(const std::string& id) {
   }
   header->addChild(ui::button({
       .glyph = "x",
+      .variant = ButtonVariant::Ghost,
       .tooltip = tr("close"),
       .onClick = [this] { requestDetail({}); },
-      .configure = [scale](Button& b) { panel_button_style::configureHeaderIconButton(b, scale); },
   }));
   card->addChild(std::move(header));
   auto body = ui::column({.out = &m_detailBody, .align = FlexAlign::Stretch, .clipChildren = true, .flexGrow = 1.0F});
@@ -492,6 +492,12 @@ void OkaruDashboardPanel::rebuildHeader() {
       markDirty();
     });
     headerButton("settings", tr("settings"), [] { PanelManager::instance().openSettingsWindow(); });
+    m_header->addChild(ui::button({
+        .glyph = "x",
+        .variant = ButtonVariant::Ghost,
+        .tooltip = i18n::tr("common.actions.close"),
+        .onClick = [] { PanelManager::instance().close(); },
+    }));
     return;
   }
   // Restablecer el diseño por defecto: doble confirmación.

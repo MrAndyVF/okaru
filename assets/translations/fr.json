@@ -1643,10 +1643,6 @@
           "description": "Fixer le mode sombre ou clair de OKARU; Suivre le synchronise avec le mode du thème",
           "label": "Mode du thème du shell"
         },
-        "show-close-buttons": {
-          "description": "Afficher un bouton « Fermer » sur les panneaux, notifications, popups, boîtes de dialogue et le menu des paramètres",
-          "label": "Afficher le bouton « Fermer »"
-        },
         "sync-color-scheme": {
           "description": "Synchroniser la préférence de mode sombre/clair lue par les navigateurs et autres applications avec le mode du thème",
           "label": "Synchroniser les couleurs des applications"

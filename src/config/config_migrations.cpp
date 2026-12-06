@@ -44,6 +44,7 @@ namespace okaru::config {
     constexpr int kOkaruStorePalettesMigrationVersion = 26;      // OKARU
     constexpr int kOkaruWallpaperPickerMigrationVersion = 27;    // OKARU
     constexpr int kOkaruSettingsGroupsMigrationVersion = 28;     // OKARU
+    constexpr int kOkaruRedundantOptionsMigrationVersion = 29;   // OKARU
     constexpr std::int64_t kMaxBarRadius = 500;
     constexpr std::array<std::string_view, 5> kBarRadiusKeys = {
         "radius", "radius_top_left", "radius_top_right", "radius_bottom_left", "radius_bottom_right",
@@ -1048,6 +1049,13 @@ namespace okaru::config {
       }
     }
 
+    // OKARU: opciones que ya son parte fija del diseño (p. ej. la ✕ de cerrar siempre está): sobran.
+    void migrateRedundantOptionsSidecar(toml::table& root, schema::Diagnostics& /*diag*/) {
+      if (auto* shell = root["shell"].as_table(); shell != nullptr) {
+        shell->erase("show_close_buttons");
+      }
+    }
+
     // OKARU: el menú de sesión confirma manteniendo presionado; la cuenta regresiva por acción ya no existe.
     void migrateSessionHoldSidecar(toml::table& root, schema::Diagnostics& /*diag*/) {
       if (auto* actions = root["shell"]["session"]["actions"].as_array(); actions != nullptr) {
@@ -1412,6 +1420,11 @@ namespace okaru::config {
             .toVersion = kOkaruSettingsGroupsMigrationVersion,
             .summary = "settings: groups no longer collapse; drop shell.settings_expand_all_groups",
             .apply = migrateSettingsGroupsSidecar,
+        },
+        {
+            .toVersion = kOkaruRedundantOptionsMigrationVersion,
+            .summary = "shell: drop options that are now fixed by design (show_close_buttons)",
+            .apply = migrateRedundantOptionsSidecar,
         },
     };
     return migrations;

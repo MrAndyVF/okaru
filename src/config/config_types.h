@@ -1235,7 +1235,6 @@ struct ShellConfig {
   bool popupBorders = true;
   bool popupShadows = true;
   bool cardBorders = true;
-  bool showCloseButtons = true;
   std::string fontFamily = "JetBrainsMono Nerd Font"; // OKARU: fuente de la shell y del sistema
   // OKARU: peso base del texto (400 = Regular); el texto en negrita conserva su diferencia.
   int fontWeight = 400;

@@ -29,7 +29,6 @@ button_borders        = true            # draw outlines around buttons throughou
 input_borders         = true            # draw outlines around text fields and other inputs
 popup_borders         = true            # draw outlines around popups and dropdowns (dialogs always have outlines)
 card_borders          = true            # draw outlines around section cards inside panels and settings
-show_close_buttons    = true            # show close buttons on shell surfaces (panels, toasts, popups, dialogs, Settings)
 popup_shadows         = true            # draw drop shadows behind popups and dropdowns
 font_family           = "JetBrainsMono Nerd Font" # Pango family string; Fontconfig handles fallback
 font_weight           = 400       # base text weight; bold text keeps its difference
@@ -232,7 +231,6 @@ Notes:
 
 - `card_borders`: when `true` (default), section cards draw an outline wherever they render - control center tabs, launcher and clipboard preview panes, setup wizard steps, and the settings window. Set it to `false` for flat, borderless cards. A panel's own outline is controlled by `shell.panel.borders`. Toggle in **Settings → Appearance → Borders**.
 
-- `show_close_buttons`: when `true` (default), shell surfaces show their close button (panels, notification toasts, popups, dialogs, sheets, and the Settings window). Set it to `false` to hide those controls everywhere. Panels and popups still close on outside click and `Escape`, dialogs and sheets still dismiss from their Cancel button or `Escape`, notification toasts dismiss on right click, and the Settings window closes through the compositor's window close action. The window switcher is unaffected because its close button closes the selected window rather than the switcher. Toggle in **Settings → Appearance → Interface**.
 
 - `popup_shadows`: when `true` (default), popups and dropdowns cast the global `[shell.shadow]` drop shadow. Set it to `false` to disable popup shadows only; other surfaces keep their own `shadow` toggles. Toggle in **Settings → Appearance → Effects**.
 

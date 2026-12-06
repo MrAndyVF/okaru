@@ -732,11 +732,13 @@ void ClipboardPanel::create() {
         requestDeleteSelectedEntry();
       })
   );
-  if (Style::closeButtonsEnabled()) {
-    previewActions->addChild(makeCompactIconButton(&m_closeButton, "close", ButtonVariant::Default, scale, [] {
-      PanelManager::instance().close();
-    }));
-  }
+  previewActions->addChild(ui::button({
+      .out = &m_closeButton,
+      .glyph = "x",
+      .variant = ButtonVariant::Ghost,
+      .tooltip = i18n::tr("common.actions.close"),
+      .onClick = [] { PanelManager::instance().close(); },
+  }));
 
   auto previewHeader = ui::row(
       {

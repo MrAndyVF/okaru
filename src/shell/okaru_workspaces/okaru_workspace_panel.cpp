@@ -139,12 +139,20 @@ void OkaruWorkspacePanel::rebuild() {
   const auto def = std::ranges::find(defs, m_id, &okaru::hypr::WorkspaceDef::id);
   const std::string name = def != defs.end() ? def->name : std::string();
 
-  m_rootLayout->addChild(
+  m_rootLayout->addChild(ui::row(
+      {.align = FlexAlign::Center, .gap = Style::spaceSm * scale},
       settings::makeLabel(
           std::format("Workspace {}", m_id), Style::fontSizeTitle * scale, colorSpecFromRole(ColorRole::Primary),
           FontWeight::Bold
-      )
-  );
+      ),
+      ui::spacer(),
+      ui::button({
+          .glyph = "x",
+          .variant = ButtonVariant::Ghost,
+          .tooltip = i18n::tr("common.actions.close"),
+          .onClick = [] { PanelManager::instance().close(); },
+      })
+  ));
   if (def == defs.end()) {
     m_rootLayout->addChild(
         settings::makeLabel(

@@ -1813,10 +1813,6 @@
           "description": "Fissa la modalità chiara o scura di OKARU; Segui la mantiene sincronizzata con la Modalità Tema.",
           "label": "Modalità tema Shell"
         },
-        "show-close-buttons": {
-          "description": "Mostra i pulsanti di chiusura nei pannelli, notifiche, popup, finestre di dialogo e nella finestra delle impostazioni",
-          "label": "Mostra pulsanti Chiudi"
-        },
         "sync-color-scheme": {
           "description": "Imposta la preferenza scura/chiara del sistema letta dai browser e da altre app in modo che segua la Modalità Tema",
           "label": "Sincronizza schema colore app"

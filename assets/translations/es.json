@@ -266,7 +266,8 @@
   "common": {
     "actions": {
       "apply": "Aplicar",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "close": "Cerrar"
     },
     "states": {
       "auto": "Automático",

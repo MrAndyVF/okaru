@@ -1833,10 +1833,6 @@
           "description": "固定 OKARU 的浅色或深色模式；“跟随”与主题模式保持同步",
           "label": "Shell 主题模式"
         },
-        "show-close-buttons": {
-          "description": "在面板、Toast 通知、弹窗、对话框和设置窗口中显示关闭按钮",
-          "label": "显示关闭按钮"
-        },
         "sync-color-scheme": {
           "description": "使浏览器和其他应用读取的系统深色/浅色偏好跟随主题模式",
           "label": "同步应用配色方案"

@@ -177,6 +177,12 @@ void SetupWizardPanel::create() {
         i18n::tr("setup-wizard.subtitle"), Style::fontSizeBody * scale, colorSpecFromRole(ColorRole::OnSurfaceVariant)
     ));
     header->addChild(std::move(copy));
+    header->addChild(ui::button({
+        .glyph = "x",
+        .variant = ButtonVariant::Ghost,
+        .tooltip = i18n::tr("common.actions.close"),
+        .onClick = [] { PanelManager::instance().close(); },
+    }));
     content->addChild(std::move(header));
   }
 
