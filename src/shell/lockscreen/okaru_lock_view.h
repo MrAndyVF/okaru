@@ -27,7 +27,7 @@ struct Color;
 namespace lockscreen {
 
   // Proporción de assets/okaru-logo.svg (ancho / alto); se regenera con tools/okaru-logo-svg.py.
-  inline constexpr float kOkaruLogoAspect = 648.8F / 200.0F;
+  inline constexpr float kOkaruLogoAspect = 647.3F / 200.0F;
 
   // Copia del logo (en $XDG_RUNTIME_DIR) con el degradado de `from` a `to`. La usan el bloqueo (colores aclarados
   // para el velo oscuro) y Ajustes → Inicio (primario → terciario del tema).
