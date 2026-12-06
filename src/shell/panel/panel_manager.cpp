@@ -556,6 +556,7 @@ void PanelManager::openPanel(const std::string& panelId, PanelOpenRequest reques
   m_activePanel->setContentScale(shell::panel_surface::contentScale(m_config));
   m_pendingOpenContext = std::string(request.context);
   m_activePanel->setPendingOpenContext(request.context);
+  m_activePanel->setOpenedFromBar(request.hasAnchorPosition);
 
   auto panelWidth = static_cast<std::uint32_t>(m_activePanel->preferredWidth());
   auto panelHeight = static_cast<std::uint32_t>(m_activePanel->preferredHeight());

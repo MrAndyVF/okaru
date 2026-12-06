@@ -608,7 +608,7 @@ void ClipboardPanel::create() {
           .fontWeight = FontWeight::Bold,
           .color = colorSpecFromRole(ColorRole::Primary),
       }),
-      makeCompactIconButton(&m_clearHistoryButton, "trash", ButtonVariant::Destructive, scale, [this] {
+      makeCompactIconButton(&m_clearHistoryButton, "trash", ButtonVariant::Ghost, scale, [this] {
         requestClearUnpinnedHistory();
       })
   );
@@ -723,22 +723,26 @@ void ClipboardPanel::create() {
 
   auto previewActions = ui::row(
       {.align = FlexAlign::Center, .gap = Style::spaceSm * scale},
-      makeCompactIconButton(&m_copyButton, "copy", ButtonVariant::Default, scale, [this] { activateSelected(); }),
+      makeCompactIconButton(&m_copyButton, "copy", ButtonVariant::Ghost, scale, [this] { activateSelected(); }),
       makeCompactIconButton(
-          &m_imageActionButton, "photo-edit", ButtonVariant::Default, scale, [this] { runImageAction(); }, false, false
+          &m_imageActionButton, "photo-edit", ButtonVariant::Ghost, scale, [this] { runImageAction(); }, false, false
       ),
-      makeCompactIconButton(&m_pinButton, "pin", ButtonVariant::Default, scale, [this] { togglePinSelected(); }),
-      makeCompactIconButton(&m_deleteEntryButton, "trash", ButtonVariant::Destructive, scale, [this] {
+      makeCompactIconButton(&m_pinButton, "pin", ButtonVariant::Ghost, scale, [this] { togglePinSelected(); }),
+      makeCompactIconButton(&m_deleteEntryButton, "trash", ButtonVariant::Ghost, scale, [this] {
         requestDeleteSelectedEntry();
       })
   );
-  previewActions->addChild(ui::button({
-      .out = &m_closeButton,
-      .glyph = "x",
-      .variant = ButtonVariant::Ghost,
-      .tooltip = i18n::tr("common.actions.close"),
-      .onClick = [] { PanelManager::instance().close(); },
-  }));
+  if (!openedFromBar()) {
+    previewActions->addChild(
+        ui::button({
+            .out = &m_closeButton,
+            .glyph = "x",
+            .variant = ButtonVariant::Ghost,
+            .tooltip = i18n::tr("common.actions.close"),
+            .onClick = [] { PanelManager::instance().close(); },
+        })
+    );
+  }
 
   auto previewHeader = ui::row(
       {
@@ -1148,7 +1152,7 @@ void ClipboardPanel::updatePreviewActions() {
     m_pinButton->setVisible(hasSelection);
     m_pinButton->setParticipatesInLayout(hasSelection);
     m_pinButton->setGlyph(pinned ? "unpin" : "pin");
-    m_pinButton->setVariant(pinned ? ButtonVariant::Primary : ButtonVariant::Default);
+    m_pinButton->setSelected(pinned);
   }
 }
 

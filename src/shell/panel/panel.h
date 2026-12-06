@@ -1,7 +1,5 @@
 #pragma once
 
-#include <optional>
-
 #include "config/config_types.h"
 #include "core/ui_phase.h"
 #include "render/scene/node.h"
@@ -10,6 +8,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -123,6 +122,10 @@ public:
   void setContentScale(float scale) noexcept { m_contentScale = scale; }
   void setPendingOpenContext(std::string_view context) { m_pendingOpenContext = std::string(context); }
   [[nodiscard]] std::string_view pendingOpenContext() const noexcept { return m_pendingOpenContext; }
+  // OKARU: abierto desde un widget de la barra (sale junto a él y se cierra al hacer clic fuera, sin ✕); por atajo
+  // o IPC sale centrado y lleva la ✕.
+  void setOpenedFromBar(bool fromBar) noexcept { m_openedFromBar = fromBar; }
+  [[nodiscard]] bool openedFromBar() const noexcept { return m_openedFromBar; }
   void setPanelCardOpacity(float opacity) noexcept {
     const float clamped = std::clamp(opacity, 0.0F, 1.0F);
     if (m_panelCardOpacity == clamped) {
@@ -150,6 +153,7 @@ protected:
   float m_contentScale = 1.0F;
   float m_panelCardOpacity = 1.0F;
   std::string m_pendingOpenContext;
+  bool m_openedFromBar = false;
   AnimationManager* m_animations = nullptr;
 
 private:

@@ -815,18 +815,6 @@ ColorPickerSheet::ColorPickerSheet(float chromeScale) : m_chromeScale(std::max(0
       })
   );
   headerRow->addChild(ui::spacer());
-  headerRow->addChild(
-      ui::button({
-          .glyph = "x",
-          .variant = ButtonVariant::Ghost,
-          .tooltip = i18n::tr("common.actions.close"),
-          .onClick = [this] {
-            if (m_onCancel) {
-              m_onCancel();
-            }
-          },
-      })
-  );
   addChild(std::move(headerRow));
 
   auto picker = std::make_unique<ColorPicker>();

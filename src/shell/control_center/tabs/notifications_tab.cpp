@@ -780,11 +780,7 @@ std::unique_ptr<Flex> NotificationsTab::createHeaderActions() {
           .glyph = "trash",
           .tooltip = i18n::tr("control-center.notifications.clear-all"),
           .onClick = [this] { clearAllNotifications(); },
-          .configure =
-              [scale](Button& button) {
-                panel_button_style::configureHeaderIconButton(button, scale);
-                button.setVariant(ButtonVariant::Destructive);
-              },
+          .configure = [scale](Button& button) { panel_button_style::configureHeaderIconButton(button, scale); },
       }),
       ui::button({
           .out = &m_dndButton,

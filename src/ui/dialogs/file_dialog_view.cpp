@@ -153,22 +153,6 @@ void FileDialogView::create() {
       })
   );
   headerRow->addChild(ui::spacer());
-  headerRow->addChild(
-      ui::button({
-          .glyph = "x",
-          .variant = ButtonVariant::Ghost,
-          .tooltip = i18n::tr("common.actions.close"),
-          .onClick = [this] {
-            const std::weak_ptr<void> aliveGuard = m_aliveGuard;
-            DeferredCall::callLater([this, aliveGuard] {
-              if (aliveGuard.expired()) {
-                return;
-              }
-              cancelDialog();
-            });
-          },
-      })
-  );
   root->addChild(std::move(headerRow));
 
   root->addChild(

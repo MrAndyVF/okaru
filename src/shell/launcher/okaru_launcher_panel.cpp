@@ -561,12 +561,14 @@ void OkaruLauncherPanel::create() {
       .flexGrow = 1.0F,
       .onChange = [this](const std::string& text) { onQueryChanged(text); },
   }));
-  header->addChild(ui::button({
-      .glyph = "x",
-      .variant = ButtonVariant::Ghost,
-      .tooltip = i18n::tr("common.actions.close"),
-      .onClick = [] { PanelManager::instance().close(); },
-  }));
+  if (!openedFromBar()) {
+    header->addChild(ui::button({
+        .glyph = "x",
+        .variant = ButtonVariant::Ghost,
+        .tooltip = i18n::tr("common.actions.close"),
+        .onClick = [] { PanelManager::instance().close(); },
+    }));
+  }
   m_header = container->addChild(std::move(header));
   m_expandable.clear();
   m_expandable.push_back(container->addChild(ui::separator({})));

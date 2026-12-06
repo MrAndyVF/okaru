@@ -492,12 +492,14 @@ void OkaruDashboardPanel::rebuildHeader() {
       markDirty();
     });
     headerButton("settings", tr("settings"), [] { PanelManager::instance().openSettingsWindow(); });
-    m_header->addChild(ui::button({
-        .glyph = "x",
-        .variant = ButtonVariant::Ghost,
-        .tooltip = i18n::tr("common.actions.close"),
-        .onClick = [] { PanelManager::instance().close(); },
-    }));
+    if (!openedFromBar()) {
+      m_header->addChild(ui::button({
+          .glyph = "x",
+          .variant = ButtonVariant::Ghost,
+          .tooltip = i18n::tr("common.actions.close"),
+          .onClick = [] { PanelManager::instance().close(); },
+      }));
+    }
     return;
   }
   // Restablecer el diseño por defecto: doble confirmación.

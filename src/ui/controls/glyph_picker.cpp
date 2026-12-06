@@ -160,18 +160,6 @@ GlyphPicker::GlyphPicker(float chromeScale) : m_chromeScale(std::max(0.1F, chrom
       })
   );
   headerRow->addChild(ui::spacer());
-  headerRow->addChild(
-      ui::button({
-          .glyph = "x",
-          .variant = ButtonVariant::Ghost,
-          .tooltip = i18n::tr("common.actions.close"),
-          .onClick = [this] {
-            if (m_onCancel) {
-              m_onCancel();
-            }
-          },
-      })
-  );
   addChild(std::move(headerRow));
 
   m_adapter = std::make_unique<GlyphGridAdapter>(m_chromeScale);
