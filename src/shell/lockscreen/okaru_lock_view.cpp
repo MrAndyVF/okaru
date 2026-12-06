@@ -260,6 +260,7 @@ namespace lockscreen {
     m_lockIcon->setColor(state.statusError ? error : accentOnDark);
     m_lockIcon->setPosition(fieldX - lockSize - 18.0F * s, std::round(fieldY + (fieldH - lockSize) * 0.5F));
     m_lockIcon->setSize(lockSize, lockSize);
+    m_lockIcon->measure(renderer); // centra la tinta del glifo en su caja
     if (m_input != nullptr) {
       m_input->setOpacity(0.0F);
       m_input->setControlHeight(fieldH);
@@ -310,6 +311,7 @@ namespace lockscreen {
       button.icon->setColor(kText);
       button.icon->setPosition(std::round((buttonSize - iconSize) * 0.5F), std::round((buttonSize - iconSize) * 0.5F));
       button.icon->setSize(iconSize, iconSize);
+      button.icon->measure(renderer);
       button.area->setPosition(0.0F, 0.0F);
       button.area->setSize(buttonSize, buttonSize);
     }
