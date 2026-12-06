@@ -10,6 +10,57 @@ Cada versión tiene una sección en inglés y otra en español, separadas por ti
 (comportamiento, empaquetado o funcionamiento interno). Los grupos vacíos se omiten. El flujo de publicación
 copia la sección de la versión etiquetada en su release de GitHub, y Ajustes → Inicio enlaza a él.
 
+## [1.4.3] - 2026-12-05
+
+### English
+
+#### Features
+- **Close with ✕ everywhere it belongs**: Settings, dialogs, pickers, clipboard, notifications, tabbed panels,
+  capture and the setup wizard have a ghost ✕. Panels opened from a bar widget close by clicking outside and have
+  none; the launcher closes with Esc or by clicking outside. Icon buttons in headers are ghost buttons too.
+- **Lock screen and greeter without the pixel look**: JetBrains Mono and Tabler icons for text, field and actions.
+  The OKARU logo keeps its pixel art and now has a vertical gradient from the palette (primary → tertiary), also in
+  Settings → Home. The content enters in cascade and leaves in reverse order; the greeter fades to black before
+  starting the session.
+- New installs get **foot** as the terminal (the system font is applied to `foot.ini`) and **Neovim with
+  LazyVim** themed like OKARU as the editor (`EDITOR`/`VISUAL = nvim`).
+
+#### Changes
+- Options that are fixed by design or that nothing read are gone: `shell.show_close_buttons`,
+  `shell.session.grid` (the session menu is always a grid), `shell.settings_show_advanced`, panel placement,
+  position and open-near-click (also for plugin panels), `shell.corner_radius_scale`, `shell.panel_anchor_bar`,
+  the tray's `detached_panel`, every look key of the bar and of capsule groups, the bar `position` and per-monitor
+  bars (`[bar.<name>.monitor.*]`). Config migration 29 removes them from `settings.toml`; in a hand-written
+  `config.toml` they only log an "unknown setting" warning and can be deleted.
+- The greeter depends on `ttf-jetbrains-mono-nerd` instead of `ttf-bigblueterminal-nerd`.
+- Released with Archives 1.0.6 and Wallpapers 1.0.2 (✕ to close) and Text Editor 1.1.1 (the scrollbar can be
+  dragged, and clicking the track jumps there).
+
+### Español
+
+#### Novedades
+- **Cerrar con ✕ donde corresponde**: Ajustes, diálogos, selectores, portapapeles, notificaciones, paneles con
+  pestañas, captura y el asistente inicial tienen una ✕ fantasma. Los paneles que salen de un widget de la barra se
+  cierran al hacer clic fuera y no la llevan; el lanzador se cierra con Esc o con clic fuera. Los botones de icono
+  de las cabeceras también son fantasma.
+- **Bloqueo y greeter sin estética pixelada**: JetBrains Mono e iconos Tabler en textos, campo y acciones. El logo
+  de OKARU conserva su arte pixelado y ahora lleva un degradado vertical de la paleta (primario → terciario), también
+  en Ajustes → Inicio. El contenido entra en cascada y sale en orden inverso; el greeter funde a negro antes de
+  iniciar la sesión.
+- Las instalaciones nuevas traen **foot** como terminal (la fuente del sistema se aplica a `foot.ini`) y **Neovim
+  con LazyVim** con el tema de OKARU como editor (`EDITOR`/`VISUAL = nvim`).
+
+#### Cambios
+- Fuera las opciones fijas por diseño o que nada leía: `shell.show_close_buttons`, `shell.session.grid` (el menú
+  de sesión siempre es un grid), `shell.settings_show_advanced`, la ubicación, posición y abrir junto al clic de
+  los paneles (también de los plugins), `shell.corner_radius_scale`, `shell.panel_anchor_bar`, `detached_panel` de
+  la bandeja, todas las claves de aspecto de la barra y de los grupos de cápsulas, `position` de la barra y las
+  barras por monitor (`[bar.<name>.monitor.*]`). La migración 29 las borra de `settings.toml`; en un `config.toml`
+  escrito a mano solo dan un aviso de «unknown setting» y se pueden borrar.
+- El greeter depende de `ttf-jetbrains-mono-nerd` en vez de `ttf-bigblueterminal-nerd`.
+- Sale con Comprimidos 1.0.6 y Fondos de pantalla 1.0.2 (✕ para cerrar) y Editor de texto 1.1.1 (la barra de
+  desplazamiento se arrastra y un clic en el riel salta ahí).
+
 ## [1.4.2] - 2026-11-28
 
 ### English
