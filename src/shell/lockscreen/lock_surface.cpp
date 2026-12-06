@@ -600,6 +600,11 @@ void LockSurface::layoutTransitionCover() {
 }
 
 void LockSurface::syncTransitionCover() {
+  // OKARU: el contenido del bloqueo entra y sale al ritmo de la transición.
+  const bool settled = m_transitionPhase == TransitionPhase::Disabled
+      || m_transitionPhase == TransitionPhase::EnterEndpoint
+      || m_transitionPhase == TransitionPhase::Stable;
+  m_okaru.setReveal(settled ? 1.0F : m_transitionProgress);
   if (m_transitionCover == nullptr) {
     return;
   }
@@ -752,7 +757,7 @@ void LockSurface::layoutOkaru(Renderer& renderer, float width, float height) {
     }
     actions.push_back({
         .label = it->label.has_value() && !it->label->empty() ? *it->label : i18n::tr(session_action::labelKey(wanted)),
-        .icon = std::string(wanted),
+        .icon = session_action::defaultGlyph(wanted),
         .onClick = [this, cfg = *it] {
           if (m_sessionActions != nullptr && !m_authenticating) {
             m_sessionActions->invoke(cfg);

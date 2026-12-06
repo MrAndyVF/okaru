@@ -66,12 +66,12 @@ namespace settings {
     compositors::hyprland::HyprlandRuntime runtime;
     const auto hypr = runtime.requestSocketPath().empty() ? std::nullopt : okaru::hypr::queryVersion(runtime);
 
-    // Logo como en el greeter y el bloqueo: 郁 en el acento y OKARU en el color de texto del tema.
+    // Logo como en el greeter y el bloqueo, con el degradado primario → terciario del tema.
     if (renderer != nullptr) {
       const float logoHeight = std::round(72.0F * scale);
       const float logoWidth = std::round(logoHeight * lockscreen::kOkaruLogoAspect);
       const std::string path =
-          lockscreen::okaruLogoPath(colorForRole(ColorRole::Primary), colorForRole(ColorRole::OnSurface));
+          lockscreen::okaruLogoPath(colorForRole(ColorRole::Primary), colorForRole(ColorRole::Tertiary));
       auto logo = ui::image({.fit = ImageFit::Contain, .width = logoWidth, .height = logoHeight});
       if (!path.empty() && logo->setSourceFile(*renderer, path, static_cast<int>(logoWidth * 2.0F), false)) {
         auto row = ui::row({
