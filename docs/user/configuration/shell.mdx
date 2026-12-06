@@ -24,12 +24,10 @@ key_source = "secret-service" # secret-service | file
 key_file   = ""               # absolute path; required only when key_source = "file"
 
 [shell]
-corner_radius_scale   = 1.0             # 0 = square, 1 = default, 2 = extra rounded
 button_borders        = true            # draw outlines around buttons throughout the shell
 input_borders         = true            # draw outlines around text fields and other inputs
 popup_borders         = true            # draw outlines around popups and dropdowns (dialogs always have outlines)
 card_borders          = true            # draw outlines around section cards inside panels and settings
-show_close_buttons    = true            # show close buttons on shell surfaces (panels, toasts, popups, dialogs, Settings)
 popup_shadows         = true            # draw drop shadows behind popups and dropdowns
 font_family           = "JetBrainsMono Nerd Font" # Pango family string; Fontconfig handles fallback
 font_weight           = 400       # base text weight; bold text keeps its difference
@@ -38,7 +36,6 @@ lang                  = ""              # empty = auto-detect; otherwise BCP-47 
 time_format           = "{:%H:%M}"      # default time format for shell UI without its own setting
 date_format           = "%A, %x"        # default date format for shell UI without its own setting
 offline_mode          = false           # block all outgoing HTTP requests
-# panel_anchor_bar   = "main"           # bar every panel attaches to, overriding the source bar; omit = per-source
 external_ip_enabled   = false           # resolve the WAN IP for the Control Center network tab and network widget tooltip
 telemetry_enabled     = false           # anonymous startup ping
 setup_wizard_enabled = true              # open first-run wizard while the marker is missing
@@ -48,7 +45,6 @@ polkit_agent          = false           # register OKARU's native polkit authent
 password_style        = "default"       # default | random
 readline_shortcuts    = false           # readline-style shortcuts in every text field
 avatar_path           = "~/Pictures/avatar.png"
-settings_show_advanced = true           # show advanced settings by default in Settings
 settings_window_translucent = false     # translucent Settings window background
 show_location         = true            # show weather location text in shell UI
 launch_apps_as_systemd_services = false # launch apps as transient systemd services (needs OKARU to be a user unit)
@@ -85,17 +81,7 @@ border_width          = 1.0         # floating panel outline width in px, 0 hide
 shadow                = true   # cast the global [shell.shadow] from panel surfaces
 list_item_background  = false  # filled rounded background behind clipboard list items
 floating_layer         = "overlay" # overlay | top; applies to floating interactive panels
-clipboard_placement      = "floating" # attached | floating
-control_center_placement = "attached" # attached | floating
-session_placement        = "attached" # attached | floating
-polkit_placement         = "floating" # attached | floating
-clipboard_position       = "center"   # auto | center | top_left | …
-control_center_position  = "auto"     # auto | center | top_left | …
-polkit_position          = "center"   # auto | center | top_left | …
 floating_offset          = 8           # px gap between a floating panel and the bar edge
-open_near_click_control_center = false  # attached/floating: open near the clicked bar widget instead of at *_position
-open_near_click_clipboard      = false  # attached/floating: open near the clicked bar widget instead of at *_position
-open_near_click_session        = false  # attached/floating: open near the clicked bar widget instead of at *_position
 
 [shell.launcher]
 style       = "card"  # card | spotlight (only the search bar until you type)
@@ -177,8 +163,6 @@ Notes:
 
 - `offline_mode` prevents the shell from making any outgoing HTTP requests (weather, community palettes, community templates, album art, remote notification icons, currency exchange rates, plugin recommendation metrics and changes). Distro packagers can default to `true` to comply with policies requiring explicit user consent for network access.
 
-- `panel_anchor_bar` names the bar that every panel attaches to, however it was opened. When set, it overrides the source bar: panels opened by clicking a widget on another bar still attach to the anchor bar. Leave unset (default) to keep per-source behavior: the opening widget's bar, or, for opens without a source bar (IPC, shortcuts, dock), the first enabled bar on the output. An unknown bar name fails loudly; a bar disabled on the current output logs a warning and the panel opens without bar attachment. Renaming the anchor bar in Settings updates this key to the new name; deleting it in Settings clears the key. Configure under **Settings → Panels → General**.
-
 - `external_ip_enabled`: when `true`, Noctalia resolves the connection's public WAN IP via `api.noctalia.dev/ip` and shows it in the Control Center network tab (next to the local address) and in the network widget tooltip. Resolution runs in the background while connected and re-resolves automatically after connection or VPN changes. Honors `offline_mode`.
 
 - `telemetry_enabled` sends a single anonymous POST to `api.noctalia.dev/ping` on each startup containing: a random instance ID, shell version, compositor name, OS name, RAM, monitor resolutions, and UI scale. No personal data is collected. The instance ID is a random UUID stored in `~/.local/state/noctalia/instance.id`.
@@ -187,7 +171,7 @@ Notes:
 
 - `niri_overview_type_to_launch_enabled` is opt-in. When `true` on niri, OKARU keeps a tiny keyboard-focus layer surface while overview is open so typing a letter or number opens the launcher with that initial query. This gives up niri's exact native handling for some overview-only keyboard state, such as the app focus ring.
 
-- `polkit_agent` controls registration on `org.freedesktop.PolicyKit1`. Keep disabled if another desktop agent handles auth prompts. When enabled, `shell.panel.polkit_placement` and `polkit_position` control whether the auth prompt attaches to the bar or floats (default: `polkit_placement = "floating"` with `polkit_position = "center"`).
+- `polkit_agent` controls registration on `org.freedesktop.PolicyKit1`. Keep disabled if another desktop agent handles auth prompts. When enabled, the auth prompt opens centered on screen.
 
 - Notification daemon ownership moved out of `[shell]`: use `[notification].enable_daemon` in [Services](/okaru/services/notifications/).
 
@@ -195,7 +179,6 @@ Notes:
 
 - `readline_shortcuts`: when `true`, every text field (launcher, Settings, polkit, lock screen, and others) uses readline-style shortcuts; see [Text editing shortcuts](/okaru/launcher/#text-editing-shortcuts). `Ctrl+A` then moves the caret to the start instead of selecting all, and `Ctrl+U` deletes back to the start instead of clearing the field. Configure under **Settings → Shell → General**.
 
-- `settings_show_advanced`: when `true`, Settings opens with advanced entries visible.
 
 
 - `settings_window_translucent`: when `true`, the Settings window background is drawn translucent. Compositor blur or other effects can be applied via compositor window rules.
@@ -222,8 +205,6 @@ Notes:
 
 - Clipboard history keeps PNG, JPEG, JPEG XL, AVIF, HEIC, and HEIF images, preferring PNG when an app offers several formats. Entries are stored and pasted back byte for byte with their original MIME type. Previewing AVIF, HEIC, and HEIF needs libheif installed at runtime (HEIC also needs an HEVC decoder plugin; on Fedora that is RPM Fusion's `libheif-freeworld`). Without it the entry shows a generic image icon but is still listed and pasteable.
 
-- `corner_radius_scale` scales rounded corners across shell surfaces: `0` = square, `1` = default, `2` = extra rounded.
-
 - `button_borders`: when `true` (default), buttons use the outline defined by their built-in or custom style. Set it to `false` for borderless buttons throughout the shell. Other controls, cards, panels, and explicitly configured raw borders are unaffected. Toggle in **Settings → Appearance → Borders**.
 
 - `input_borders`: when `true` (default), text fields and select/dropdown triggers draw a resting outline. Set it to `false` to drop the resting border; the focus ring still appears while an input is focused. Toggle in **Settings → Appearance → Borders**.
@@ -232,7 +213,6 @@ Notes:
 
 - `card_borders`: when `true` (default), section cards draw an outline wherever they render - control center tabs, launcher and clipboard preview panes, setup wizard steps, and the settings window. Set it to `false` for flat, borderless cards. A panel's own outline is controlled by `shell.panel.borders`. Toggle in **Settings → Appearance → Borders**.
 
-- `show_close_buttons`: when `true` (default), shell surfaces show their close button (panels, notification toasts, popups, dialogs, sheets, and the Settings window). Set it to `false` to hide those controls everywhere. Panels and popups still close on outside click and `Escape`, dialogs and sheets still dismiss from their Cancel button or `Escape`, notification toasts dismiss on right click, and the Settings window closes through the compositor's window close action. The window switcher is unaffected because its close button closes the selected window rather than the switcher. Toggle in **Settings → Appearance → Interface**.
 
 - `popup_shadows`: when `true` (default), popups and dropdowns cast the global `[shell.shadow]` drop shadow. Set it to `false` to disable popup shadows only; other surfaces keep their own `shadow` toggles. Toggle in **Settings → Appearance → Effects**.
 
@@ -267,15 +247,9 @@ Notes:
 
 - `shell.panel.floating_layer` selects the layer-shell layer for floating Launcher, Clipboard, Control Center, Wallpaper, Session, and Setup Wizard panels. `overlay` is the default and keeps these panels above fullscreen content. Use `top` when a compositor places input-method candidate popups below the Overlay layer. Attached panels continue to use their bar's configured layer; system overlays such as the polkit prompt keep their own layer policy. Plugin panels expose a separate per-entry **Layer** setting under **Settings → Plugins**. Change the built-in panel setting in **Settings → Panels → General**.
 
-- `shell.panel.clipboard_placement`, `control_center_placement`, `session_placement`, and `polkit_placement` accept only `attached` or `floating`. An attached panel keeps its own layer surface and anchors it to the host bar's inward edge; floating placement opens it detached. `center` is a floating `*_position`, not a third placement. Defaults are floating at the center position for Launcher, Clipboard, and the polkit auth prompt; Control Center and Session default to attached.
+- Every built-in panel has a fixed place by design: there are no placement, position or open-near-click settings.
 
-- Per-panel `*_position` keys (`clipboard_position`, `control_center_position`, `session_position`, `polkit_position`) name a screen position (same vocabulary as notification/OSD position). With `floating` placement, `auto` keeps the panel bar-relative and `center` or an edge/corner token pins it to that screen position. With `attached` placement, the panel follows the position only when it lies on the bar's edge: on a bottom bar, `bottom_left` and `bottom_right` align the panel to the bar's left or right end; on a right bar, `top_right` and `bottom_right` align it to the top or bottom end. Any other value keeps the attached panel centered on the bar. Configure under each panel's **Position** setting.
-
-- `shell.panel.floating_offset` sets the gap in pixels a floating panel keeps from the bar edge, or from the screen edge when it is pinned with a `*_position` (default `8`). It also spaces panels using the reserved edge area when multiple bars share an edge. `attached` panels ignore it.
-
-- When multiple enabled bars resolve to the same edge on one monitor, exact source-bar attachment is ambiguous. In that case attached/floating panels use the compositor's reserved edge area and open outside the bar stack instead of anchoring to one bar. Setting `shell.panel_anchor_bar` avoids this, at the cost of attaching every panel to that bar, including panels opened from widgets on other bars.
-
-- `shell.panel.open_near_click_control_center`, `open_near_click_launcher`, `open_near_click_clipboard`, and `open_near_click_session` make a panel opened by clicking its bar widget appear next to that widget instead of at its `*_position` (centered or end-aligned along the bar). Panels opened without a click (IPC, shortcuts) still use `*_position`. They are ignored when a panel is `floating` with a `*_position` other than `auto`, since it is then pinned to a fixed screen position. Configure with each panel's **Open Near Clicked Widget** toggle.
+- `shell.panel.floating_offset` sets the gap in pixels a floating panel keeps from the bar edge (default `8`).
 
 - `shell.launcher.style` selects how [okaru-launcher](/okaru/launcher/) looks: `card` (default) shows suggestions as soon as it opens; `spotlight` shows only a slim search bar near the top of the screen and unfolds the results when you type.
 
@@ -558,14 +532,13 @@ When an override is set, OKARU runs that command for the built-in suspend/reboot
 
 The opt-in `reboot_uefi` action always runs `systemctl reboot --firmware-setup` and has no `[shell.session.power]` override. It requires systemd and a UEFI boot; otherwise OKARU logs an error and skips the `rebooting` hook. It is not synced to the greeter, which has its own firmware-setup button.
 
-Configure under **`[shell.session]`** in TOML, or use **Settings → Power → Session panel**: entries, reorder, and **Show** are listed inline; use the **settings** (cog) control on a row for behavior, label, command, icon, shortcut, and style. **Add action** appends a custom-command entry by default. The default five actions are assigned keyboard shortcuts **1**–**5**; every action is confirmed by holding its button, its key, or **Enter** for 300 ms (the button fills while held; releasing early shows a hint). **Grid Layout** and its **Columns** stepper control how the buttons are arranged; with grid off, the panel fits the actions on one row (wrapping to a second row past five). Arrow keys follow the resulting rows and columns.
+Configure under **`[shell.session]`** in TOML, or use **Settings → Power → Session panel**: entries, reorder, and **Show** are listed inline; use the **settings** (cog) control on a row for behavior, label, command, icon, shortcut, and style. **Add action** appends a custom-command entry by default. The default five actions are assigned keyboard shortcuts **1**–**5**; every action is confirmed by holding its button, its key, or **Enter** for 300 ms (the button fills while held; releasing early shows a hint). The buttons are always laid out as a grid; the **Columns** stepper sets how many go in each row. Arrow keys follow the resulting rows and columns.
 
 Panel-level settings under `[shell.session]`:
 
 | Field            | Type   | Default | Description                                                                                                             |
 | ---------------- | ------ | ------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `grid`           | bool   | `false` | When `true`, lays the session actions out over multiple rows of `grid_columns` instead of fitting them on a single row. |
-| `grid_columns`   | number | `3`     | Actions per row when `grid` is `true` (1-5). Ignored when `grid` is `false`.                                            |
+| `grid_columns`   | number | `3`     | Actions per row in the session grid (1-5).                                                                              |
 | `show_shortcuts` | bool   | `true`  | When `true`, shows the keyboard shortcut for each session action at the top right corner.                               |
 
 Each entry in the `[[shell.session.actions]]` array takes:
@@ -585,7 +558,6 @@ Omitting `[[shell.session.actions]]` entirely keeps the default five actions. To
 
 ```toml
 [shell.session]
-grid = false
 grid_columns = 3
 actions = []
 

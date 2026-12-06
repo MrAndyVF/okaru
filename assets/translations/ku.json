@@ -835,10 +835,6 @@
         "top-right": "Rast jor"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Pêvekirî",
-          "floating": "Herikbar"
-        },
         "panel-transparency": {
           "soft": "Nerm",
           "solid": "Sert"
@@ -930,20 +926,6 @@
         },
         "ui-scale": {
           "label": "Pîvana NB"
-        }
-      },
-      "bar": {
-        "border": {
-          "label": "Sînor"
-        },
-        "thickness": {
-          "label": "Qalindî"
-        },
-        "widget-color": {
-          "label": "Rengê sepanokê"
-        },
-        "widget-icon-color": {
-          "label": "Rengê îkona sepanokê"
         }
       },
       "desktop": {

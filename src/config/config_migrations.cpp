@@ -12,6 +12,7 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 namespace okaru::config {
   namespace {
@@ -44,6 +45,7 @@ namespace okaru::config {
     constexpr int kOkaruStorePalettesMigrationVersion = 26;      // OKARU
     constexpr int kOkaruWallpaperPickerMigrationVersion = 27;    // OKARU
     constexpr int kOkaruSettingsGroupsMigrationVersion = 28;     // OKARU
+    constexpr int kOkaruRedundantOptionsMigrationVersion = 29;   // OKARU
     constexpr std::int64_t kMaxBarRadius = 500;
     constexpr std::array<std::string_view, 5> kBarRadiusKeys = {
         "radius", "radius_top_left", "radius_top_right", "radius_bottom_left", "radius_bottom_right",
@@ -1048,6 +1050,126 @@ namespace okaru::config {
       }
     }
 
+    // OKARU: opciones que ya son parte fija del diseño (la ✕ de cerrar siempre está, el menú de sesión
+    // siempre es un grid, los paneles tienen un lugar fijo, la barra es una sola arriba con aspecto fijo)
+    // o que ningún código leía: sobran.
+    constexpr std::array<std::string_view, 11> kRedundantPanelKeys = {
+        "clipboard_placement",       "clipboard_position",
+        "control_center_placement",  "control_center_position",
+        "polkit_placement",          "polkit_position",
+        "session_placement",         "session_position",
+        "open_near_click_clipboard", "open_near_click_control_center",
+        "open_near_click_session",
+    };
+    constexpr std::array<std::string_view, 36> kRedundantBarKeys = {
+        "panel_overlap",
+        "position",
+        "enabled",
+        "layer",
+        "thickness",
+        "border",
+        "border_width",
+        "radius",
+        "radius_top_left",
+        "radius_top_right",
+        "radius_bottom_left",
+        "radius_bottom_right",
+        "concave_edge_corners",
+        "margin_ends",
+        "margin_edge",
+        "margin_opposite_edge",
+        "padding",
+        "widget_spacing",
+        "shadow",
+        "contact_shadow",
+        "capsule_thickness",
+        "scale",
+        "font_scale",
+        "font_weight",
+        "font_family",
+        "capsule",
+        "capsule_fill",
+        "capsule_foreground",
+        "color",
+        "icon_color",
+        "capsule_padding",
+        "capsule_radius",
+        "capsule_opacity",
+        "capsule_border",
+        "capsule_border_width",
+        "hover_highlight",
+    };
+    constexpr std::array<std::string_view, 8> kRedundantCapsuleGroupKeys = {
+        "fill", "border", "border_width", "foreground", "padding", "radius", "opacity", "widget_spacing",
+    };
+
+    void migrateRedundantOptionsSidecar(toml::table& root, schema::Diagnostics& /*diag*/) {
+      if (auto* shell = root["shell"].as_table(); shell != nullptr) {
+        shell->erase("show_close_buttons");
+        shell->erase("settings_show_advanced");
+        shell->erase("corner_radius_scale");
+        shell->erase("panel_anchor_bar");
+      }
+      if (auto* session = root["shell"]["session"].as_table(); session != nullptr) {
+        session->erase("grid");
+      }
+      if (auto* panel = root["shell"]["panel"].as_table(); panel != nullptr) {
+        for (const auto key : kRedundantPanelKeys) {
+          panel->erase(key);
+        }
+      }
+      if (auto* widgets = root["widget"].as_table(); widgets != nullptr) {
+        for (auto& [name, node] : *widgets) {
+          if (auto* widget = node.as_table(); widget != nullptr) {
+            widget->erase("detached_panel");
+          }
+        }
+      }
+      // Paneles de plugins: <entry>_placement y <entry>_open_near_click. Solo con valores de esas
+      // opciones, para no tocar un ajuste propio de un plugin que termine igual.
+      if (auto* plugins = root["plugin_settings"].as_table(); plugins != nullptr) {
+        for (auto& [pluginId, pluginNode] : *plugins) {
+          auto* settings = pluginNode.as_table();
+          if (settings == nullptr) {
+            continue;
+          }
+          std::vector<std::string> drop;
+          for (const auto& [key, value] : *settings) {
+            const std::string_view k = key.str();
+            const auto placement = value.value<std::string_view>();
+            if ((k.ends_with("_placement") && (placement == "attached" || placement == "floating"))
+                || (k.ends_with("_open_near_click") && value.is_boolean())) {
+              drop.emplace_back(k);
+            }
+          }
+          for (const auto& key : drop) {
+            settings->erase(key);
+          }
+        }
+      }
+      if (auto* bars = root["bar"].as_table(); bars != nullptr) {
+        for (auto& [name, node] : *bars) {
+          auto* bar = node.as_table();
+          if (bar == nullptr) {
+            continue;
+          }
+          bar->erase("monitor");
+          for (const auto key : kRedundantBarKeys) {
+            bar->erase(key);
+          }
+          if (auto* groups = (*bar)["capsule_group"].as_array(); groups != nullptr) {
+            for (auto& item : *groups) {
+              if (auto* group = item.as_table(); group != nullptr) {
+                for (const auto key : kRedundantCapsuleGroupKeys) {
+                  group->erase(key);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
     // OKARU: el menú de sesión confirma manteniendo presionado; la cuenta regresiva por acción ya no existe.
     void migrateSessionHoldSidecar(toml::table& root, schema::Diagnostics& /*diag*/) {
       if (auto* actions = root["shell"]["session"]["actions"].as_array(); actions != nullptr) {
@@ -1412,6 +1534,12 @@ namespace okaru::config {
             .toVersion = kOkaruSettingsGroupsMigrationVersion,
             .summary = "settings: groups no longer collapse; drop shell.settings_expand_all_groups",
             .apply = migrateSettingsGroupsSidecar,
+        },
+        {
+            .toVersion = kOkaruRedundantOptionsMigrationVersion,
+            .summary = "drop options fixed by design or never read (show_close_buttons, session grid, "
+                       "settings_show_advanced, panel placement, corner radius, bar look and per-monitor bars)",
+            .apply = migrateRedundantOptionsSidecar,
         },
     };
     return migrations;

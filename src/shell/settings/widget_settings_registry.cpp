@@ -893,9 +893,9 @@ namespace settings {
     if (entry.kind != scripting::PluginEntryKind::Panel) {
       return {};
     }
-    const std::string placementKey = scripting::panelShellSettingKey(entry.id, "placement");
+    // OKARU: los menús de plugins son flotantes y la shell los ubica junto a su widget; solo los
+    // paneles persistentes eligen posición en pantalla.
     const std::string positionKey = scripting::panelShellSettingKey(entry.id, "position");
-    const std::string openNearClickKey = scripting::panelShellSettingKey(entry.id, "open_near_click");
     const std::string layerKey = scripting::panelShellSettingKey(entry.id, "layer");
     const std::string entryTitle = entry.id;
     const auto entryPrefix = [&](std::string_view suffix) {
@@ -903,26 +903,6 @@ namespace settings {
       label.append(" · ");
       label.append(suffix);
       return label;
-    };
-
-    auto placementSpec = [&](const scripting::ManifestField* field) {
-      WidgetSettingSpec spec;
-      spec.schema.key = placementKey;
-      spec.literalLabel = entryPrefix(tr("settings.plugins.panels.placement.label"));
-      spec.literalDescription = tr("settings.plugins.panels.placement.description");
-      spec.control = WidgetControlKind::Select;
-      spec.segmented = true;
-      spec.literalLabels = true;
-      spec.schema.defaultValue = field != nullptr ? field->defaultValue() : entry.panelPlacementDefault;
-      spec.options = {
-          {"attached", tr("settings.options.shell.panel-placement.attached")},
-          {"floating", tr("settings.options.shell.panel-placement.floating")},
-      };
-      for (const auto& option : spec.options) {
-        spec.schema.enumValues.push_back(option.value);
-      }
-      spec.schema.type = schemaTypeForControl(spec.control);
-      return spec;
     };
 
     auto positionSpec = [&](const scripting::ManifestField* field) {
@@ -969,47 +949,23 @@ namespace settings {
         spec.schema.enumValues.push_back(option.value);
       }
       spec.schema.type = schemaTypeForControl(spec.control);
-      spec.visibleWhen = WidgetSettingVisibility{placementKey, {"floating"}};
       return spec;
     };
 
-    auto openNearClickSpec = [&](const scripting::ManifestField* field) {
-      WidgetSettingSpec spec;
-      spec.schema.key = openNearClickKey;
-      spec.literalLabel = entryPrefix(tr("settings.plugins.panels.open-near-click.label"));
-      spec.literalDescription = tr("settings.plugins.panels.open-near-click.description");
-      spec.control = WidgetControlKind::Bool;
-      spec.schema.defaultValue = field != nullptr ? field->defaultValue() : entry.panelOpenNearClickDefault;
-      spec.schema.type = schema::WidgetSettingType::Bool;
-      spec.visibleWhen = WidgetSettingVisibility{
-          {placementKey, {"attached"}},
-          {positionKey, {"auto"}},
-      };
-      return spec;
-    };
-
-    const scripting::ManifestField* placementField = nullptr;
     const scripting::ManifestField* positionField = nullptr;
-    const scripting::ManifestField* openNearClickField = nullptr;
     const scripting::ManifestField* layerField = nullptr;
     for (const auto& field : entry.settings) {
-      if (field.key == placementKey) {
-        placementField = &field;
-      } else if (field.key == positionKey) {
+      if (field.key == positionKey) {
         positionField = &field;
-      } else if (field.key == openNearClickKey) {
-        openNearClickField = &field;
       } else if (field.key == layerKey) {
         layerField = &field;
       }
     }
 
-    return {
-        placementSpec(placementField),
-        positionSpec(positionField),
-        layerSpec(layerField),
-        openNearClickSpec(openNearClickField),
-    };
+    if (!entry.panelPersistent) {
+      return {layerSpec(layerField)};
+    }
+    return {positionSpec(positionField), layerSpec(layerField)};
   }
 
   bool widgetSettingIsVisible(

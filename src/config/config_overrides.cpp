@@ -139,188 +139,7 @@ namespace {
         && vectorEqual(a.widgets, b.widgets, desktopWidgetEqual);
   }
 
-  // Compares two bars ignoring their monitor-override lists (those are resolved + compared separately by
-  // barConfigEqual). BarConfig's defaulted operator== covers every field, so new bar fields participate
-  // automatically; no list to keep in sync here.
-  bool barBaseConfigEqual(const BarConfig& a, const BarConfig& b) {
-    BarConfig aa = a;
-    BarConfig bb = b;
-    aa.monitorOverrides.clear();
-    bb.monitorOverrides.clear();
-    return aa == bb;
-  }
-
-  BarConfig applyMonitorOverrideForComparison(const BarConfig& base, const BarMonitorOverride& ovr) {
-    BarConfig resolved = base;
-    resolved.monitorOverrides.clear();
-    if (ovr.position) {
-      resolved.position = *ovr.position;
-    }
-    if (ovr.enabled) {
-      resolved.enabled = *ovr.enabled;
-    }
-    if (ovr.autoHide) {
-      resolved.autoHide = *ovr.autoHide;
-    }
-    if (ovr.autoHideDelayMs) {
-      resolved.autoHideDelayMs = *ovr.autoHideDelayMs;
-    }
-    if (ovr.smartAutoHide) {
-      resolved.smartAutoHide = *ovr.smartAutoHide;
-    }
-    if (ovr.showOnWorkspaceSwitch) {
-      resolved.showOnWorkspaceSwitch = *ovr.showOnWorkspaceSwitch;
-    }
-    if (ovr.reserveSpace) {
-      resolved.reserveSpace = *ovr.reserveSpace;
-    }
-    if (ovr.thickness) {
-      resolved.thickness = *ovr.thickness;
-    }
-    if (ovr.backgroundOpacity) {
-      resolved.backgroundOpacity = *ovr.backgroundOpacity;
-    }
-    if (ovr.compositorBlur) {
-      resolved.compositorBlur = *ovr.compositorBlur;
-    }
-    if (ovr.border) {
-      resolved.border = *ovr.border;
-    }
-    if (ovr.borderWidth) {
-      resolved.borderWidth = *ovr.borderWidth;
-    }
-    if (ovr.radius) {
-      resolved.radius = *ovr.radius;
-      resolved.radiusTopLeft = *ovr.radius;
-      resolved.radiusTopRight = *ovr.radius;
-      resolved.radiusBottomLeft = *ovr.radius;
-      resolved.radiusBottomRight = *ovr.radius;
-    }
-    if (ovr.radiusTopLeft) {
-      resolved.radiusTopLeft = *ovr.radiusTopLeft;
-    }
-    if (ovr.radiusTopRight) {
-      resolved.radiusTopRight = *ovr.radiusTopRight;
-    }
-    if (ovr.radiusBottomLeft) {
-      resolved.radiusBottomLeft = *ovr.radiusBottomLeft;
-    }
-    if (ovr.radiusBottomRight) {
-      resolved.radiusBottomRight = *ovr.radiusBottomRight;
-    }
-    if (ovr.concaveEdgeCorners) {
-      resolved.concaveEdgeCorners = *ovr.concaveEdgeCorners;
-    }
-    if (ovr.marginEnds) {
-      resolved.marginEnds = *ovr.marginEnds;
-    }
-    if (ovr.marginEdge) {
-      resolved.marginEdge = *ovr.marginEdge;
-    }
-    if (ovr.marginOppositeEdge) {
-      resolved.marginOppositeEdge = *ovr.marginOppositeEdge;
-    }
-    if (ovr.padding) {
-      resolved.padding = *ovr.padding;
-    }
-    if (ovr.widgetSpacing) {
-      resolved.widgetSpacing = *ovr.widgetSpacing;
-    }
-    if (ovr.shadow) {
-      resolved.shadow = *ovr.shadow;
-    }
-    if (ovr.contactShadow) {
-      resolved.contactShadow = *ovr.contactShadow;
-    }
-    if (ovr.panelOverlap) {
-      resolved.panelOverlap = *ovr.panelOverlap;
-    }
-    if (ovr.capsuleThickness) {
-      resolved.capsuleThickness = *ovr.capsuleThickness;
-    }
-    if (ovr.fontFamily) {
-      resolved.fontFamily = *ovr.fontFamily;
-    }
-    if (ovr.startWidgets) {
-      resolved.startWidgets = *ovr.startWidgets;
-    }
-    if (ovr.centerWidgets) {
-      resolved.centerWidgets = *ovr.centerWidgets;
-    }
-    if (ovr.endWidgets) {
-      resolved.endWidgets = *ovr.endWidgets;
-    }
-    if (ovr.scale) {
-      resolved.scale = *ovr.scale;
-    }
-    if (ovr.fontScale) {
-      resolved.fontScale = *ovr.fontScale;
-    }
-    if (ovr.widgetCapsuleDefault) {
-      resolved.widgetCapsuleDefault = *ovr.widgetCapsuleDefault;
-    }
-    if (ovr.widgetCapsuleFill) {
-      resolved.widgetCapsuleFill = *ovr.widgetCapsuleFill;
-    }
-    if (ovr.widgetCapsuleBorderSpecified) {
-      resolved.widgetCapsuleBorderSpecified = true;
-      resolved.widgetCapsuleBorder = ovr.widgetCapsuleBorder;
-    }
-    if (ovr.widgetCapsuleForeground) {
-      resolved.widgetCapsuleForeground = *ovr.widgetCapsuleForeground;
-    }
-    if (ovr.widgetColor) {
-      resolved.widgetColor = *ovr.widgetColor;
-    }
-    if (ovr.widgetIconColor) {
-      resolved.widgetIconColor = *ovr.widgetIconColor;
-    }
-    if (ovr.widgetCapsuleGroups) {
-      resolved.widgetCapsuleGroups = *ovr.widgetCapsuleGroups;
-    }
-    if (ovr.widgetCapsulePadding) {
-      resolved.widgetCapsulePadding = std::clamp(static_cast<float>(*ovr.widgetCapsulePadding), 0.0F, 48.0F);
-    }
-    if (ovr.widgetCapsuleRadius.has_value()) {
-      resolved.widgetCapsuleRadius = std::clamp(*ovr.widgetCapsuleRadius, 0.0, 80.0);
-    }
-    if (ovr.widgetCapsuleOpacity) {
-      resolved.widgetCapsuleOpacity = std::clamp(static_cast<float>(*ovr.widgetCapsuleOpacity), 0.0F, 1.0F);
-    }
-    if (ovr.widgetCapsuleBorderWidth) {
-      resolved.widgetCapsuleBorderWidth = okaru::config::schema::applyRange(
-          *ovr.widgetCapsuleBorderWidth, okaru::config::schema::kBarCapsuleBorderWidthRange
-      );
-    }
-    if (ovr.hoverHighlight) {
-      resolved.hoverHighlight = *ovr.hoverHighlight;
-    }
-    if (ovr.showTooltip) {
-      resolved.showTooltip = *ovr.showTooltip;
-    }
-    if (ovr.deadZone.actions) {
-      resolved.deadZone.actions = *ovr.deadZone.actions;
-    }
-    if (ovr.deadZone.clickThrough) {
-      resolved.deadZone.clickThrough = *ovr.deadZone.clickThrough;
-    }
-    return resolved;
-  }
-
-  bool barMonitorOverrideEqual(const BarConfig& base, const BarMonitorOverride& a, const BarMonitorOverride& b) {
-    return a.match == b.match
-        && barBaseConfigEqual(applyMonitorOverrideForComparison(base, a), applyMonitorOverrideForComparison(base, b));
-  }
-
-  bool barConfigEqual(const BarConfig& a, const BarConfig& b) {
-    return barBaseConfigEqual(a, b)
-        && vectorEqual(
-               a.monitorOverrides, b.monitorOverrides,
-               [&a](const BarMonitorOverride& lhs, const BarMonitorOverride& rhs) {
-                 return barMonitorOverrideEqual(a, lhs, rhs);
-               }
-        );
-  }
+  bool barConfigEqual(const BarConfig& a, const BarConfig& b) { return a == b; }
 
   bool widgetConfigEqual(const WidgetConfig& a, const WidgetConfig& b) {
     return a.type == b.type && widgetSettingsEqual(a.settings, b.settings) && a.tables == b.tables;
@@ -755,16 +574,9 @@ namespace {
     return it != cfg.bars.end() ? &*it : nullptr;
   }
 
-  const BarMonitorOverride* findBarMonitorOverride(const BarConfig& bar, std::string_view match) {
-    const auto it = std::ranges::find(bar.monitorOverrides, match, &BarMonitorOverride::match);
-    return it != bar.monitorOverrides.end() ? &*it : nullptr;
-  }
-
-  // {"bar", name, lane} or {"bar", name, "monitor", match, lane}, lane being a widget list.
+  // {"bar", name, lane}, lane being a widget list.
   bool isBarLanePath(const std::vector<std::string>& path) {
-    const bool barScope = path.size() == 3 && path[0] == "bar";
-    const bool monitorScope = path.size() == 5 && path[0] == "bar" && path[2] == "monitor";
-    if (!barScope && !monitorScope) {
+    if (path.size() != 3 || path[0] != "bar") {
       return false;
     }
     const std::string& lane = path.back();
@@ -783,17 +595,6 @@ namespace {
       return nullptr;
     }
     const std::string& lane = lanePath.back();
-    if (lanePath.size() == 5) {
-      const BarMonitorOverride* ovr = findBarMonitorOverride(*bar, lanePath[3]);
-      if (ovr == nullptr) {
-        return nullptr;
-      }
-      const std::optional<std::vector<std::string>>& laneOverride =
-          lane == "start" ? ovr->startWidgets : (lane == "center" ? ovr->centerWidgets : ovr->endWidgets);
-      if (laneOverride.has_value()) {
-        return &*laneOverride;
-      }
-    }
     return lane == "start" ? &bar->startWidgets : (lane == "center" ? &bar->centerWidgets : &bar->endWidgets);
   }
 
@@ -802,12 +603,6 @@ namespace {
     const BarConfig* bar = findBarConfig(cfg, lanePath[1]);
     if (bar == nullptr) {
       return nullptr;
-    }
-    if (lanePath.size() == 5) {
-      const BarMonitorOverride* ovr = findBarMonitorOverride(*bar, lanePath[3]);
-      if (ovr != nullptr && ovr->widgetCapsuleGroups.has_value()) {
-        return &*ovr->widgetCapsuleGroups;
-      }
     }
     return &bar->widgetCapsuleGroups;
   }
@@ -1293,9 +1088,6 @@ bool ConfigService::hasEffectiveBarLaneOverride(const std::vector<std::string>& 
 }
 
 std::size_t ConfigService::overridePreserveDepthForPath(const std::vector<std::string>& path) const {
-  if (path.size() > 4 && path[0] == "bar" && path[2] == "monitor" && isOverrideOnlyMonitorOverride(path[1], path[3])) {
-    return 4;
-  }
   if (path.size() > 4 && path[0] == "wallpaper" && path[2] == "monitor" && !path[3].empty()) {
     return 4;
   }
@@ -1311,7 +1103,7 @@ void ConfigService::reconcileCapsuleGroupOverrides(toml::table& candidate) const
     return;
   }
 
-  // Scope = the table owning a capsule_group array: a bar, or one of its monitor overrides.
+  // Scope = the bar table owning a capsule_group array.
   std::vector<std::vector<std::string>> scopePaths;
   for (const auto& [barName, barNode] : *barRoot) {
     const auto* barTable = barNode.as_table();
@@ -1321,16 +1113,6 @@ void ConfigService::reconcileCapsuleGroupOverrides(toml::table& candidate) const
     const std::string name(barName.str());
     if (barTable->contains("capsule_group")) {
       scopePaths.push_back({"bar", name, "capsule_group"});
-    }
-    const auto* monitorRoot = barTable->get_as<toml::table>("monitor");
-    if (monitorRoot == nullptr) {
-      continue;
-    }
-    for (const auto& [match, monitorNode] : *monitorRoot) {
-      const auto* monitorTable = monitorNode.as_table();
-      if (monitorTable != nullptr && monitorTable->contains("capsule_group")) {
-        scopePaths.push_back({"bar", name, "monitor", std::string(match.str()), "capsule_group"});
-      }
     }
   }
   if (scopePaths.empty()) {
@@ -1350,20 +1132,9 @@ void ConfigService::reconcileCapsuleGroupOverrides(toml::table& candidate) const
       continue;
     }
 
-    const bool monitorScope = path.size() == 5;
-    const BarMonitorOverride* ovr = monitorScope ? findBarMonitorOverride(*bar, path[3]) : nullptr;
-    if (monitorScope && (ovr == nullptr || !ovr->widgetCapsuleGroups.has_value())) {
-      continue;
-    }
-    const BarMonitorOverride* fileOvr = monitorScope ? findBarMonitorOverride(*fileBar, path[3]) : nullptr;
-
-    const std::vector<BarCapsuleGroupStyle>& current =
-        monitorScope ? *ovr->widgetCapsuleGroups : bar->widgetCapsuleGroups;
-    const std::vector<BarCapsuleGroupStyle>& base = fileOvr != nullptr && fileOvr->widgetCapsuleGroups.has_value()
-        ? *fileOvr->widgetCapsuleGroups
-        : fileBar->widgetCapsuleGroups;
-    const std::set<std::string> referenced =
-        monitorScope ? capsuleGroupRefsForMonitorScope(*bar, *ovr) : capsuleGroupRefsForBarScope(*bar);
+    const std::vector<BarCapsuleGroupStyle>& current = bar->widgetCapsuleGroups;
+    const std::vector<BarCapsuleGroupStyle>& base = fileBar->widgetCapsuleGroups;
+    const std::set<std::string> referenced = capsuleGroupRefsForBarScope(*bar);
 
     const std::vector<BarCapsuleGroupStyle> reconciled = reconcileCapsuleGroups(current, base, referenced);
     if (reconciled == current) {
@@ -1574,18 +1345,6 @@ bool ConfigService::canDeleteBarOverride(std::string_view name) const {
   return m_config.bars.size() > 1 && isOverrideOnlyBar(name);
 }
 
-bool ConfigService::isOverrideOnlyMonitorOverride(std::string_view barName, std::string_view match) const {
-  if (barName.empty() || match.empty() || !hasOverride({"bar", std::string(barName), "monitor", std::string(match)})) {
-    return false;
-  }
-
-  const auto barIt = m_configFileMonitorOverrideNames.find(std::string(barName));
-  if (barIt == m_configFileMonitorOverrideNames.end()) {
-    return true;
-  }
-  return !barIt->second.contains(std::string(match));
-}
-
 bool ConfigService::isOverrideOnlyDockMonitorOverride(std::string_view tableName) const {
   return !tableName.empty()
       && hasOverride({"dock", "monitor", std::string(tableName)})
@@ -1663,14 +1422,6 @@ bool ConfigService::renameBarOverride(std::string_view oldName, std::string_view
   if (!setBarOverrideOrder(m_overridesTable, order)) {
     return false;
   }
-  // shell.panel_anchor_bar names a bar; follow the rename so panels keep opening.
-  if (m_config.shell.panelAnchorBar == oldName) {
-    auto* shellTbl = ensureTable(m_overridesTable, "shell");
-    if (shellTbl == nullptr) {
-      return false;
-    }
-    insertOverrideValue(*shellTbl, "panel_anchor_bar", std::string(newName));
-  }
 
   return renameOverrideTable({"bar", std::string(oldName)}, {"bar", std::string(newName)});
 }
@@ -1685,10 +1436,6 @@ bool ConfigService::deleteBarOverride(std::string_view name) {
     return false;
   }
   std::vector<std::vector<std::string>> clearPaths{{"bar", std::string(name)}};
-  // shell.panel_anchor_bar names a bar; drop it with the bar so panels fall back to per-source resolution.
-  if (m_config.shell.panelAnchorBar == name) {
-    clearPaths.push_back({"shell", "panel_anchor_bar"});
-  }
   bool changed = false;
   return clearOverrides(clearPaths, &changed) && changed;
 }

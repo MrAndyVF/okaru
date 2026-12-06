@@ -331,7 +331,6 @@ namespace settings {
   };
 
   [[nodiscard]] const BarConfig* findBar(const Config& cfg, std::string_view name);
-  [[nodiscard]] const DockMonitorOverride* findDockMonitorOverride(const DockConfig& dock, std::string_view tableName);
   [[nodiscard]] std::vector<std::string> barNames(const Config& cfg);
   [[nodiscard]] std::vector<SettingEntry> buildSettingsRegistry(const Config& cfg, const RegistryEnvironment& env = {});
   [[nodiscard]] std::string normalizedSettingQuery(std::string_view query);

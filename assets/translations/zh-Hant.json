@@ -912,11 +912,6 @@
       "custom-schedule-times": "自訂時間表必須同時設定日出和日落時間，且格式為 HH:MM。",
       "export-config": "配置輸出儲存失敗。",
       "export-wallpaper-palette": "無法將桌布調色盤方案儲存為自訂調色盤方案。",
-      "monitor-override": {
-        "create": "無法新增螢幕設定。",
-        "delete": "無法刪除螢幕設定。",
-        "rename": "無法重新命名螢幕設定。"
-      },
       "reset-page": "部分設定重置失敗。",
       "support-report": "診斷報告儲存失敗。",
       "sync-greeter": "無法將外觀同步至 OKARU 登入介面。",

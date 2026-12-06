@@ -35,13 +35,6 @@
 namespace settings {
   namespace {
 
-    constexpr int kBarMarginMax = 4096;
-    constexpr float kBarCornerRadiusMax = 80.0F;
-
-    [[nodiscard]] SliderSetting barCornerSlider(std::int32_t value) {
-      SliderSetting s{value, 0.0F, kBarCornerRadiusMax, 1.0F, true};
-      return s;
-    }
 
     // What the dead zone does for a gesture nobody has bound, shown as the row's placeholder so an
     // empty field never reads as "does nothing".
@@ -52,10 +45,6 @@ namespace settings {
         }
       }
       return {};
-    }
-
-    [[nodiscard]] SliderSetting barReservedSlider(double value, double maxValue, double step, bool integer) {
-      return SliderSetting{value, 0.0F, maxValue, step, integer};
     }
 
     [[nodiscard]] std::vector<KeyChord>
@@ -132,26 +121,6 @@ namespace settings {
     SelectSetting asSegmented(SelectSetting setting) {
       setting.segmented = true;
       return setting;
-    }
-
-    StepperSetting barMarginStepper(std::int32_t value) {
-      return StepperSetting{
-          .value = static_cast<int>(value),
-          .minValue = 0,
-          .maxValue = kBarMarginMax,
-          .step = 1,
-          .valueSuffix = "px",
-      };
-    }
-
-    StepperSetting barPanelOverlapStepper(std::int32_t value) {
-      return StepperSetting{
-          .value = static_cast<int>(value),
-          .minValue = -2,
-          .maxValue = 3,
-          .step = 1,
-          .valueSuffix = "px",
-      };
     }
 
     template <typename T, std::size_t N> SelectSetting enumSelect(const EnumOption<T> (&options)[N], T selected) {
@@ -338,11 +307,6 @@ namespace settings {
     return nullptr;
   }
 
-  const DockMonitorOverride* findDockMonitorOverride(const DockConfig& dock, std::string_view tableName) {
-    const auto it = std::ranges::find(dock.monitorOverrides, tableName, &DockMonitorOverride::tableName);
-    return it != dock.monitorOverrides.end() ? &*it : nullptr;
-  }
-
   std::vector<std::string> barNames(const Config& cfg) {
     std::vector<std::string> names;
     names.reserve(cfg.bars.size());
@@ -408,15 +372,6 @@ namespace settings {
 
   std::vector<SettingEntry> buildSettingsRegistry(const Config& cfg, const RegistryEnvironment& env) {
     using i18n::tr;
-    const auto positionSelect = [](std::string_view selected) {
-      return asSegmented(plainSelect(
-          {{"top", "settings.options.edge.top"},
-           {"bottom", "settings.options.edge.bottom"},
-           {"left", "settings.options.edge.left"},
-           {"right", "settings.options.edge.right"}},
-          selected
-      ));
-    };
     std::vector<SettingEntry> entries;
 
     // Appearance
@@ -545,12 +500,6 @@ namespace settings {
         "locale translation", true
     ));
     entries.push_back(makeEntry(
-        SettingsSection::Appearance, "interface", tr("settings.schema.appearance.corner-roundness.label"),
-        tr("settings.schema.appearance.corner-roundness.description"), {"shell", "corner_radius_scale"},
-        sliderFor(cfg.shell.cornerRadiusScale, okaru::config::schema::kCornerRadiusScaleRange, false),
-        "rounded corners radius"
-    ));
-    entries.push_back(makeEntry(
         SettingsSection::Appearance, "interface", tr("settings.schema.appearance.app-icon-colorize.label"),
         tr("settings.schema.appearance.app-icon-colorize.description"), {"shell", "app_icon_colorize"},
         ToggleSetting{cfg.shell.appIconColorize}, "tint all application icons"
@@ -569,12 +518,6 @@ namespace settings {
       e.visibleWhen = colorizeOn;
       entries.push_back(std::move(e));
     }
-    entries.push_back(makeEntry(
-        SettingsSection::Appearance, "interface", tr("settings.schema.appearance.show-close-buttons.label"),
-        tr("settings.schema.appearance.show-close-buttons.description"), {"shell", "show_close_buttons"},
-        ToggleSetting{cfg.shell.showCloseButtons},
-        "close button cross dismiss hide panel notification toast popup dialog sheet settings window"
-    ));
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "accessibility", tr("settings.schema.appearance.ui-scale.label"),
         tr("settings.schema.appearance.ui-scale.description"), {"accessibility", "ui_scale"},
@@ -904,23 +847,14 @@ namespace settings {
       entries.push_back(std::move(e));
     }
 
-    // Dock and per-monitor dock pages share the same controls. Override pages display effective values while
-    // writing to their own table, so untouched fields continue to inherit from the global dock.
-    const auto addDockSettings = [&](const DockConfig& dock, std::vector<std::string> root,
-                                     const std::optional<std::string>& monitorTable) {
+    // Dock: un solo apartado (lo "por monitor" es la tarjeta Pantallas).
+    const auto addDockSettings = [&](const DockConfig& dock, std::vector<std::string> root) {
       const auto path = [&root](std::string key) {
         auto result = root;
         result.push_back(std::move(key));
         return result;
       };
-      const auto currentDock = [monitorTable](const Config& current) {
-        if (monitorTable) {
-          if (const auto* override = findDockMonitorOverride(current.dock, *monitorTable)) {
-            return resolveDockMonitorOverride(current.dock, *override);
-          }
-        }
-        return current.dock;
-      };
+      const auto currentDock = [](const Config& current) { return current.dock; };
 
       entries.push_back(makeEntry(
           SettingsSection::Dock, "general", tr("settings.schema.shared.enabled.label"),
@@ -1145,22 +1079,9 @@ namespace settings {
       ));
     };
 
-    addDockSettings(cfg.dock, {"dock"}, std::nullopt);
+    addDockSettings(cfg.dock, {"dock"});
 
     // Panels
-    {
-      SelectSetting anchorBarSelect;
-      for (const auto& name : barNames(cfg)) {
-        anchorBarSelect.options.push_back(SelectOption{name, name});
-      }
-      anchorBarSelect.selectedValue = cfg.shell.panelAnchorBar;
-      anchorBarSelect.allowEmptySelection = true;
-      entries.push_back(makeEntry(
-          SettingsSection::Panels, "general", tr("settings.schema.panels.panel-anchor-bar.label"),
-          tr("settings.schema.panels.panel-anchor-bar.description"), {"shell", "panel_anchor_bar"},
-          std::move(anchorBarSelect), "anchor attach bar panel wallpaper launcher"
-      ));
-    }
     entries.push_back(makeEntry(
         SettingsSection::Panels, "general", tr("settings.schema.panels.floating-layer.label"),
         tr("settings.schema.panels.floating-layer.description"), {"shell", "panel", "floating_layer"},
@@ -1214,49 +1135,7 @@ namespace settings {
         },
         "floating detached panel gap offset distance bar"
     ));
-    // Position select for a panel. Floating pins it on screen; attached honors only
-    // positions on the bar's edge (see shell::attachedPositionAlign).
-    const auto panelPositionEntry = [&](SettingsSection section, std::string group, std::string_view panelKey,
-                                        std::string_view labelKey, std::string_view descKey,
-                                        const std::string& current) {
-      return makeEntry(
-          section, std::move(group), tr(labelKey), tr(descKey),
-          {std::string("shell"), std::string("panel"), std::string(panelKey) + "_position"},
-          plainSelect(
-              {{"auto", "settings.options.panel-position.auto"},
-               {"center", "settings.options.screen-position.center"},
-               {"top_left", "settings.options.screen-position.top-left"},
-               {"top_center", "settings.options.screen-position.top-center"},
-               {"top_right", "settings.options.screen-position.top-right"},
-               {"center_left", "settings.options.screen-position.center-left"},
-               {"center_right", "settings.options.screen-position.center-right"},
-               {"bottom_left", "settings.options.screen-position.bottom-left"},
-               {"bottom_center", "settings.options.screen-position.bottom-center"},
-               {"bottom_right", "settings.options.screen-position.bottom-right"}},
-              current
-          ),
-          "panel position screen anchor corner edge floating attached align bottom right"
-      );
-    };
 
-    // Click override: when on, a click on the panel's bar widget opens it near the widget
-    // instead of at its Position.
-    const auto panelOpenNearClickEntry = [](SettingsSection section, std::string group, std::string_view panelKey,
-                                            std::string_view labelKey, std::string_view descKey, bool nearClick,
-                                            PanelPlacement ShellConfig::PanelConfig::* placement,
-                                            std::string ShellConfig::PanelConfig::* position) {
-      auto e = makeEntry(
-          section, std::move(group), tr(labelKey), tr(descKey),
-          {"shell", "panel", std::string("open_near_click_") + std::string(panelKey)}, ToggleSetting{nearClick},
-          "open near click trigger widget along bar position anchor"
-      );
-      e.visibleWhen = [placement, position](const Config& c) {
-        const auto& panel = c.shell.panel;
-        return panel.*placement == PanelPlacement::Attached
-            || (panel.*placement == PanelPlacement::Floating && panel.*position == "auto");
-      };
-      return e;
-    };
 
     // OKARU: okaru-launcher solo tiene estilo, ancho, pegado automático y registro de uso.
     entries.push_back(makeEntry(
@@ -1283,31 +1162,6 @@ namespace settings {
         SettingsSection::Launcher, "history", tr("settings.schema.panels.launcher-track-usage.label"),
         tr("settings.schema.panels.launcher-track-usage.description"), {"shell", "launcher", "track_usage"},
         ToggleSetting{cfg.shell.launcher.trackUsage}, "launcher track usage recent history frequency privacy"
-    ));
-    entries.push_back(makeEntry(
-        SettingsSection::Panels, "clipboard", tr("settings.schema.panels.placement-clipboard.label"),
-        tr("settings.schema.panels.placement-clipboard.description"), {"shell", "panel", "clipboard_placement"},
-        asSegmented(enumSelect(kPanelPlacements, cfg.shell.panel.clipboardPlacement)),
-        "attached floating bar panel position"
-    ));
-    entries.push_back(panelPositionEntry(
-        SettingsSection::Panels, "clipboard", "clipboard", "settings.schema.panels.position-clipboard.label",
-        "settings.schema.panels.position-clipboard.description", cfg.shell.panel.clipboardPosition
-    ));
-    entries.push_back(panelOpenNearClickEntry(
-        SettingsSection::Panels, "clipboard", "clipboard", "settings.schema.panels.open-near-click-clipboard.label",
-        "settings.schema.panels.open-near-click-clipboard.description", cfg.shell.panel.openNearClickClipboard,
-        &ShellConfig::PanelConfig::clipboardPlacement, &ShellConfig::PanelConfig::clipboardPosition
-    ));
-    entries.push_back(makeEntry(
-        SettingsSection::Panels, "polkit", tr("settings.schema.panels.placement-polkit.label"),
-        tr("settings.schema.panels.placement-polkit.description"), {"shell", "panel", "polkit_placement"},
-        asSegmented(enumSelect(kPanelPlacements, cfg.shell.panel.polkitPlacement)),
-        "attached floating bar panel polkit auth password"
-    ));
-    entries.push_back(panelPositionEntry(
-        SettingsSection::Panels, "polkit", "polkit", "settings.schema.panels.position-polkit.label",
-        "settings.schema.panels.position-polkit.description", cfg.shell.panel.polkitPosition
     ));
 
     // Desktop
@@ -3017,27 +2871,6 @@ namespace settings {
         ListSetting{.items = cfg.shell.mpris.blacklist}, "mpris media player dbus session blacklist"
     ));
 
-    // Power
-    entries.push_back(makeEntry(
-        SettingsSection::Power, "session-panel", tr("settings.schema.panels.placement-session.label"),
-        tr("settings.schema.panels.placement-session.description"), {"shell", "panel", "session_placement"},
-        asSegmented(enumSelect(kPanelPlacements, cfg.shell.panel.sessionPlacement)),
-        "attached floating bar panel power menu position"
-    ));
-    entries.push_back(panelPositionEntry(
-        SettingsSection::Power, "session-panel", "session", "settings.schema.panels.position-session.label",
-        "settings.schema.panels.position-session.description", cfg.shell.panel.sessionPosition
-    ));
-    entries.push_back(panelOpenNearClickEntry(
-        SettingsSection::Power, "session-panel", "session", "settings.schema.panels.open-near-click-session.label",
-        "settings.schema.panels.open-near-click-session.description", cfg.shell.panel.openNearClickSession,
-        &ShellConfig::PanelConfig::sessionPlacement, &ShellConfig::PanelConfig::sessionPosition
-    ));
-    entries.push_back(makeEntry(
-        SettingsSection::Power, "session-panel", tr("settings.schema.power.session-grid.label"),
-        tr("settings.schema.power.session-grid.description"), {"shell", "session", "grid"},
-        ToggleSetting{.checked = cfg.shell.session.grid}, "session panel grid layout rows columns"
-    ));
     {
       auto e = makeEntry(
           SettingsSection::Power, "session-panel", tr("settings.schema.power.session-grid-columns.label"),
@@ -3050,7 +2883,6 @@ namespace settings {
           },
           "session panel grid columns per row"
       );
-      e.visibleWhen = [](const Config& c) { return c.shell.session.grid; };
       entries.push_back(std::move(e));
     }
     entries.push_back(makeEntry(
@@ -3322,14 +3154,6 @@ namespace settings {
         return p;
       };
       entries.push_back(makeEntry(
-          section, "general", tr("settings.schema.shared.enabled.label"), tr("settings.schema.bar.enabled.description"),
-          path("enabled"), ToggleSetting{bar.enabled}, "visible"
-      ));
-      entries.push_back(makeEntry(
-          section, "general", tr("settings.schema.shared.position.label"),
-          tr("settings.schema.bar.position.description"), path("position"), positionSelect(bar.position), "edge"
-      ));
-      entries.push_back(makeEntry(
           section, "general", tr("settings.schema.shared.auto-hide.label"),
           tr("settings.schema.bar.auto-hide.description"), path("auto_hide"),
           autoHideModeSelect(barAutoHideMode(bar.autoHide, bar.smartAutoHide), path("smart_auto_hide")),
@@ -3373,94 +3197,6 @@ namespace settings {
           "exclusive zone"
       ));
       entries.push_back(makeEntry(
-          section, "general", tr("settings.schema.bar.layer.label"), tr("settings.schema.bar.layer.description"),
-          path("layer"),
-          asSegmented(plainSelect(
-              {{"top", "settings.options.layer.top"}, {"overlay", "settings.options.layer.overlay"}}, bar.layer
-          )),
-          "layer shell z-order"
-      ));
-      entries.push_back(makeEntry(
-          section, "layout", tr("settings.schema.bar.thickness.label"), tr("settings.schema.bar.thickness.description"),
-          path("thickness"), SliderSetting{bar.thickness, 10.0F, 120.0F, 1.0F, true}, "height width"
-      ));
-      entries.push_back(makeEntry(
-          section, "layout", tr("settings.schema.bar.content-scale.label"),
-          tr("settings.schema.bar.content-scale.description"), path("scale"),
-          SliderSetting{bar.scale, 0.5F, 4.0F, 0.05F, false}, "zoom size"
-      ));
-      entries.push_back(makeEntry(
-          section, "layout", tr("settings.schema.bar.font-scale.label"),
-          tr("settings.schema.bar.font-scale.description"), path("font_scale"),
-          sliderFor(bar.fontScale, okaru::config::schema::kBarFontScaleRange, false), "text zoom size"
-      ));
-      entries.push_back(makeEntry(
-          section, "layout", tr("settings.schema.shared.ends-margin.label"),
-          tr("settings.schema.bar.ends-margin.description"), path("margin_ends"), barMarginStepper(bar.marginEnds),
-          "gap inset"
-      ));
-      entries.push_back(makeEntry(
-          section, "layout", tr("settings.schema.shared.edge-margin.label"),
-          tr("settings.schema.bar.edge-margin.description"), path("margin_edge"), barMarginStepper(bar.marginEdge),
-          "gap inset"
-      ));
-      entries.push_back(makeEntry(
-          section, "layout", tr("settings.schema.shared.opposite-edge-margin.label"),
-          tr("settings.schema.bar.opposite-edge-margin.description"), path("margin_opposite_edge"),
-          barMarginStepper(bar.marginOppositeEdge), "gap inset strut"
-      ));
-      entries.push_back(makeEntry(
-          section, "layout", tr("settings.schema.bar.content-padding.label"),
-          tr("settings.schema.bar.content-padding.description"), path("padding"),
-          SliderSetting{bar.padding, 0.0F, 80.0F, 1.0F, true}, "inset"
-      ));
-      entries.push_back(makeEntry(
-          section, "shape", tr("settings.schema.shared.corner-radius.label"),
-          tr("settings.schema.bar.corner-radius.description"), path("radius"),
-          barReservedSlider(bar.radius, 80.0F, 1.0F, true), "rounded"
-      ));
-      entries.push_back(makeEntry(
-          section, "shape", tr("settings.schema.shared.corner-top-left.label"),
-          tr("settings.schema.bar.corner-top-left.description"), path("radius_top_left"),
-          barCornerSlider(bar.radiusTopLeft), "rounded corner", true
-      ));
-      entries.push_back(makeEntry(
-          section, "shape", tr("settings.schema.shared.corner-top-right.label"),
-          tr("settings.schema.bar.corner-top-right.description"), path("radius_top_right"),
-          barCornerSlider(bar.radiusTopRight), "rounded corner", true
-      ));
-      entries.push_back(makeEntry(
-          section, "shape", tr("settings.schema.shared.corner-bottom-left.label"),
-          tr("settings.schema.bar.corner-bottom-left.description"), path("radius_bottom_left"),
-          barCornerSlider(bar.radiusBottomLeft), "rounded corner", true
-      ));
-      entries.push_back(makeEntry(
-          section, "shape", tr("settings.schema.shared.corner-bottom-right.label"),
-          tr("settings.schema.bar.corner-bottom-right.description"), path("radius_bottom_right"),
-          barCornerSlider(bar.radiusBottomRight), "rounded corner", true
-      ));
-      {
-        auto e = makeEntry(
-            section, "shape", tr("settings.schema.bar.concave-edge-corners.label"),
-            tr("settings.schema.bar.concave-edge-corners.description"), path("concave_edge_corners"),
-            ToggleSetting{bar.concaveEdgeCorners}, "rounded corner carve"
-        );
-        e.visibleWhen = [barName = bar.name](const Config& c) {
-          const BarConfig* b = findBar(c, barName);
-          return b != nullptr && b->marginEdge == 0;
-        };
-        entries.push_back(std::move(e));
-      }
-      entries.push_back(makeEntry(
-          section, "shape", tr("settings.schema.bar.border.label"), tr("settings.schema.bar.border.description"),
-          path("border"), colorSpecPicker(bar.border), "outline color", true
-      ));
-      entries.push_back(makeEntry(
-          section, "shape", tr("settings.schema.bar.border-width.label"),
-          tr("settings.schema.bar.border-width.description"), path("border_width"),
-          barReservedSlider(bar.borderWidth, 20.0F, 0.5F, false), "outline stroke", true
-      ));
-      entries.push_back(makeEntry(
           section, "effects", tr("settings.schema.shared.background-opacity.label"),
           tr("settings.schema.bar.background-opacity.description"), path("background_opacity"),
           SliderSetting{bar.backgroundOpacity, 0.0F, 1.0F, 0.01F, false}, "alpha transparency translucent opacity"
@@ -3472,77 +3208,8 @@ namespace settings {
             ToggleSetting{bar.compositorBlur}, "blur frosted background effect wayland"
         ));
       }
-      entries.push_back(makeEntry(
-          section, "effects", tr("settings.schema.shared.shadow.label"), tr("settings.schema.bar.shadow.description"),
-          path("shadow"), ToggleSetting{bar.shadow}, "shadow"
-      ));
-      entries.push_back(makeEntry(
-          section, "effects", tr("settings.schema.shared.contact-shadow.label"),
-          tr("settings.schema.bar.contact-shadow.description"), path("contact_shadow"),
-          ToggleSetting{bar.contactShadow}, "shadow contact panel attached"
-      ));
-      entries.push_back(makeEntry(
-          section, "layout", tr("settings.schema.bar.panel-overlap.label"),
-          tr("settings.schema.bar.panel-overlap.description"), path("panel_overlap"),
-          barPanelOverlapStepper(bar.panelOverlap), "seam gap overlap attached panel fractional scale", true
-      ));
       const std::string barResolvedFontFamily =
           bar.fontFamily && !bar.fontFamily->empty() ? *bar.fontFamily : cfg.shell.fontFamily;
-      {
-        SettingControl fontFamilyControl = TextSetting{
-            .value = bar.fontFamily.value_or(""), .placeholder = cfg.shell.fontFamily, .browseFileExtensions = {}
-        };
-        if (!env.fontFamilies.empty()) {
-          fontFamilyControl = SearchPickerSetting{
-              .options = env.fontFamilies,
-              .selectedValue = bar.fontFamily.value_or(""),
-              .placeholder = cfg.shell.fontFamily,
-              .emptyText = tr("ui.controls.search-picker.empty"),
-              .preferredHeight = 280.0F,
-          };
-        }
-        entries.push_back(makeEntry(
-            section, "widgets", tr("settings.schema.bar.font-family.label"),
-            tr("settings.schema.bar.font-family.description"), path("font_family"), std::move(fontFamilyControl),
-            "typeface font"
-        ));
-      }
-      {
-        std::vector<SelectOption> fontWeightOptions;
-        const auto widgetOptions =
-            buildLabelFontWeightSelectOptions(barResolvedFontFamily, FontWeightSelectKind::BarDefault, bar.fontWeight);
-        fontWeightOptions.reserve(widgetOptions.size());
-        for (const auto& option : widgetOptions) {
-          fontWeightOptions.push_back(SelectOption{option.value, tr(option.labelKey)});
-        }
-        SelectSetting fontWeightSelect{std::move(fontWeightOptions), std::to_string(bar.fontWeight)};
-        fontWeightSelect.valueType = SelectValueType::Integer;
-        entries.push_back(makeEntry(
-            section, "widgets", tr("settings.schema.bar.font-weight.label"),
-            tr("settings.schema.bar.font-weight.description"), path("font_weight"), std::move(fontWeightSelect),
-            "font text weight"
-        ));
-      }
-      entries.push_back(makeEntry(
-          section, "widgets", tr("settings.schema.bar.widget-spacing.label"),
-          tr("settings.schema.bar.widget-spacing.description"), path("widget_spacing"),
-          SliderSetting{bar.widgetSpacing, 0.0F, 32.0F, 1.0F, true}, "gap"
-      ));
-      entries.push_back(makeEntry(
-          section, "widgets", tr("settings.schema.bar.widget-color.label"),
-          tr("settings.schema.bar.widget-color.description"), path("color"), colorSpecPicker(bar.widgetColor, true),
-          "color foreground", true
-      ));
-      entries.push_back(makeEntry(
-          section, "widgets", tr("settings.schema.bar.widget-icon-color.label"),
-          tr("settings.schema.bar.widget-icon-color.description"), path("icon_color"),
-          colorSpecPicker(bar.widgetIconColor, true), "color icon", true
-      ));
-      entries.push_back(makeEntry(
-          section, "widgets", tr("settings.schema.bar.hover-highlight.label"),
-          tr("settings.schema.bar.hover-highlight.description"), path("hover_highlight"),
-          ToggleSetting{bar.hoverHighlight}, "hover highlight mouse pointer"
-      ));
       entries.push_back(makeEntry(
           section, "widgets", tr("settings.schema.bar.show-tooltip.label"),
           tr("settings.schema.bar.show-tooltip.description"), path("show_tooltip"), ToggleSetting{bar.showTooltip},
@@ -3615,42 +3282,6 @@ namespace settings {
         }
       }
     }
-
-    // OKARU: sin paneles attached ni posiciones de pantalla. Los menús salen junto a su widget (o al
-    // centro sin widget), así que se quitan ubicación, posición y "abrir junto al clic" de cada panel,
-    // y la sombra de contacto entre panel attached y barra.
-    std::erase_if(entries, [](const SettingEntry& entry) {
-      if (entry.path.empty()) {
-        return false;
-      }
-      const std::string& key = entry.path.back();
-      const bool panelShell = entry.path.size() == 3 && entry.path[0] == "shell" && entry.path[1] == "panel";
-      if (panelShell
-          && (key.ends_with("_placement") || key.ends_with("_position") || key.starts_with("open_near_click_"))) {
-        return true;
-      }
-      // Barra fija: de la barra solo quedan el orden de widgets y la experiencia (autoocultar, reservar
-      // espacio, opacidad, blur, tooltips). Nada por monitor.
-      // Dock en un solo apartado: lo "por monitor" es la tarjeta Pantallas (mostrar en todas o en una).
-      if (entry.path[0] == "dock" && std::ranges::contains(entry.path, std::string("monitor"))) {
-        return true;
-      }
-      // Esquinas rectas en todo el sistema: no es una opción.
-      if (entry.path.size() == 2 && entry.path[0] == "shell" && key == "corner_radius_scale") {
-        return true;
-      }
-      if (entry.path[0] == "bar") {
-        static constexpr std::array<std::string_view, 11> kKeep{
-            "start", "center", "end", "auto_hide", "smart_auto_hide", "show_on_workspace_switch",
-            "auto_hide_delay_ms", "reserve_space", "background_opacity", "compositor_blur", "show_tooltip",
-        };
-        if (std::ranges::contains(entry.path, std::string("monitor"))) {
-          return true;
-        }
-        return entry.path.size() == 3 && !std::ranges::contains(kKeep, std::string_view(key));
-      }
-      return false;
-    });
 
     return entries;
   }

@@ -19,7 +19,6 @@ namespace {
       return path[1] == "corner_radius_scale"
           || path[1] == "font_family"
           || path[1] == "lang"
-          || path[1] == "show_close_buttons"
           || path[1] == "settings_window_translucent";
     }
     if (path.size() == 2 && path[0] == "accessibility") {

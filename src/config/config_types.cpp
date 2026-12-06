@@ -425,10 +425,6 @@ namespace {
     }
   }
 
-  const std::vector<std::string>&
-  effectiveLane(const std::optional<std::vector<std::string>>& monitorLane, const std::vector<std::string>& barLane) {
-    return monitorLane.has_value() ? *monitorLane : barLane;
-  }
 } // namespace
 
 std::set<std::string> capsuleGroupRefsForBarScope(const BarConfig& bar) {
@@ -436,22 +432,6 @@ std::set<std::string> capsuleGroupRefsForBarScope(const BarConfig& bar) {
   collectCapsuleGroupRefs(bar.startWidgets, refs);
   collectCapsuleGroupRefs(bar.centerWidgets, refs);
   collectCapsuleGroupRefs(bar.endWidgets, refs);
-  for (const auto& ovr : bar.monitorOverrides) {
-    if (ovr.widgetCapsuleGroups.has_value()) {
-      continue;
-    }
-    collectCapsuleGroupRefs(effectiveLane(ovr.startWidgets, bar.startWidgets), refs);
-    collectCapsuleGroupRefs(effectiveLane(ovr.centerWidgets, bar.centerWidgets), refs);
-    collectCapsuleGroupRefs(effectiveLane(ovr.endWidgets, bar.endWidgets), refs);
-  }
-  return refs;
-}
-
-std::set<std::string> capsuleGroupRefsForMonitorScope(const BarConfig& bar, const BarMonitorOverride& monitorOverride) {
-  std::set<std::string> refs;
-  collectCapsuleGroupRefs(effectiveLane(monitorOverride.startWidgets, bar.startWidgets), refs);
-  collectCapsuleGroupRefs(effectiveLane(monitorOverride.centerWidgets, bar.centerWidgets), refs);
-  collectCapsuleGroupRefs(effectiveLane(monitorOverride.endWidgets, bar.endWidgets), refs);
   return refs;
 }
 

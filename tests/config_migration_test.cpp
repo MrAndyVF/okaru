@@ -1108,6 +1108,76 @@ variant = "destructive"
     );
   }
 
+  void checkRedundantOptionsMigration() {
+    toml::table sidecar = toml::parse(R"(
+config_version = 28
+[shell]
+show_close_buttons = false
+settings_show_advanced = true
+corner_radius_scale = 1.5
+panel_anchor_bar = "default"
+ui_scale = 1.1
+[shell.session]
+grid = true
+grid_columns = 4
+[shell.panel]
+session_placement = "floating"
+open_near_click_clipboard = true
+floating_offset = 8
+[widget.tray]
+detached_panel = true
+drawer = true
+[bar.default]
+panel_overlap = 2
+thickness = 25
+position = "left"
+auto_hide = true
+start = ["clock"]
+[[bar.default.capsule_group]]
+id = "g1"
+padding = 12.0
+accordion = true
+[bar.default.monitor.dp1]
+panel_overlap = -1
+[plugin_settings."me/plugin"]
+popout_placement = "floating"
+popout_open_near_click = false
+popout_position = "center"
+label_placement = "left"
+)");
+    okaru::config::schema::Diagnostics diagnostics;
+    const int applied = okaru::config::applyPendingConfigMigrations(sidecar, 28, diagnostics);
+    expect(applied == okaru::config::currentConfigVersion(), "redundant options migration was not applied");
+    const auto& shell = *sidecar["shell"].as_table();
+    for (const char* key :
+         {"show_close_buttons", "settings_show_advanced", "corner_radius_scale", "panel_anchor_bar"}) {
+      expect(!shell.contains(key), "a fixed shell option was not removed");
+    }
+    expect(sidecar["shell"]["ui_scale"].value<double>() == 1.1, "other shell keys were lost");
+    expect(!sidecar["shell"]["session"].as_table()->contains("grid"), "session grid was not removed");
+    expect(sidecar["shell"]["session"]["grid_columns"].value<std::int64_t>() == 4, "grid_columns was lost");
+    const auto& panel = *sidecar["shell"]["panel"].as_table();
+    expect(
+        !panel.contains("session_placement") && !panel.contains("open_near_click_clipboard"), "panel placement kept"
+    );
+    expect(panel["floating_offset"].value<std::int64_t>() == 8, "other panel keys were lost");
+    const auto& tray = *sidecar["widget"]["tray"].as_table();
+    expect(!tray.contains("detached_panel") && tray.contains("drawer"), "tray detached_panel not removed cleanly");
+    const auto& bar = *sidecar["bar"]["default"].as_table();
+    for (const char* key : {"panel_overlap", "thickness", "position", "monitor"}) {
+      expect(!bar.contains(key), "a fixed bar option was not removed");
+    }
+    expect(bar["auto_hide"].value<bool>() == true && bar.contains("start"), "bar experience keys were lost");
+    const auto& group = *bar["capsule_group"][0].as_table();
+    expect(!group.contains("padding") && group["accordion"].value<bool>() == true, "capsule group look kept");
+    const auto& plugin = *sidecar["plugin_settings"]["me/plugin"].as_table();
+    expect(
+        !plugin.contains("popout_placement") && !plugin.contains("popout_open_near_click"),
+        "plugin panel placement kept"
+    );
+    expect(plugin.contains("popout_position") && plugin.contains("label_placement"), "other plugin settings were lost");
+  }
+
   void checkNativeUpdatesMigration() {
     toml::table sidecar = toml::parse(R"(
 config_version = 23
@@ -1230,13 +1300,10 @@ cards = [{type = "shortcut:okaru/vpn-manager:toggle", size = "small"}]
   void checkPaletteRoleNamesMigration() {
     toml::table sidecar = toml::parse(R"(
 config_version = 15
-[bar.main]
-capsule_fill = "surface_variant"
-capsule_border = " Outline "
 [[session.actions]]
 variant = "outline"
 [desktop_widgets.widget.login]
-settings = { background_color = "surface_variant", track_color = "on_surface_variant" }
+settings = { background_color = "surface_variant", track_color = "on_surface_variant", border_color = " Outline " }
 [theme.templates.custom_colors]
 accent = "outline"
 )");
@@ -1244,11 +1311,8 @@ accent = "outline"
     const int applied = okaru::config::applyPendingConfigMigrations(sidecar, 15, diagnostics);
     expect(applied == okaru::config::currentConfigVersion(), "palette role migration was not applied");
     expect(
-        sidecar["bar"]["main"]["capsule_fill"].value<std::string>() == std::optional<std::string>{"surface_container"},
-        "surface_variant was not renamed"
-    );
-    expect(
-        sidecar["bar"]["main"]["capsule_border"].value<std::string>() == std::optional<std::string>{"outline_variant"},
+        sidecar["desktop_widgets"]["widget"]["login"]["settings"]["border_color"].value<std::string>()
+            == std::optional<std::string>{"outline_variant"},
         "outline was not renamed with the role token normalization"
     );
     expect(
@@ -1281,28 +1345,31 @@ accent = "outline"
   }
 
   void checkVersionGating() {
+    // Migration 2 turns on custom_schedule for a bare sunset/sunrise pair.
     toml::table legacy = toml::parse(R"(
-[bar.main]
-radius = -10
+[location]
+sunset = "19:00"
+sunrise = "07:00"
 )");
     okaru::config::schema::Diagnostics diag;
     const auto stored = okaru::config::storedConfigVersion(legacy, diag);
     expect(stored == 0, "missing config_version was not treated as legacy version 0");
     const int applied = okaru::config::applyPendingConfigMigrations(legacy, stored.value_or(0), diag);
     expect(applied == okaru::config::currentConfigVersion(), "pending migration did not reach current version");
-    expect(legacy["bar"]["main"]["radius"].value<std::int64_t>() == 10, "sidecar migration did not run");
+    expect(legacy["location"]["custom_schedule"].value<bool>() == true, "sidecar migration did not run");
 
     toml::table current = toml::parse(R"(
-config_version = 1
-[bar.main]
-radius = -10
+config_version = 2
+[location]
+sunset = "19:00"
+sunrise = "07:00"
 )");
     okaru::config::schema::Diagnostics currentDiag;
     const auto currentStored = okaru::config::storedConfigVersion(current, currentDiag);
-    expect(currentStored == 1, "current config_version was not read");
+    expect(currentStored == 2, "current config_version was not read");
     (void)okaru::config::applyPendingConfigMigrations(current, currentStored.value_or(0), currentDiag);
     expect(
-        current["bar"]["main"]["radius"].value<std::int64_t>() == -10, "current sidecar replayed a historical migration"
+        !current["location"].as_table()->contains("custom_schedule"), "current sidecar replayed a historical migration"
     );
 
     toml::table invalid = toml::parse("config_version = \"one\"");
@@ -1438,6 +1505,7 @@ int main() {
   checkNativePhoneMigration();
   checkLockscreenCleanupMigration();
   checkSessionHoldMigration();
+  checkRedundantOptionsMigration();
   checkNativeUpdatesMigration();
   checkNativeVpnMigration();
   checkStorePalettesMigration();

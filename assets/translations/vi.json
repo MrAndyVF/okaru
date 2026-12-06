@@ -1194,11 +1194,6 @@
       "custom-schedule-times": "Một lịch trình tùy chỉnh cần thời gian bình minh và hoàng hôn ở dạng HH:MM.",
       "export-config": "Lưu xuất cấu hình thất bại.",
       "export-wallpaper-palette": "Không thể lưu bảng màu hình nền thành bảng màu tùy chỉnh.",
-      "monitor-override": {
-        "create": "Không thể tạo ghi đè màn hình.",
-        "delete": "Không thể xóa ghi đè màn hình.",
-        "rename": "Không thể đổi tên ghi đè màn hình."
-      },
       "reset-page": "Không thể đặt lại một số cài đặt.",
       "support-report": "Không thể lưu báo cáo hỗ trợ.",
       "sync-greeter": "Không thể đồng bộ giao diện với OKARU Greeter.",
@@ -1509,10 +1504,6 @@
           "bottom": "Dưới cùng",
           "top": "Trên cùng"
         },
-        "panel-placement": {
-          "attached": "Gắn vào",
-          "floating": "Nổi"
-        },
         "panel-transparency": {
           "glass": "Kính",
           "soft": "Dịu",
@@ -1612,14 +1603,6 @@
         "layer": {
           "description": "Lớp layer-shell được sử dụng khi bảng ở trạng thái nổi",
           "label": "Lớp"
-        },
-        "open-near-click": {
-          "description": "Mở bảng điều khiển gần widget trên thanh đã kích hoạt nó",
-          "label": "Mở tại nơi click"
-        },
-        "placement": {
-          "description": "Gắn bảng điều khiển vào thanh hoặc hiển thị nổi gần mép thanh",
-          "label": "Vị trí đặt"
         },
         "position": {
           "description": "Vị trí trên màn hình khi bảng điều khiển ở chế độ nổi",
@@ -1745,10 +1728,6 @@
           "label": "Bảng màu cộng đồng",
           "search-placeholder": "Tìm kiếm bảng màu..."
         },
-        "corner-roundness": {
-          "description": "Điều chỉnh bán kính bo góc trên toàn bộ các vùng chứa và điều khiển giao diện người dùng của shell",
-          "label": "Độ bo góc"
-        },
         "custom-palette": {
           "description": "Chọn bảng màu từ ~/.config/okaru/palettes/",
           "label": "Bảng màu tùy chỉnh",
@@ -1826,98 +1805,19 @@
         "background-opacity": {
           "description": "Độ mờ nền của thanh"
         },
-        "border": {
-          "description": "Vai trò màu sắc cho đường viền của Bar; mã màu hex cố định cũng được hỗ trợ",
-          "label": "Viền"
-        },
-        "border-width": {
-          "description": "Chiều rộng đường viền bên trong cho thanh Bar",
-          "label": "Độ rộng viền"
-        },
         "center-widgets": {
           "description": "Widgets ở giữa Bar",
           "label": "Căn giữa các tiện ích"
         },
-        "concave-edge-corners": {
-          "description": "Tạo các góc lõm ở hai góc của thanh (yêu cầu Lề cạnh bằng 0); nếu Lề hai đầu bằng 0, các góc ở mép trong của thanh sẽ được tạo lõm, ngược lại các góc tiếp giáp với mép màn hình sẽ được tạo lõm",
-          "label": "Góc lõm"
-        },
-        "contact-shadow": {
-          "description": "Chuyển màu tối giữa một bảng điều khiển gắn liền và thanh để gợi ý chiều sâu tại đường nối"
-        },
-        "content-padding": {
-          "description": "Khoảng đệm bên trong khu vực nội dung của thanh Bar",
-          "label": "Khoảng đệm nội dung"
-        },
-        "content-scale": {
-          "description": "Hệ số tỉ lệ cho nội dung thanh",
-          "label": "Tỷ lệ nội dung"
-        },
-        "corner-bottom-left": {
-          "description": "Bán kính góc dưới bên trái cho Bar"
-        },
-        "corner-bottom-right": {
-          "description": "Bán kính góc dưới bên phải cho Bar"
-        },
-        "corner-radius": {
-          "description": "Bán kính góc của Bar"
-        },
-        "corner-top-left": {
-          "description": "Bán kính góc trên bên trái cho Bar"
-        },
-        "corner-top-right": {
-          "description": "Bán kính góc trên bên phải cho Bar"
-        },
         "dead-zone-action": {
           "description": "Thực hiện hành động trên các phần của thanh không bị widget nào che khuất."
-        },
-        "edge-margin": {
-          "description": "Khoảng cách giữa thanh và mép màn hình mà nó nằm trên. Đặt 0 px để thanh nằm sát mép màn hình."
-        },
-        "enabled": {
-          "description": "Hiện hoặc ẩn thanh này"
         },
         "end-widgets": {
           "description": "Các tiện ích ở phía cuối (phải/dưới) của thanh",
           "label": "Các tiện ích cuối"
         },
-        "ends-margin": {
-          "description": "Rút ngắn thanh từ cả hai đầu theo chiều dài của nó. Đặt thành 0 px để thanh có chiều rộng hoặc chiều cao đầy đủ."
-        },
-        "font-family": {
-          "description": "Phông chữ dùng cho các widget trên thanh này. Để trống để sử dụng phông chữ toàn cục. Thiết lập Họ phông chữ riêng của widget sẽ ưu tiên hơn tùy chọn này.",
-          "label": "Phông chữ"
-        },
-        "font-scale": {
-          "description": "Hệ số tỷ lệ cho văn bản trên tất cả các widget ở thanh này; hệ số này sẽ nhân với giá trị font_scale của từng widget."
-        },
-        "font-weight": {
-          "description": "Độ đậm mặc định cho nhãn tiện ích trên thanh này.",
-          "label": "Độ đậm phông chữ"
-        },
-        "hover-highlight": {
-          "description": "Tô màu nhẹ cho widget nằm dưới con trỏ chuột bằng chính màu nền trước của nó.",
-          "label": "Làm nổi bật khi di chuột lên"
-        },
-        "layer": {
-          "description": "Sử dụng Overlay để hiển thị thanh trên các ứng dụng toàn màn hình. Các bảng điều khiển gắn liền di chuyển theo thanh.",
-          "label": "Lớp Wayland"
-        },
-        "opposite-edge-margin": {
-          "description": "Phần không gian bổ sung được dành ở phía trong của thanh, cách xa mép màn hình; sử dụng khi các cửa sổ phóng to bỏ qua vùng strut"
-        },
-        "panel-overlap": {
-          "description": "Số pixel mà một panel đính kèm chồng lên cạnh Bar để ẩn đường nối (điều chỉnh nếu bạn thấy một đường hoặc khoảng trống)",
-          "label": "Chồng lấn bảng"
-        },
-        "position": {
-          "description": "Thanh nằm ở cạnh màn hình nào"
-        },
         "reserve-space": {
           "description": "Đẩy cửa sổ ra xa khỏi mép thanh Bar"
-        },
-        "shadow": {
-          "description": "Đổ bóng bề mặt toàn cục từ thanh Bar"
         },
         "show-on-workspace-switch": {
           "description": "Tạm hiện thanh khi active workspace thay đổi",
@@ -1926,22 +1826,6 @@
         "start-widgets": {
           "description": "Widgets ở phía đầu (trái/trên) của thanh",
           "label": "Widgets khởi động"
-        },
-        "thickness": {
-          "description": "Độ dày của Thanh tính bằng pixel",
-          "label": "Độ dày"
-        },
-        "widget-color": {
-          "description": "Vai trò màu sắc mặc định cho biểu tượng và nhãn của các tiện ích trên thanh này; mã màu hex cố định cũng được hỗ trợ",
-          "label": "Màu Widget"
-        },
-        "widget-icon-color": {
-          "description": "Thay thế màu widget của các biểu tượng trên thanh này. Bạn cũng có thể sử dụng mã màu hex cố định",
-          "label": "Màu biểu tượng widget"
-        },
-        "widget-spacing": {
-          "description": "Khoảng cách giữa các tiện ích trên Thanh",
-          "label": "Khoảng cách tiện ích"
         }
       },
       "desktop": {
@@ -2411,63 +2295,16 @@
           "description": "Đưa các ứng dụng được sử dụng thường xuyên lên đầu danh sách và hiển thị bộ lọc \"Dùng gần đây\"",
           "label": "Sắp xếp theo mức độ sử dụng"
         },
-        "open-near-click-clipboard": {
-          "description": "Đặt bảng nhớ tạm gần widget trên thanh đã mở nó khi được gắn vào thanh hoặc ở chế độ nổi với vị trí tự động",
-          "label": "Mở gần điểm nhấp"
-        },
-        "open-near-click-control-center": {
-          "description": "Khi được gắn vào thanh hoặc hiển thị nổi với vị trí tự động, Trung tâm điều khiển sẽ được đặt gần widget trên thanh đã mở nó",
-          "label": "Mở gần điểm nhấp"
-        },
         "open-near-click-launcher": {
           "description": "Khi được gắn vào thanh hoặc hiển thị nổi với vị trí tự động, trình khởi chạy sẽ được đặt gần widget trên thanh đã mở nó.",
           "label": "Mở gần vị trí nhấp"
-        },
-        "open-near-click-session": {
-          "description": "Khi được gắn vào thanh hoặc hiển thị nổi với vị trí tự động, session menu sẽ được đặt gần widget trên thanh đã mở nó.",
-          "label": "Mở gần vị trí nhấp chuột"
-        },
-        "panel-anchor-bar": {
-          "description": "Các bảng thanh sẽ gắn vào vị trí kích hoạt khi được mở; hãy để trống để chúng đi theo widget, lối tắt hoặc thanh dock đã mở chúng."
-        },
-        "placement-clipboard": {
-          "description": "Chọn xem bảng tạm gắn vào Bar, lơ lửng gần đó, hay mở ở giữa",
-          "label": "Vị trí"
-        },
-        "placement-control-center": {
-          "description": "Chọn xem Control Center gắn vào thanh, nổi gần đó, hay mở ở giữa",
-          "label": "Vị trí"
         },
         "placement-launcher": {
           "description": "Chọn xem trình khởi chạy gắn vào Bar, nổi gần đó, hay mở ở giữa màn hình",
           "label": "Vị trí"
         },
-        "placement-polkit": {
-          "description": "Chọn việc hộp thoại polkit sẽ gắn vào thanh hay hiển thị nổi tại vị trí màn hình đã chọn",
-          "label": "Vị trí"
-        },
-        "placement-session": {
-          "description": "Chọn xem Session menu gắn vào Bar, nổi gần đó, hay mở ở giữa",
-          "label": "Vị trí"
-        },
-        "position-clipboard": {
-          "description": "Vị trí nổi của bảng nhớ tạm trên màn hình; Chế độ Theo thanh sẽ đặt nó gần thanh",
-          "label": "Vị trí"
-        },
-        "position-control-center": {
-          "description": "Vị trí nổi của Trung tâm điều khiển trên màn hình; Chế độ Theo thanh sẽ đặt nó gần thanh",
-          "label": "Vị trí"
-        },
         "position-launcher": {
           "description": "Vị trí nổi của trình khởi chạy trên màn hình; Chế độ Theo thanh sẽ đặt nó gần thanh",
-          "label": "Vị trí"
-        },
-        "position-polkit": {
-          "description": "Vị trí nổi của hộp thoại polkit trên màn hình; Chế độ Theo thanh sẽ đặt nó gần thanh",
-          "label": "Vị trí"
-        },
-        "position-session": {
-          "description": "Vị trí nổi của session menu trên màn hình; Tùy chọn Theo thanh sẽ giữ nó gần thanh",
           "label": "Vị trí"
         },
         "shadow": {
@@ -2654,9 +2491,6 @@
         "background-opacity": {
           "label": "Độ mờ nền"
         },
-        "contact-shadow": {
-          "label": "Bóng đổ tiếp xúc"
-        },
         "corner-bottom-left": {
           "label": "Bán kính góc dưới bên trái"
         },
@@ -2686,9 +2520,6 @@
         },
         "main-axis-padding": {
           "label": "Khoảng đệm trục chính"
-        },
-        "opposite-edge-margin": {
-          "label": "Lề cạnh đối diện"
         },
         "position": {
           "label": "Vị trí"
@@ -3259,10 +3090,6 @@
         "custom-image-colorize": {
           "description": "Tô màu hình ảnh tùy chỉnh bằng cài đặt Màu của widget",
           "label": "Tô màu ảnh tùy chỉnh"
-        },
-        "detached-panel": {
-          "description": "Mở bảng điều khiển dưới dạng bảng nổi với nền riêng thay vì hòa vào thanh.",
-          "label": "Bảng điều khiển tách rời"
         },
         "device": {
           "description": "Thiết bị để giám sát hoặc điều khiển",

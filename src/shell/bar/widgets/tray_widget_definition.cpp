@@ -45,13 +45,6 @@ const okaru::bar::WidgetDefinition<TrayWidget::Options, TrayWidgetDefinitionCont
                           .visibleWhen = drawerOn,
                       },
               }),
-              field<&Options::detachedPanel>({
-                  .key = "detached_panel",
-                  .presentation =
-                      settings::WidgetSettingPresentation{
-                          .visibleWhen = drawerOn,
-                      },
-              }),
           },
       .finalize = [](Options& options, const TrayWidgetDefinitionContext& context) {
         options.barPosition = context.barPosition;

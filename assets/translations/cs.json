@@ -905,11 +905,6 @@
       "batch-write": "Některá nastavení se nepodařilo uložit.",
       "export-config": "Nepodařilo se uložit export konfigurace.",
       "export-wallpaper-palette": "Nepodařilo se uložit paletu tapety jako vlastní paletu.",
-      "monitor-override": {
-        "create": "Nepodařilo se vytvořit přepsání monitoru.",
-        "delete": "Nepodařilo se smazat přepsání monitoru.",
-        "rename": "Nepodařilo se přejmenovat přepsání monitoru."
-      },
       "reset-page": "Nepodařilo se resetovat některá nastavení.",
       "support-report": "Nepodařilo se uložit podpůrnou zprávu.",
       "sync-greeter": "Nepodařilo se synchronizovat vzhled s OKARU Greeter.",
@@ -1140,10 +1135,6 @@
         "top-right": "Nahoře vpravo"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Připojeno",
-          "floating": "Plovoucí"
-        },
         "panel-transparency": {
           "glass": "Sklo",
           "soft": "Jemné",
@@ -1213,14 +1204,6 @@
     "plugins": {
       "browse-store": "Procházet pluginy",
       "panels": {
-        "open-near-click": {
-          "description": "Otevřít panel poblíž widgetu lišty, který jej přepnul",
-          "label": "Otevřít u kliknutí"
-        },
-        "placement": {
-          "description": "Připojit panel k liště nebo jej vznášet poblíž jejího okraje",
-          "label": "Umístění"
-        },
         "position": {
           "description": "Pozice na obrazovce, když panel plovoucí",
           "label": "Pozice"
@@ -1303,10 +1286,6 @@
           "label": "Komunitní paleta",
           "search-placeholder": "Hledat palety..."
         },
-        "corner-roundness": {
-          "description": "Škálovat poloměr rohů napříč kontejnery a ovládacími prvky rozhraní shellu",
-          "label": "Zaoblení rohů"
-        },
         "custom-palette": {
           "description": "Vybrat paletu z ~/.config/okaru/palettes/",
           "label": "Vlastní paleta",
@@ -1368,84 +1347,16 @@
         "background-opacity": {
           "description": "Průhlednost pozadí lišty"
         },
-        "border": {
-          "description": "Barevná role pro obrys lišty; podporovány jsou i pevné hex barvy",
-          "label": "Obrys"
-        },
-        "border-width": {
-          "description": "Šířka vnitřního obrysu lišty",
-          "label": "Šířka obrysu"
-        },
         "center-widgets": {
           "description": "Widgety uprostřed lišty",
           "label": "Widgety uprostřed"
-        },
-        "contact-shadow": {
-          "description": "Tmavý přechod mezi připojeným panelem a lištou, který naznačuje hloubku ve švu"
-        },
-        "content-padding": {
-          "description": "Vnitřní odsazení v obsahové oblasti lišty",
-          "label": "Vnitřní odsazení obsahu"
-        },
-        "content-scale": {
-          "description": "Faktor měřítka pro obsah lišty",
-          "label": "Měřítko obsahu"
-        },
-        "corner-bottom-left": {
-          "description": "Poloměr dolního levého rohu lišty; záporné hodnoty vytvoří konkávní roh, pokud tento roh nesměřuje k okraji obrazovky"
-        },
-        "corner-bottom-right": {
-          "description": "Poloměr dolního pravého rohu lišty; záporné hodnoty vytvoří konkávní roh, pokud tento roh nesměřuje k okraji obrazovky"
-        },
-        "corner-radius": {
-          "description": "Poloměr rohů lišty"
-        },
-        "corner-top-left": {
-          "description": "Poloměr horního levého rohu lišty; záporné hodnoty vytvoří konkávní roh, pokud tento roh nesměřuje k okraji obrazovky"
-        },
-        "corner-top-right": {
-          "description": "Poloměr horního pravého rohu lišty; záporné hodnoty vytvoří konkávní roh, pokud tento roh nesměřuje k okraji obrazovky"
-        },
-        "edge-margin": {
-          "description": "Mezera mezi lištou a okrajem obrazovky, na kterém sedí. Nastavením na 0 px ji přisadíte přímo k okraji."
-        },
-        "enabled": {
-          "description": "Zobrazit nebo skrýt tuto lištu"
         },
         "end-widgets": {
           "description": "Widgety na konci (vpravo/dole) lišty",
           "label": "Widgety na konci"
         },
-        "ends-margin": {
-          "description": "Zkracuje lištu z obou konců po její délce. Nastavením na 0 px získáte lištu přes celou šířku nebo výšku."
-        },
-        "font-family": {
-          "description": "Písmo pro widgety této lišty; ponechte prázdné pro zdědění globálního písma. Rodina písma jednotlivého widgetu toto přepíše.",
-          "label": "Rodina písma"
-        },
-        "font-weight": {
-          "description": "Výchozí řez písma pro popisky widgetů na této liště.",
-          "label": "Řez písma"
-        },
-        "layer": {
-          "description": "Použijte Overlay pro zobrazení lišty nad aplikacemi na celou obrazovku. Připojené panely lištu následují.",
-          "label": "Vrstva Wayland"
-        },
-        "opposite-edge-margin": {
-          "description": "Extra rezervovaný prostor na vnitřní straně lišty, mimo okraj obrazovky; použijte, když maximalizovaná okna ignorují struts"
-        },
-        "panel-overlap": {
-          "description": "Počet pixelů, o které připojený panel překrývá okraj lišty, aby skryl šev (upravte, pokud vidíte čáru nebo mezeru)",
-          "label": "Přesah panelu"
-        },
-        "position": {
-          "description": "Na kterém okraji obrazovky lišta sedí"
-        },
         "reserve-space": {
           "description": "Odsunout okna od okraje lišty"
-        },
-        "shadow": {
-          "description": "Vrhat globální stín povrchu z lišty"
         },
         "show-on-workspace-switch": {
           "description": "Krátce zobrazit lištu při změně aktivní plochy",
@@ -1454,22 +1365,6 @@
         "start-widgets": {
           "description": "Widgety na začátku (vlevo/nahoře) lišty",
           "label": "Widgety na začátku"
-        },
-        "thickness": {
-          "description": "Tloušťka lišty v pixelech",
-          "label": "Tloušťka"
-        },
-        "widget-color": {
-          "description": "Výchozí barevná role ikony a popisku pro widgety na této liště; podporovány jsou i pevné hex barvy",
-          "label": "Barva widgetu"
-        },
-        "widget-icon-color": {
-          "description": "Přepíše barvu widgetu pro ikony na této liště; podporovány jsou i pevné hex barvy",
-          "label": "Barva ikony widgetu"
-        },
-        "widget-spacing": {
-          "description": "Rozestup mezi widgety lišty",
-          "label": "Rozestup widgetů"
         }
       },
       "desktop": {
@@ -1885,60 +1780,16 @@
           "description": "Posunout často používané aplikace nahoru a zobrazit filtr kategorie Nedávno použité",
           "label": "Řadit podle používání"
         },
-        "open-near-click-clipboard": {
-          "description": "Umístit panel schránky poblíž kliknutí na liště místo vystředění podél lišty",
-          "label": "Otevřít u kliknutí"
-        },
-        "open-near-click-control-center": {
-          "description": "Umístit panel Ovládacího centra poblíž kliknutí na liště místo vystředění podél lišty",
-          "label": "Otevřít u kliknutí"
-        },
         "open-near-click-launcher": {
           "description": "Umístit panel spouštěče poblíž kliknutí na liště místo vystředění podél lišty",
           "label": "Otevřít u kliknutí"
-        },
-        "open-near-click-session": {
-          "description": "Umístit panel nabídky relace poblíž kliknutí na liště místo vystředění podél lišty",
-          "label": "Otevřít u kliknutí"
-        },
-        "placement-clipboard": {
-          "description": "Vybrat, zda se schránka připojí k liště nebo bude plovoucí na zvolené pozici obrazovky",
-          "label": "Umístění"
-        },
-        "placement-control-center": {
-          "description": "Vybrat, zda se Ovládací centrum připojí k liště nebo bude plovoucí na zvolené pozici obrazovky",
-          "label": "Umístění"
         },
         "placement-launcher": {
           "description": "Vybrat, zda se spouštěč připojí k liště nebo bude plovoucí na zvolené pozici obrazovky",
           "label": "Umístění"
         },
-        "placement-polkit": {
-          "description": "Vybrat, zda se výzva polkit připojí k liště nebo bude plovoucí na zvolené pozici obrazovky",
-          "label": "Umístění"
-        },
-        "placement-session": {
-          "description": "Vybrat, zda se nabídka relace připojí k liště nebo bude plovoucí na zvolené pozici obrazovky",
-          "label": "Umístění"
-        },
-        "position-clipboard": {
-          "description": "Kde se schránka na obrazovce vznáší; Sledovat lištu ji udrží poblíž lišty",
-          "label": "Pozice"
-        },
-        "position-control-center": {
-          "description": "Kde se Ovládací centrum na obrazovce vznáší; Sledovat lištu ho udrží poblíž lišty",
-          "label": "Pozice"
-        },
         "position-launcher": {
           "description": "Kde se spouštěč na obrazovce vznáší; Sledovat lištu ho udrží poblíž lišty",
-          "label": "Pozice"
-        },
-        "position-polkit": {
-          "description": "Kde se výzva polkit na obrazovce vznáší; Sledovat lištu ji udrží poblíž lišty",
-          "label": "Pozice"
-        },
-        "position-session": {
-          "description": "Kde se nabídka relace na obrazovce vznáší; Sledovat lištu ji udrží poblíž lišty",
           "label": "Pozice"
         },
         "shadow": {
@@ -2117,9 +1968,6 @@
         "background-opacity": {
           "label": "Průhlednost pozadí"
         },
-        "contact-shadow": {
-          "label": "Kontaktní stín"
-        },
         "corner-bottom-left": {
           "label": "Poloměr dolního levého rohu"
         },
@@ -2149,9 +1997,6 @@
         },
         "main-axis-padding": {
           "label": "Odsazení hlavní osy"
-        },
-        "opposite-edge-margin": {
-          "label": "Opačný okraj"
         },
         "position": {
           "label": "Pozice"
@@ -2654,10 +2499,6 @@
         "custom-image-colorize": {
           "description": "Obarvit vlastní obrázek podle nastavení barvy ikony widgetu",
           "label": "Obarvit vlastní obrázek"
-        },
-        "detached-panel": {
-          "description": "Otevřít zásuvku jako plovoucí panel s vlastním pozadím místo sloučení s lištou",
-          "label": "Oddělený panel"
         },
         "device": {
           "description": "Zařízení ke sledování nebo ovládání",

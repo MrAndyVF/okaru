@@ -52,6 +52,16 @@ void OkaruTabPanel::create() {
   if (auto actions = m_tab->createHeaderActions(); actions != nullptr) {
     header->addChild(std::move(actions));
   }
+  if (!openedFromBar()) {
+    header->addChild(
+        ui::button({
+            .glyph = "x",
+            .variant = ButtonVariant::Ghost,
+            .tooltip = i18n::tr("common.actions.close"),
+            .onClick = [] { PanelManager::instance().close(); },
+        })
+    );
+  }
   root->addChild(std::move(header));
 
   auto body = ui::column({.out = &m_body, .align = FlexAlign::Stretch, .clipChildren = true, .flexGrow = 1.0F});

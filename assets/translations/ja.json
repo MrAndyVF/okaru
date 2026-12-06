@@ -1261,11 +1261,6 @@
       "custom-schedule-times": "独自のスケジュールには、日の出と日の入りの時刻をどちらもHH:MM形式で指定する必要があります。",
       "export-config": "設定の書き出しを保存できませんでした。",
       "export-wallpaper-palette": "壁紙の配色を独自の配色として保存できませんでした。",
-      "monitor-override": {
-        "create": "画面の上書き設定を作成できませんでした。",
-        "delete": "画面の上書き設定を削除できませんでした。",
-        "rename": "画面の上書き設定の名前を変更できませんでした。"
-      },
       "reset-page": "一部の設定をリセットできませんでした。",
       "support-report": "サポートレポートを保存できませんでした。",
       "sync-greeter": "外観設定をOKARU Greeterに同期できませんでした。",
@@ -1592,10 +1587,6 @@
           "bottom": "下",
           "top": "上"
         },
-        "panel-placement": {
-          "attached": "バーに固定",
-          "floating": "フローティング"
-        },
         "panel-transparency": {
           "glass": "ガラス",
           "soft": "ソフト",
@@ -1695,14 +1686,6 @@
         "layer": {
           "description": "パネルをフローティング表示するときに使用するlayer-shellのレイヤー",
           "label": "レイヤー"
-        },
-        "open-near-click": {
-          "description": "バーウィジェットをクリックして開いたときは、指定した表示位置ではなく、ウィジェットの隣にパネルを表示",
-          "label": "クリックしたウィジェットの隣に開く"
-        },
-        "placement": {
-          "description": "パネルをバーに固定するか、バーの端付近に浮かせて表示",
-          "label": "配置方法"
         },
         "position": {
           "description": "フローティング表示：パネルの表示位置。「バーに追従」ではバーの近くに表示。「固定」ではバーの端に合わせて表示",
@@ -1829,10 +1812,6 @@
           "label": "コミュニティ配色",
           "search-placeholder": "配色を検索…"
         },
-        "corner-roundness": {
-          "description": "シェルUIのコンテナとコントロール全体の角丸半径を調整",
-          "label": "角の丸み"
-        },
         "custom-palette": {
           "description": "~/.config/okaru/palettes/から配色を選択",
           "label": "カスタム配色",
@@ -1886,10 +1865,6 @@
           "description": "OKARU独自のライトまたはダークモードに固定します。「追従」ではテーマモードと同期します",
           "label": "シェルのテーマモード"
         },
-        "show-close-buttons": {
-          "description": "パネル、ポップアップ通知、ポップアップ、ダイアログ、設定画面に閉じるボタンを表示",
-          "label": "閉じるボタンを表示"
-        },
         "sync-color-scheme": {
           "description": "ブラウザーなどのアプリがテーマモードに従うよう、システムのダークモード・ライトモード設定を変更",
           "label": "アプリの配色を同期"
@@ -1931,14 +1906,6 @@
         "background-opacity": {
           "description": "バーの背景不透明度"
         },
-        "border": {
-          "description": "バーの枠線に使用する色。固定の16進数カラーコードにも対応",
-          "label": "枠線"
-        },
-        "border-width": {
-          "description": "バー内側アウトラインの太さ",
-          "label": "枠線の太さ"
-        },
         "center-widgets": {
           "description": "バー中央のウィジェット",
           "label": "中央のウィジェット"
@@ -1947,36 +1914,6 @@
           "description": "背景効果のプロトコルに対応している場合、コンポジターによるバー背後のぼかしを許可",
           "label": "コンポジターによるぼかし"
         },
-        "concave-edge-corners": {
-          "description": "バーの2つの角に凹みを付ける（画面端との余白を0にする必要があります）。両端の余白が0の場合はバー内側の角を、それ以外の場合は画面端に接する角を凹ませる",
-          "label": "内向きの角"
-        },
-        "contact-shadow": {
-          "description": "バーに固定されたパネルとバーの境目に暗いグラデーションを表示し、奥行きを表現"
-        },
-        "content-padding": {
-          "description": "バーの内容領域の内側余白",
-          "label": "内容の内側余白"
-        },
-        "content-scale": {
-          "description": "バーの内容の拡大率",
-          "label": "内容の拡大率"
-        },
-        "corner-bottom-left": {
-          "description": "バー左下の角丸半径"
-        },
-        "corner-bottom-right": {
-          "description": "バー右下の角丸半径"
-        },
-        "corner-radius": {
-          "description": "バーの角丸半径"
-        },
-        "corner-top-left": {
-          "description": "バー左上の角丸半径"
-        },
-        "corner-top-right": {
-          "description": "バー右上の角丸半径"
-        },
         "dead-zone-action": {
           "description": "ウィジェットで覆われていないバー部分で実行する操作"
         },
@@ -1984,54 +1921,12 @@
           "description": "ウィジェットで覆われていないバー部分をクリックしたとき、その下にあるウィンドウへクリックを通す。デッドゾーンの操作は実行されなくなります",
           "label": "クリックを透過"
         },
-        "edge-margin": {
-          "description": "バーと配置先の画面端との間隔。0pxにすると画面端に密着します"
-        },
-        "enabled": {
-          "description": "このバーの表示・非表示を切替"
-        },
         "end-widgets": {
           "description": "バー終端側（右／下）のウィジェット",
           "label": "終端ウィジェット"
         },
-        "ends-margin": {
-          "description": "バーの長さ方向の両端を縮める幅。0pxにすると横幅または縦幅いっぱいに表示されます"
-        },
-        "font-family": {
-          "description": "このバーのウィジェットに使用するフォント。空欄の場合は全体のフォントを継承します（各ウィジェットの「フォントファミリー」設定が優先されます）",
-          "label": "フォント"
-        },
-        "font-scale": {
-          "description": "このバーのすべてのウィジェットに適用する文字の拡大率。各ウィジェットのfont_scaleはこの値に乗算されます",
-          "label": "フォント倍率"
-        },
-        "font-weight": {
-          "description": "このバーのウィジェットラベルに使用する既定の文字の太さ",
-          "label": "文字の太さ"
-        },
-        "hover-highlight": {
-          "description": "マウスポインターを重ねたウィジェットを、そのウィジェットの前景色で薄く着色",
-          "label": "ホバー時の強調表示"
-        },
-        "layer": {
-          "description": "Overlayを使用して全画面アプリの上にバーを表示。バーに固定したパネルもバーに追従",
-          "label": "Waylandレイヤー"
-        },
-        "opposite-edge-margin": {
-          "description": "バーの画面端とは反対側に追加で確保する領域。最大化したウィンドウが予約領域を無視する場合に使用します"
-        },
-        "panel-overlap": {
-          "description": "境目を隠すため、固定パネルをバー端に重ねる幅（ピクセル）。線や隙間が見える場合は調整",
-          "label": "パネルの重なり"
-        },
-        "position": {
-          "description": "バーを配置する画面端"
-        },
         "reserve-space": {
           "description": "バー側の画面端からウィンドウを離す"
-        },
-        "shadow": {
-          "description": "バーから全体のサーフェスシャドウを表示"
         },
         "show-on-workspace-switch": {
           "description": "アクティブなワークスペースが切り替わったときにバーを一時的に表示",
@@ -2044,22 +1939,6 @@
         "start-widgets": {
           "description": "バー始端側（左／上）のウィジェット",
           "label": "始端ウィジェット"
-        },
-        "thickness": {
-          "description": "バーの太さ（ピクセル）",
-          "label": "太さ"
-        },
-        "widget-color": {
-          "description": "このバーのウィジェットに使用する既定のアイコンとラベルの色。固定の16進数カラーコードにも対応",
-          "label": "ウィジェットの色"
-        },
-        "widget-icon-color": {
-          "description": "このバーのアイコンにウィジェットの色とは別の色を使用。固定の16進数カラーコードにも対応",
-          "label": "ウィジェットアイコンの色"
-        },
-        "widget-spacing": {
-          "description": "バーウィジェット間の間隔",
-          "label": "ウィジェット間隔"
         }
       },
       "desktop": {
@@ -2710,64 +2589,16 @@
           "description": "ランチャーとクリップボード一覧の各項目の背後に角丸の背景を表示",
           "label": "一覧項目の背景"
         },
-        "open-near-click-clipboard": {
-          "description": "バーウィジェットをクリックして開いたときは、指定した表示位置ではなく、ウィジェットの隣にクリップボードを表示",
-          "label": "クリックしたウィジェットの隣に開く"
-        },
-        "open-near-click-control-center": {
-          "description": "バーウィジェットをクリックして開いたときは、指定した表示位置ではなく、ウィジェットの隣にコントロールセンターを表示",
-          "label": "クリックしたウィジェットの隣に開く"
-        },
         "open-near-click-launcher": {
           "description": "バーウィジェットをクリックして開いたときは、指定した表示位置ではなく、ウィジェットの隣にランチャーを表示",
           "label": "クリックしたウィジェットの隣に開く"
-        },
-        "open-near-click-session": {
-          "description": "バーウィジェットをクリックして開いたときは、指定した表示位置ではなく、ウィジェットの隣にセッションパネルを表示",
-          "label": "クリックしたウィジェットの隣に開く"
-        },
-        "panel-anchor-bar": {
-          "description": "パネルを開いたときに固定するバー。空欄の場合は、パネルを開いたウィジェット、ショートカット、またはドックに従います",
-          "label": "固定先のバー"
-        },
-        "placement-clipboard": {
-          "description": "クリップボードをバーに固定するか、画面上の指定位置に浮かせて表示するかを選択",
-          "label": "配置方法"
-        },
-        "placement-control-center": {
-          "description": "コントロールセンターをバーに固定するか、画面上の指定位置に浮かせて表示するかを選択",
-          "label": "配置方法"
         },
         "placement-launcher": {
           "description": "ランチャーをバーに固定するか、画面上の指定位置に浮かせて表示するかを選択",
           "label": "配置方法"
         },
-        "placement-polkit": {
-          "description": "polkitの認証画面をバーに固定するか、画面上の指定位置に浮かせて表示するかを選択",
-          "label": "配置方法"
-        },
-        "placement-session": {
-          "description": "セッションパネルをバーに固定するか、画面上の指定位置に浮かせて表示するかを選択",
-          "label": "配置方法"
-        },
-        "position-clipboard": {
-          "description": "フローティング表示：クリップボードの表示位置。「バーに追従」ではバーの近くに表示。「固定」ではバーの端に合わせて表示",
-          "label": "表示位置"
-        },
-        "position-control-center": {
-          "description": "フローティング表示：コントロールセンターの表示位置。「バーに追従」ではバーの近くに表示。「固定」ではバーの端に合わせて表示",
-          "label": "表示位置"
-        },
         "position-launcher": {
           "description": "フローティング表示：ランチャーの表示位置。「バーに追従」ではバーの近くに表示。「固定」ではバーの端に合わせて表示",
-          "label": "表示位置"
-        },
-        "position-polkit": {
-          "description": "フローティング表示：polkitの認証画面の表示位置。「バーに追従」ではバーの近くに表示。「固定」ではバーの端に合わせて表示",
-          "label": "表示位置"
-        },
-        "position-session": {
-          "description": "フローティング表示：セッションパネルの表示位置。「バーに追従」ではバーの近くに表示。「固定」ではバーの端に合わせて表示",
           "label": "表示位置"
         },
         "shadow": {
@@ -2782,10 +2613,6 @@
         "session-actions": {
           "description": "セッションパネルの項目、順序、カスタムコマンド、アイコン",
           "label": "項目"
-        },
-        "session-grid": {
-          "description": "セッションパネルの操作を格子状に表示",
-          "label": "グリッド表示"
         },
         "session-grid-columns": {
           "description": "グリッド表示の列数",
@@ -3068,9 +2895,6 @@
         "background-opacity": {
           "label": "背景の不透明度"
         },
-        "contact-shadow": {
-          "label": "接合部の影"
-        },
         "corner-bottom-left": {
           "label": "左下の角丸半径"
         },
@@ -3100,9 +2924,6 @@
         },
         "main-axis-padding": {
           "label": "主軸方向の内側余白"
-        },
-        "opposite-edge-margin": {
-          "label": "画面端と反対側の余白"
         },
         "position": {
           "label": "位置"
@@ -4342,10 +4163,6 @@
         "custom-label": {
           "description": "グリフまたはカスタム画像の横に表示するテキスト。「グリフを表示」を無効にしても表示される",
           "label": "カスタムラベル"
-        },
-        "detached-panel": {
-          "description": "ドロワーをバー端に固定せず、フローティングパネルとして開く",
-          "label": "分離パネル"
         },
         "device": {
           "description": "監視・操作対象のデバイス",

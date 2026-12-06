@@ -30,14 +30,7 @@ inline bool widgetListHasLockKeys(const std::vector<std::string>& widgets, const
   return std::ranges::any_of(widgets, [&config](const std::string& name) { return widgetIsLockKeys(name, config); });
 }
 
-inline bool barMayRender(const BarConfig& bar) {
-  if (bar.enabled) {
-    return true;
-  }
-  return std::ranges::any_of(bar.monitorOverrides, [](const BarMonitorOverride& ovr) {
-    return ovr.enabled.value_or(false);
-  });
-}
+inline bool barMayRender(const BarConfig& bar) { return bar.enabled; }
 
 inline bool configHasLockKeysWidget(const Config& config) {
   return std::ranges::any_of(config.bars, [&config](const BarConfig& bar) {

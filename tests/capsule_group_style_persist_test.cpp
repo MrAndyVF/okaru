@@ -1,8 +1,8 @@
-// Locks that every capsule group style field edited in the settings GUI survives a restart. Group
+// Locks that every capsule group field edited in the settings GUI survives a restart. Group
 // overrides are written to settings.toml by a hand-listed serializer, so a field it forgets reads
-// back as its default the next time the config loads.
+// back as its default the next time the config loads. OKARU: the group's look is fixed; only
+// enabled, members and the accordion are settings.
 
-#include "config/color_spec.h"
 #include "config/okaru_bar_fixed.h" // OKARU
 #include "config/config_service.h"
 #include "config/config_types.h"
@@ -47,24 +47,15 @@ start = [ "clock", "weather" ]
   ::setenv("OKARU_CONFIG_HOME", (root / "config").c_str(), 1);
   ::setenv("XDG_STATE_HOME", (root / "state").c_str(), 1);
 
-  // Every style field differs from its default so a dropped key cannot pass by accident.
+  // Every field differs from its default so a dropped key cannot pass by accident.
   BarCapsuleGroupStyle group;
   group.id = "g1";
   group.members = {"clock", "weather"};
   group.enabled = false;
-  group.fill = colorSpecFromConfigString("#223344");
-  group.borderSpecified = true;
-  group.border = colorSpecFromConfigString("primary");
-  group.borderWidth = 4.5F;
-  group.foreground = colorSpecFromConfigString("#556677");
-  group.padding = 12.0F;
-  group.radius = 9.0F;
-  group.opacity = 0.5F;
   group.accordion = true;
   group.accordionDirection = BarAccordionDirection::Start;
   group.accordionDurationMs = 325;
   group.accordionDelayMs = 125;
-  group.widgetSpacing = 3;
 
   {
     ConfigService config;
@@ -85,8 +76,8 @@ start = [ "clock", "weather" ]
       const auto it = std::ranges::find(groups, "g1", &BarCapsuleGroupStyle::id);
       expect(it != groups.end(), "group present after reload");
       if (it != groups.end()) {
-        expect(it->borderWidth == group.borderWidth, "border_width persists");
-        expect(*it == group, "every group style field persists");
+        expect(it->accordionDurationMs == group.accordionDurationMs, "accordion_duration persists");
+        expect(*it == group, "every group field persists");
       }
     }
   }

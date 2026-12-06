@@ -960,140 +960,8 @@ void ConfigService::applyPendingWatchReload() {
   fireReloadCallbacks();
 }
 
-BarConfig ConfigService::resolveForOutput(const BarConfig& base, const WaylandOutput& output) {
-  BarConfig resolved = base;
-
-  for (const auto& ovr : base.monitorOverrides) {
-    if (!outputMatchesSelector(ovr.match, output)) {
-      continue;
-    }
-
-    kLog.debug("monitor override \"{}\" matched output {} ({})", ovr.match, output.connectorName, output.description);
-
-    if (ovr.position)
-      resolved.position = *ovr.position;
-    if (ovr.enabled)
-      resolved.enabled = *ovr.enabled;
-    if (ovr.autoHide)
-      resolved.autoHide = *ovr.autoHide;
-    if (ovr.autoHideDelayMs)
-      resolved.autoHideDelayMs = *ovr.autoHideDelayMs;
-    if (ovr.smartAutoHide)
-      resolved.smartAutoHide = *ovr.smartAutoHide;
-    if (ovr.showOnWorkspaceSwitch)
-      resolved.showOnWorkspaceSwitch = *ovr.showOnWorkspaceSwitch;
-    if (ovr.reserveSpace)
-      resolved.reserveSpace = *ovr.reserveSpace;
-    if (ovr.layer)
-      resolved.layer = *ovr.layer;
-    if (ovr.thickness)
-      resolved.thickness = *ovr.thickness;
-    if (ovr.backgroundOpacity)
-      resolved.backgroundOpacity = *ovr.backgroundOpacity;
-    if (ovr.compositorBlur)
-      resolved.compositorBlur = *ovr.compositorBlur;
-    if (ovr.border)
-      resolved.border = *ovr.border;
-    if (ovr.borderWidth)
-      resolved.borderWidth = *ovr.borderWidth;
-    if (ovr.radius) {
-      resolved.radius = *ovr.radius;
-      resolved.radiusTopLeft = *ovr.radius;
-      resolved.radiusTopRight = *ovr.radius;
-      resolved.radiusBottomLeft = *ovr.radius;
-      resolved.radiusBottomRight = *ovr.radius;
-    }
-    if (ovr.radiusTopLeft)
-      resolved.radiusTopLeft = *ovr.radiusTopLeft;
-    if (ovr.radiusTopRight)
-      resolved.radiusTopRight = *ovr.radiusTopRight;
-    if (ovr.radiusBottomLeft)
-      resolved.radiusBottomLeft = *ovr.radiusBottomLeft;
-    if (ovr.radiusBottomRight)
-      resolved.radiusBottomRight = *ovr.radiusBottomRight;
-    if (ovr.concaveEdgeCorners)
-      resolved.concaveEdgeCorners = *ovr.concaveEdgeCorners;
-    if (ovr.marginEnds)
-      resolved.marginEnds = *ovr.marginEnds;
-    if (ovr.marginEdge)
-      resolved.marginEdge = *ovr.marginEdge;
-    if (ovr.marginOppositeEdge)
-      resolved.marginOppositeEdge = *ovr.marginOppositeEdge;
-    if (ovr.padding)
-      resolved.padding = *ovr.padding;
-    if (ovr.widgetSpacing)
-      resolved.widgetSpacing = *ovr.widgetSpacing;
-    if (ovr.shadow)
-      resolved.shadow = *ovr.shadow;
-    if (ovr.contactShadow)
-      resolved.contactShadow = *ovr.contactShadow;
-    if (ovr.panelOverlap)
-      resolved.panelOverlap = *ovr.panelOverlap;
-    if (ovr.capsuleThickness)
-      resolved.capsuleThickness = *ovr.capsuleThickness;
-    if (ovr.fontFamily)
-      resolved.fontFamily = *ovr.fontFamily;
-    if (ovr.startWidgets)
-      resolved.startWidgets = *ovr.startWidgets;
-    if (ovr.centerWidgets)
-      resolved.centerWidgets = *ovr.centerWidgets;
-    if (ovr.endWidgets)
-      resolved.endWidgets = *ovr.endWidgets;
-    if (ovr.scale)
-      resolved.scale = *ovr.scale;
-    if (ovr.fontScale)
-      resolved.fontScale = *ovr.fontScale;
-    if (ovr.widgetCapsuleDefault)
-      resolved.widgetCapsuleDefault = *ovr.widgetCapsuleDefault;
-    if (ovr.widgetCapsuleFill)
-      resolved.widgetCapsuleFill = *ovr.widgetCapsuleFill;
-    if (ovr.widgetCapsuleBorderSpecified) {
-      resolved.widgetCapsuleBorderSpecified = true;
-      resolved.widgetCapsuleBorder = ovr.widgetCapsuleBorder;
-    }
-    if (ovr.widgetCapsuleForeground) {
-      resolved.widgetCapsuleForeground = *ovr.widgetCapsuleForeground;
-    }
-    if (ovr.widgetColor) {
-      resolved.widgetColor = *ovr.widgetColor;
-    }
-    if (ovr.widgetIconColor) {
-      resolved.widgetIconColor = *ovr.widgetIconColor;
-    }
-    if (ovr.widgetCapsuleGroups) {
-      resolved.widgetCapsuleGroups = *ovr.widgetCapsuleGroups;
-    }
-    if (ovr.widgetCapsulePadding) {
-      resolved.widgetCapsulePadding = std::clamp(static_cast<float>(*ovr.widgetCapsulePadding), 0.0F, 48.0F);
-    }
-    if (ovr.widgetCapsuleRadius.has_value()) {
-      resolved.widgetCapsuleRadius = std::clamp(*ovr.widgetCapsuleRadius, 0.0, 80.0);
-    }
-    if (ovr.widgetCapsuleOpacity) {
-      resolved.widgetCapsuleOpacity = std::clamp(static_cast<float>(*ovr.widgetCapsuleOpacity), 0.0F, 1.0F);
-    }
-    if (ovr.widgetCapsuleBorderWidth) {
-      resolved.widgetCapsuleBorderWidth = okaru::config::schema::applyRange(
-          *ovr.widgetCapsuleBorderWidth, okaru::config::schema::kBarCapsuleBorderWidthRange
-      );
-    }
-    if (ovr.hoverHighlight) {
-      resolved.hoverHighlight = *ovr.hoverHighlight;
-    }
-    if (ovr.showTooltip) {
-      resolved.showTooltip = *ovr.showTooltip;
-    }
-    if (ovr.deadZone.actions) {
-      resolved.deadZone.actions = *ovr.deadZone.actions;
-    }
-    if (ovr.deadZone.clickThrough) {
-      resolved.deadZone.clickThrough = *ovr.deadZone.clickThrough;
-    }
-    break; // first match wins
-  }
-
-  return resolved;
-}
+// OKARU: la barra no cambia por monitor.
+BarConfig ConfigService::resolveForOutput(const BarConfig& base, const WaylandOutput& /*output*/) { return base; }
 
 DockConfig ConfigService::resolveForOutput(const DockConfig& base, const WaylandOutput& output) {
   for (const auto& ovr : base.monitorOverrides) {
@@ -1464,7 +1332,6 @@ void ConfigService::loadAll() {
   }
 
   decltype(m_configFileBarNames) configFileBarNames;
-  decltype(m_configFileMonitorOverrideNames) configFileMonitorOverrideNames;
   decltype(m_configFileDockMonitorOverrideNames) configFileDockMonitorOverrideNames;
   decltype(m_configFileCalendarAccountNames) configFileCalendarAccountNames;
   if (auto* barTblMap = merged["bar"].as_table()) {
@@ -1475,20 +1342,6 @@ void ConfigService::loadAll() {
       }
       const std::string barNameStr(barName.str());
       configFileBarNames.insert(barNameStr);
-      if (auto* monTblMap = (*barTbl)["monitor"].as_table()) {
-        auto& monitorNames = configFileMonitorOverrideNames[barNameStr];
-        for (const auto& [monName, monNode] : *monTblMap) {
-          auto* monTbl = monNode.as_table();
-          if (monTbl == nullptr) {
-            continue;
-          }
-          if (auto match = (*monTbl)["match"].value<std::string>()) {
-            monitorNames.insert(*match);
-          } else {
-            monitorNames.insert(std::string(monName.str()));
-          }
-        }
-      }
     }
   }
   if (auto* dockTbl = merged["dock"].as_table()) {
@@ -1563,7 +1416,6 @@ void ConfigService::loadAll() {
     m_lastChange = ConfigChangeSet{};
     m_config = makeDefaultConfig();
     m_configFileBarNames.clear();
-    m_configFileMonitorOverrideNames.clear();
     m_configFileDockMonitorOverrideNames.clear();
     m_configFileCalendarAccountNames.clear();
     m_defaultWallpaperPath.clear();
@@ -1624,7 +1476,6 @@ void ConfigService::loadAll() {
     m_lastChange = computeConfigChangeSet(m_config, nextConfig);
     m_config = std::move(nextConfig);
     m_configFileBarNames = std::move(configFileBarNames);
-    m_configFileMonitorOverrideNames = std::move(configFileMonitorOverrideNames);
     m_configFileDockMonitorOverrideNames = std::move(configFileDockMonitorOverrideNames);
     m_configFileCalendarAccountNames = std::move(configFileCalendarAccountNames);
     extractWallpaperFromTable(merged);
@@ -1644,7 +1495,6 @@ void ConfigService::loadAll() {
     m_lastChange = ConfigChangeSet{};
     m_config = makeDefaultConfig();
     m_configFileBarNames.clear();
-    m_configFileMonitorOverrideNames.clear();
     m_configFileDockMonitorOverrideNames.clear();
     m_configFileCalendarAccountNames.clear();
     m_defaultWallpaperPath.clear();
@@ -1683,29 +1533,8 @@ void ConfigService::parseConfigTable(
 
       BarConfig bar;
       bar.name = std::string(barName.str());
-      // position is read explicitly (the base bar always emits it; monitor
-      // overrides emit it conditionally), the rest via the shared schema.
-      if (auto v = (*barTbl)["position"].value<std::string>()) {
-        bar.position = *v;
-      }
       readConfigSection(*barTbl, bar, schema::barFieldsSchema(), "bar." + bar.name, schemaDiag);
 
-      // Parse [bar.<name>.monitor.*] overrides — insertion order preserved by toml++.
-      if (const auto* monTblMap = (*barTbl)["monitor"].as_table()) {
-        for (const auto& [monName, monNode] : *monTblMap) {
-          const auto* monTbl = monNode.as_table();
-          if (monTbl == nullptr) {
-            continue;
-          }
-          BarMonitorOverride ovr;
-          ovr.match = std::string(monName.str()); // key is the match unless an explicit `match` overrides it
-          readConfigSection(
-              *monTbl, ovr, schema::barMonitorOverrideSchema(),
-              "bar." + bar.name + ".monitor." + std::string(monName.str()), schemaDiag
-          );
-          bar.monitorOverrides.push_back(std::move(ovr));
-        }
-      }
 
       parsedBars.push_back(std::move(bar));
     }

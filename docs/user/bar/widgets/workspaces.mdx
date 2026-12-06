@@ -11,7 +11,7 @@ Labels are controlled by two independent settings: `show_labels` turns them on o
 
 Hovering a named workspace shows its full name in a tooltip whenever the pill does not already spell it out: when `max_label_chars` cut it short, when `label_source = "id"` shows a number instead, or when labels are off. Set the shared widget setting `show_tooltip = false` to turn this off (see [Bar → Per-widget overrides](/okaru/bar/#per-widget-overrides)).
 
-Workspace pills use the workspaces widget's resolved `capsule_radius`. Set `[widget.workspaces].capsule_radius` for just the workspace switcher, or `[bar.<name>].capsule_radius` as the bar default. Pill styling and `capsule_radius` apply only when `style = "regular"`.
+Workspace pills use the bar's fixed capsule radius. Pill styling applies only when `style = "regular"`.
 
 | Setting                     | Type   | Default       | Description                                                                                                                                                                                                                                                                        |
 | --------------------------- | ------ | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
