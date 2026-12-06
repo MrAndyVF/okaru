@@ -1045,11 +1045,6 @@
       "custom-schedule-times": "Ein benutzerdefinierter Zeitplan benötigt sowohl eine Sonnenaufgangs- als auch eine Sonnenuntergangszeit im Format HH:MM.",
       "export-config": "Speichern des Konfigurationsexports fehlgeschlagen.",
       "export-wallpaper-palette": "Die Hintergrundbild-Palette konnte nicht als benutzerdefinierte Palette gespeichert werden.",
-      "monitor-override": {
-        "create": "Monitor-Überschreibung konnte nicht erstellt werden.",
-        "delete": "Monitor-Überschreibung konnte nicht gelöscht werden.",
-        "rename": "Monitor-Überschreibung konnte nicht umbenannt werden."
-      },
       "reset-page": "Zurücksetzen einiger Einstellungen fehlgeschlagen.",
       "support-report": "Speichern des Supportberichts fehlgeschlagen.",
       "sync-greeter": "Erscheinungsbild konnte nicht mit OKARU Greeter synchronisiert werden.",
@@ -1316,10 +1311,6 @@
         "top-right": "Oben rechts"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Angedockt",
-          "floating": "Schwebend"
-        },
         "panel-transparency": {
           "glass": "Glas",
           "soft": "Matt",
@@ -1389,14 +1380,6 @@
     "plugins": {
       "browse-store": "Plugins durchsuchen",
       "panels": {
-        "open-near-click": {
-          "description": "Wo das Panel platziert wird, wenn es durch Klicken auf das Leisten-Widget geöffnet wird",
-          "label": "An der Leiste"
-        },
-        "placement": {
-          "description": "Hefte das Panel an die Leiste an oder lasse es in der Nähe des Leistenrands schweben",
-          "label": "Platzierung"
-        },
         "position": {
           "description": "Bildschirmposition des schwebenden Panels",
           "label": "Position"
@@ -2160,29 +2143,13 @@
           "description": "Zeichne einen abgerundeten Hintergrund hinter jedem Launcher- und Zwischenablage-Listeneintrag",
           "label": "Listeneintrag-Hintergrund"
         },
-        "open-near-click-control-center": {
-          "description": "Wo das Kontrollzentrum platziert wird, wenn es durch Klicken auf das Leisten-Widget geöffnet wird",
-          "label": "An der Leiste"
-        },
         "open-near-click-launcher": {
           "description": "Wo der Launcher platziert wird, wenn er durch Klicken auf das Leisten-Widget geöffnet wird",
           "label": "An der Leiste"
         },
-        "panel-anchor-bar": {
-          "description": "Leiste, an der Panels angeheftet werden, wenn sie geöffnet werden; leer lassen, um dem Widget, Tastenkürzel oder Dock zu folgen, das sie geöffnet hat",
-          "label": "Ankerleiste"
-        },
-        "placement-control-center": {
-          "description": "Wähle, ob das Kontrollzentrum an der Leiste angedockt wird oder an einer gewählten Bildschirmposition schwebt",
-          "label": "Platzierung"
-        },
         "placement-launcher": {
           "description": "Wähle, ob der Launcher an der Leiste angedockt wird oder an einer gewählten Bildschirmposition schwebt",
           "label": "Platzierung"
-        },
-        "position-control-center": {
-          "description": "Wo das Kontrollzentrum auf dem Bildschirm schwebt; „Leiste folgen“ hält die Position in der Nähe der Leiste",
-          "label": "Position"
         },
         "position-launcher": {
           "description": "Wo der Launcher auf dem Bildschirm schwebt; „Leiste folgen“ hält die Position in der Nähe der Leiste",
@@ -3093,10 +3060,6 @@
         "custom-image-colorize": {
           "description": "Färbe das benutzerdefinierte Bild mit der Icon-Farbeinstellung des Widgets ein",
           "label": "Benutzerdefiniertes Bild einfärben"
-        },
-        "detached-panel": {
-          "description": "Öffne den Drawer als schwebendes Panel, statt ihn am Leistenrand zu verankern",
-          "label": "Losgelöstes Panel"
         },
         "device": {
           "description": "Zu überwachendes oder zu steuerndes Gerät",

@@ -103,30 +103,14 @@ int main() {
         && ok;
   }
 
-  // Lane reference collection walks every lane, and monitor lanes that read the bar's array.
+  // Lane reference collection walks every lane of the bar.
   {
     BarConfig bar;
     bar.startWidgets = {makeCapsuleGroupToken("left"), "clock"};
     bar.centerWidgets = {"workspaces"};
     bar.endWidgets = {makeCapsuleGroupToken("right")};
-
-    BarMonitorOverride inherits;
-    inherits.match = "DP-1";
-    inherits.centerWidgets = std::vector<std::string>{makeCapsuleGroupToken("monit")};
-    BarMonitorOverride owns;
-    owns.match = "DP-2";
-    owns.centerWidgets = std::vector<std::string>{makeCapsuleGroupToken("own")};
-    owns.widgetCapsuleGroups = std::vector<BarCapsuleGroupStyle>{group("own", {"cpu"})};
-    bar.monitorOverrides = {inherits, owns};
-
     ok = expect(
-             capsuleGroupRefsForBarScope(bar) == std::set<std::string>{"left", "right", "monit"},
-             "bar scope collects its own lanes plus the lanes of monitors without their own array"
-         )
-        && ok;
-    ok = expect(
-             capsuleGroupRefsForMonitorScope(bar, owns) == std::set<std::string>{"left", "own", "right"},
-             "monitor scope collects its own lanes, falling back to the bar's lane where unset"
+             capsuleGroupRefsForBarScope(bar) == std::set<std::string>{"left", "right"}, "bar scope collects its lanes"
          )
         && ok;
   }

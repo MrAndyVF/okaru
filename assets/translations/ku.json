@@ -835,10 +835,6 @@
         "top-right": "Rast jor"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Pêvekirî",
-          "floating": "Herikbar"
-        },
         "panel-transparency": {
           "soft": "Nerm",
           "solid": "Sert"

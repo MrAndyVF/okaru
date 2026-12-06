@@ -942,11 +942,6 @@
       "custom-schedule-times": "Unha programación personalizada precisa tanto unha hora de amencer coma unha de solpor no formato HH:MM.",
       "export-config": "Non se puido gardar a exportación da configuración.",
       "export-wallpaper-palette": "Non se puido gardar a paleta do fondo de pantalla como paleta personalizada.",
-      "monitor-override": {
-        "create": "Non se puido crear a substitución de monitor.",
-        "delete": "Non se puido eliminar a substitución de monitor.",
-        "rename": "Non se puido renomear a substitución de monitor."
-      },
       "reset-page": "Non se puideron restablecer algúns axustes.",
       "support-report": "Non se puido gardar o informe de asistencia.",
       "sync-greeter": "Non se puido sincronizar a aparencia co OKARU Greeter.",
@@ -1194,10 +1189,6 @@
         "top-right": "Arriba á dereita"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Anexado",
-          "floating": "Flotante"
-        },
         "panel-transparency": {
           "glass": "Vidro",
           "soft": "Suave",
@@ -1267,14 +1258,6 @@
     "plugins": {
       "browse-store": "Explorar complementos",
       "panels": {
-        "open-near-click": {
-          "description": "Abre o panel preto do widget da barra que o activou",
-          "label": "Abrir preto do clic"
-        },
-        "placement": {
-          "description": "Anexa o panel á barra ou déixao flotando preto do bordo da barra",
-          "label": "Colocación"
-        },
         "position": {
           "description": "Posición na pantalla cando o panel está flotando",
           "label": "Posición"
@@ -1882,25 +1865,13 @@
           "description": "Dá prioridade ás aplicacións usadas con frecuencia e mostra un filtro de categoría Usadas recentemente",
           "label": "Ordenar por uso"
         },
-        "open-near-click-control-center": {
-          "description": "Coloca o panel do Centro de control preto do clic na barra en vez de centralo ao longo da barra",
-          "label": "Abrir preto do clic"
-        },
         "open-near-click-launcher": {
           "description": "Coloca o panel do Launcher preto do clic na barra en vez de centralo ao longo da barra",
           "label": "Abrir preto do clic"
         },
-        "placement-control-center": {
-          "description": "Escolle se o Centro de control se anexa á barra ou flota nunha posición da pantalla escollida",
-          "label": "Colocación"
-        },
         "placement-launcher": {
           "description": "Escolle se o Launcher se anexa á barra ou flota nunha posición da pantalla escollida",
           "label": "Colocación"
-        },
-        "position-control-center": {
-          "description": "Onde flota o Centro de control na pantalla; Seguir a barra manteno preto da barra",
-          "label": "Posición"
         },
         "position-launcher": {
           "description": "Onde flota o Launcher na pantalla; Seguir a barra manteno preto da barra",
@@ -2630,10 +2601,6 @@
         "custom-image-colorize": {
           "description": "Tinxe a imaxe personalizada co axuste Cor da icona do widget",
           "label": "Colorear imaxe personalizada"
-        },
-        "detached-panel": {
-          "description": "Abre o caixón como panel flotante co seu propio fondo en vez de fusionalo coa barra",
-          "label": "Panel separado"
         },
         "device": {
           "description": "Dispositivo que se vai monitorizar ou controlar",

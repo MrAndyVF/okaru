@@ -1261,11 +1261,6 @@
       "custom-schedule-times": "独自のスケジュールには、日の出と日の入りの時刻をどちらもHH:MM形式で指定する必要があります。",
       "export-config": "設定の書き出しを保存できませんでした。",
       "export-wallpaper-palette": "壁紙の配色を独自の配色として保存できませんでした。",
-      "monitor-override": {
-        "create": "画面の上書き設定を作成できませんでした。",
-        "delete": "画面の上書き設定を削除できませんでした。",
-        "rename": "画面の上書き設定の名前を変更できませんでした。"
-      },
       "reset-page": "一部の設定をリセットできませんでした。",
       "support-report": "サポートレポートを保存できませんでした。",
       "sync-greeter": "外観設定をOKARU Greeterに同期できませんでした。",
@@ -1592,10 +1587,6 @@
           "bottom": "下",
           "top": "上"
         },
-        "panel-placement": {
-          "attached": "バーに固定",
-          "floating": "フローティング"
-        },
         "panel-transparency": {
           "glass": "ガラス",
           "soft": "ソフト",
@@ -1695,14 +1686,6 @@
         "layer": {
           "description": "パネルをフローティング表示するときに使用するlayer-shellのレイヤー",
           "label": "レイヤー"
-        },
-        "open-near-click": {
-          "description": "バーウィジェットをクリックして開いたときは、指定した表示位置ではなく、ウィジェットの隣にパネルを表示",
-          "label": "クリックしたウィジェットの隣に開く"
-        },
-        "placement": {
-          "description": "パネルをバーに固定するか、バーの端付近に浮かせて表示",
-          "label": "配置方法"
         },
         "position": {
           "description": "フローティング表示：パネルの表示位置。「バーに追従」ではバーの近くに表示。「固定」ではバーの端に合わせて表示",
@@ -2606,29 +2589,13 @@
           "description": "ランチャーとクリップボード一覧の各項目の背後に角丸の背景を表示",
           "label": "一覧項目の背景"
         },
-        "open-near-click-control-center": {
-          "description": "バーウィジェットをクリックして開いたときは、指定した表示位置ではなく、ウィジェットの隣にコントロールセンターを表示",
-          "label": "クリックしたウィジェットの隣に開く"
-        },
         "open-near-click-launcher": {
           "description": "バーウィジェットをクリックして開いたときは、指定した表示位置ではなく、ウィジェットの隣にランチャーを表示",
           "label": "クリックしたウィジェットの隣に開く"
         },
-        "panel-anchor-bar": {
-          "description": "パネルを開いたときに固定するバー。空欄の場合は、パネルを開いたウィジェット、ショートカット、またはドックに従います",
-          "label": "固定先のバー"
-        },
-        "placement-control-center": {
-          "description": "コントロールセンターをバーに固定するか、画面上の指定位置に浮かせて表示するかを選択",
-          "label": "配置方法"
-        },
         "placement-launcher": {
           "description": "ランチャーをバーに固定するか、画面上の指定位置に浮かせて表示するかを選択",
           "label": "配置方法"
-        },
-        "position-control-center": {
-          "description": "フローティング表示：コントロールセンターの表示位置。「バーに追従」ではバーの近くに表示。「固定」ではバーの端に合わせて表示",
-          "label": "表示位置"
         },
         "position-launcher": {
           "description": "フローティング表示：ランチャーの表示位置。「バーに追従」ではバーの近くに表示。「固定」ではバーの端に合わせて表示",
@@ -4196,10 +4163,6 @@
         "custom-label": {
           "description": "グリフまたはカスタム画像の横に表示するテキスト。「グリフを表示」を無効にしても表示される",
           "label": "カスタムラベル"
-        },
-        "detached-panel": {
-          "description": "ドロワーをバー端に固定せず、フローティングパネルとして開く",
-          "label": "分離パネル"
         },
         "device": {
           "description": "監視・操作対象のデバイス",

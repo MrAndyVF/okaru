@@ -618,16 +618,9 @@ namespace okaru::config {
           continue;
         }
         const std::string base = "bar." + std::string(name.str());
-        if (const toml::node* position = barTbl->get("position"); position != nullptr && !position->is_string()) {
-          schema::warnWrongType(diag, base + ".position", *position, "a string");
-        }
         std::vector<std::string> unknown;
         schema::collectUnknownKeys(*barTbl, schema::barFieldsSchema(), base, unknown);
         for (const auto& path : unknown) {
-          // position + the monitor override map are handled outside barFieldsSchema.
-          if (path == base + ".position" || path == base + ".monitor") {
-            continue;
-          }
           diag.warn(path, "unknown setting");
         }
         BarConfig tmpBar{};
@@ -635,26 +628,6 @@ namespace okaru::config {
           schema::readInto(*barTbl, tmpBar, schema::barFieldsSchema(), base, diag);
         } catch (const std::exception& e) {
           diag.error(base, e.what());
-        }
-        if (const auto* monitors = (*barTbl)["monitor"].as_table()) {
-          for (const auto& [match, monNode] : *monitors) {
-            const auto* monTbl = monNode.as_table();
-            if (monTbl == nullptr) {
-              continue;
-            }
-            const std::string monBase = base + ".monitor." + std::string(match.str());
-            std::vector<std::string> monUnknown;
-            schema::collectUnknownKeys(*monTbl, schema::barMonitorOverrideSchema(), monBase, monUnknown);
-            for (const auto& path : monUnknown) {
-              diag.warn(path, "unknown setting");
-            }
-            BarMonitorOverride tmpOvr{};
-            try {
-              schema::readInto(*monTbl, tmpOvr, schema::barMonitorOverrideSchema(), monBase, diag);
-            } catch (const std::exception& e) {
-              diag.error(monBase, e.what());
-            }
-          }
         }
       }
     }

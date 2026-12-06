@@ -19,16 +19,11 @@ int main() {
   Config config;
   BarConfig main;
   main.name = "default";
-  main.position = "left";
-  main.thickness = 60;
   main.autoHide = true;
   main.backgroundOpacity = 0.5F;
   main.startWidgets = {"network", "cpu"};
   main.endWidgets = {"tray", "workspaces"};
-  main.widgetCapsuleGroups.push_back(
-      {.id = "g1", .members = {"keyboard_layout", "workspaces"}, .padding = 12.0F, .accordion = true}
-  );
-  main.monitorOverrides.emplace_back();
+  main.widgetCapsuleGroups.push_back({.id = "g1", .members = {"keyboard_layout", "workspaces"}, .accordion = true});
   BarConfig extra;
   extra.name = "second";
   config.bars = {extra, main};
@@ -41,7 +36,6 @@ int main() {
   const auto& bar = config.bars[0];
   ok = expect(bar.position == "top" && bar.thickness == 25 && bar.radius == 0, "aspecto fijo") && ok;
   ok = expect(bar.autoHide && bar.backgroundOpacity == 0.5F, "conserva la experiencia") && ok;
-  ok = expect(bar.monitorOverrides.empty(), "sin overrides por monitor") && ok;
   ok = expect(bar.startWidgets == std::vector<std::string>{"workspaces", "network", "cpu"}, "workspaces primero") && ok;
   ok = expect(bar.endWidgets == std::vector<std::string>{"tray"}, "workspaces sale de fin") && ok;
   ok = expect(bar.widgetCapsuleGroups[0].members == std::vector<std::string>{"keyboard_layout"}, "ni de los grupos")

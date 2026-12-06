@@ -1084,11 +1084,6 @@
       "custom-schedule-times": "사용자 정의 일정에는 HH:MM 형식의 일출 및 일몰 시간이 모두 필요합니다.",
       "export-config": "설정 내보내기 저장에 실패했습니다.",
       "export-wallpaper-palette": "배경 화면 팔레트를 사용자 팔레트로 저장할 수 없습니다.",
-      "monitor-override": {
-        "create": "모니터 재정의를 생성할 수 없습니다.",
-        "delete": "모니터 재정의를 삭제할 수 없습니다.",
-        "rename": "모니터 재정의의 이름을 변경할 수 없습니다."
-      },
       "reset-page": "일부 설정을 초기화하는 데 실패했습니다.",
       "support-report": "지원 보고서 저장에 실패했습니다.",
       "sync-greeter": "OKARU Greeter와 모양을 동기화할 수 없습니다.",
@@ -1362,10 +1357,6 @@
         "top-right": "상단 우측"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "연결됨",
-          "floating": "플로팅"
-        },
         "panel-transparency": {
           "glass": "유리",
           "soft": "부드럽게",
@@ -1437,14 +1428,6 @@
       "panels": {
         "layer": {
           "label": "레이어"
-        },
-        "open-near-click": {
-          "description": "바 위젯을 클릭하여 패널이 배치되는 위치",
-          "label": "클릭한 위젯 근처에서 열기"
-        },
-        "placement": {
-          "description": "패널을 바에 연결하거나 바 가장자리 근처에 플로팅으로 설정",
-          "label": "배치"
         },
         "position": {
           "description": "패널이 플로팅일 때 화면 위치",
@@ -2203,29 +2186,13 @@
           "description": "각 런처 및 클립보드 목록 항목 뒤에 둥근 배경 그리기",
           "label": "목록 항목 배경"
         },
-        "open-near-click-control-center": {
-          "description": "제어 센터를 연 바 위젯 근처에 제어 센터를 위치시킵니다. 바 트리거 없이 열리는 경우에는 가운데에 위치합니다",
-          "label": "클릭한 위젯 근처에서 열기"
-        },
         "open-near-click-launcher": {
           "description": "런처를 연 바 위젯 근처에 런처를 위치시킵니다. 바 트리거 없이 열리는 경우에는 가운데에 위치합니다",
           "label": "클릭한 위젯 근처에서 열기"
         },
-        "panel-anchor-bar": {
-          "description": "단축키 또는 독에서 열릴 때 패널이 연결될 바. 비워 두면 패널을 연 위젯을 따릅니다",
-          "label": "앵커 바"
-        },
-        "placement-control-center": {
-          "description": "제어 센터를 바에 연결하거나 선택한 화면 위치에 플로팅할지 선택",
-          "label": "배치"
-        },
         "placement-launcher": {
           "description": "런처를 바에 연결하거나 선택한 화면 위치에 플로팅할지 선택",
           "label": "배치"
-        },
-        "position-control-center": {
-          "description": "제어 센터가 화면에서 플로팅될 위치. 바 따르기는 바 근처에 유지합니다",
-          "label": "위치"
         },
         "position-launcher": {
           "description": "런처가 화면에서 플로팅될 위치. 바 따르기는 바 근처에 유지합니다",
@@ -3209,10 +3176,6 @@
         "custom-image-colorize": {
           "description": "위젯 아이콘 색상 설정으로 사용자 정의 이미지를 틴팅",
           "label": "사용자 정의 이미지 채색"
-        },
-        "detached-panel": {
-          "description": "서랍을 바에 합치는 대신 자체 배경을 가진 플로팅 패널로 열기",
-          "label": "분리된 패널"
         },
         "device": {
           "description": "모니터링 또는 제어할 장치",

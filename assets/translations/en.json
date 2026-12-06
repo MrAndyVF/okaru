@@ -1687,11 +1687,6 @@
       "custom-schedule-times": "A custom schedule needs both a sunrise and a sunset time in HH:MM form.",
       "export-config": "Failed to save config export.",
       "export-wallpaper-palette": "Could not save the wallpaper palette as a custom palette.",
-      "monitor-override": {
-        "create": "Could not create monitor override.",
-        "delete": "Could not delete monitor override.",
-        "rename": "Could not rename monitor override."
-      },
       "reset-page": "Failed to reset some settings.",
       "support-report": "Failed to save support report.",
       "sync-greeter": "Could not sync appearance to OKARU Greeter.",
@@ -2751,10 +2746,6 @@
         }
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Attached",
-          "floating": "Floating"
-        },
         "panel-transparency": {
           "glass": "Glass",
           "soft": "Soft",
@@ -2870,14 +2861,6 @@
         "layer": {
           "description": "Layer-shell layer used when the panel is floating",
           "label": "Layer"
-        },
-        "open-near-click": {
-          "description": "When opened by clicking its bar widget, open the panel next to the widget instead of at its Position",
-          "label": "Open Near Clicked Widget"
-        },
-        "placement": {
-          "description": "Attach the panel to the bar or float it near the bar edge",
-          "label": "Placement"
         },
         "position": {
           "description": "Floating: where the panel sits on screen; Follow Bar keeps it near the bar. Attached: a position along the bar's edge aligns it to that end of the bar",
@@ -3664,22 +3647,6 @@
         "list-item-background": {
           "description": "Draw a rounded background behind each launcher and clipboard list item",
           "label": "List Item Background"
-        },
-        "open-near-click-control-center": {
-          "description": "When opened by clicking its bar widget, open Control Center next to the widget instead of at its Position",
-          "label": "Open Near Clicked Widget"
-        },
-        "panel-anchor-bar": {
-          "description": "Bar panels attach to when opened; leave empty to follow the widget, shortcut, or dock that opened them",
-          "label": "Anchor Bar"
-        },
-        "placement-control-center": {
-          "description": "Choose whether Control Center attaches to the bar or floats at a chosen screen position",
-          "label": "Placement"
-        },
-        "position-control-center": {
-          "description": "Floating: where Control Center sits on screen; Follow Bar keeps it near the bar. Attached: a position along the bar's edge aligns it to that end of the bar",
-          "label": "Position"
         },
         "shadow": {
           "description": "Cast the global surface shadow from panel surfaces"
@@ -5335,10 +5302,6 @@
         "custom-label": {
           "description": "Custom text shown beside the glyph or custom image; remains visible when Show Glyph is disabled",
           "label": "Custom Label"
-        },
-        "detached-panel": {
-          "description": "Open the drawer as a floating panel instead of anchoring it to the bar edge",
-          "label": "Detached Panel"
         },
         "device": {
           "description": "Device to monitor or control",

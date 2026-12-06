@@ -1045,11 +1045,6 @@
       "custom-schedule-times": "לוח זמנים מותאם אישית דורש גם שעת זריחה וגם שעת שקיעה בפורמט HH:MM.",
       "export-config": "שמירת ייצוא התצורה נכשלה.",
       "export-wallpaper-palette": "לא ניתן היה לשמור את פלטת הטפט כפלטה מותאמת אישית.",
-      "monitor-override": {
-        "create": "לא ניתן ליצור עקיפת צג.",
-        "delete": "לא ניתן למחוק את עקיפת הצג.",
-        "rename": "לא ניתן היה לשנות את שם עקיפת הצג."
-      },
       "reset-page": "איפוס חלק מההגדרות נכשל.",
       "support-report": "שמירת דוח התמיכה נכשלה.",
       "sync-greeter": "לא ניתן היה לסנכרן את המראה עם OKARU Greeter.",
@@ -1316,10 +1311,6 @@
         "top-right": "ימין למעלה"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "צמוד",
-          "floating": "צף"
-        },
         "panel-transparency": {
           "glass": "זכוכית",
           "soft": "רך",
@@ -1389,14 +1380,6 @@
     "plugins": {
       "browse-store": "עיון בתוספים",
       "panels": {
-        "open-near-click": {
-          "description": "היכן הפאנל ממוקם כאשר הוא נפתח בלחיצה על הווידג'ט בסרגל",
-          "label": "לאורך הסרגל"
-        },
-        "placement": {
-          "description": "הצמד את הפאנל לסרגל או הצף אותו ליד קצה הסרגל",
-          "label": "מיקום"
-        },
         "position": {
           "description": "מיקום על המסך כשהפאנל צף",
           "label": "מיקום"
@@ -2160,28 +2143,12 @@
           "description": "צייר רקע מעוגל מאחורי כל פריט ברשימת המשגר ובלוח הגזירים",
           "label": "רקע פריט רשימה"
         },
-        "open-near-click-control-center": {
-          "description": "היכן יוצב מרכז הבקרה בעת פתיחתו על ידי לחיצה על הווידג'ט בסרגל",
-          "label": "לאורך הסרגל"
-        },
         "open-near-click-launcher": {
           "description": "היכן יוצג המשגר בעת פתיחתו על ידי לחיצה על הווידג'ט שבסרגל",
           "label": "לאורך הסרגל"
         },
-        "panel-anchor-bar": {
-          "description": "הסרגל שאליו לוחות יצמדו בעת פתיחתם; יש להשאיר ריק כדי לעקוב אחר הווידג'ט, קיצור הדרך או ה־dock שפתחו אותם",
-          "label": "סרגל עוגן"
-        },
-        "placement-control-center": {
-          "description": "יש לבחור אם מרכז הבקרה יוצמד לסרגל או יצוף במיקום נבחר על המסך",
-          "label": "מיקום"
-        },
         "placement-launcher": {
           "description": "יש לבחור אם המשגר ייצמד לסרגל או יצוף במיקום נבחר על המסך",
-          "label": "מיקום"
-        },
-        "position-control-center": {
-          "description": "היכן שמרכז הבקרה צף על המסך; 'עקוב אחר הסרגל' משאיר אותו קרוב לסרגל",
           "label": "מיקום"
         },
         "position-launcher": {
@@ -3093,10 +3060,6 @@
         "custom-image-colorize": {
           "description": "צבע את התמונה המותאמת אישית בעזרת הגדרת צבע האייקון של ה-Widget",
           "label": "צבע תמונה מותאמת אישית"
-        },
-        "detached-panel": {
-          "description": "פתח את המגירה כ-floating panel במקום לעגן אותה לקצה ה-bar",
-          "label": "לוח מנותק"
         },
         "device": {
           "description": "התקן לניטור או לשליטה",

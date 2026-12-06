@@ -1114,11 +1114,6 @@
       "custom-schedule-times": "Les horaires personnalisés doivent inclure à la fois une heure de lever et de coucher du soleil au format HH:MM. ",
       "export-config": "Échec de l’export de la configuration.",
       "export-wallpaper-palette": "Impossible d’enregistrer la palette du fond d’écran comme palette personnalisée.",
-      "monitor-override": {
-        "create": "Impossible de créer un remplacement d’écran.",
-        "delete": "Impossible de supprimer un remplacement d’écran.",
-        "rename": "Impossible de renommer le remplacement d’écran."
-      },
       "reset-page": "Échec de la réinitialisation de certains paramètres.",
       "support-report": "Échec de l’enregistrement du rapport de support.",
       "sync-greeter": "Impossible de synchroniser l’apparence avec OKARU Greeter.",
@@ -1383,10 +1378,6 @@
         }
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Attaché",
-          "floating": "Flottant"
-        },
         "panel-transparency": {
           "glass": "Verre",
           "soft": "Doux",
@@ -1462,14 +1453,6 @@
     "plugins": {
       "browse-store": "Parcourir les plugins",
       "panels": {
-        "open-near-click": {
-          "description": "Où le panel sera situé après avoir cliqué sur le widget de la barre",
-          "label": "Le long de la Barre"
-        },
-        "placement": {
-          "description": "Attacher le panel à la Bar ou le faire flotter près de son bord",
-          "label": "Placement"
-        },
         "position": {
           "description": "Position à l'écran lorsque le panel est flottant",
           "label": "Position"
@@ -2169,25 +2152,13 @@
         "list-item-background": {
           "description": "Dessiner un fond arrondi derrière chaque élément du lanceur et du presse-papiers"
         },
-        "open-near-click-control-center": {
-          "description": "Où le centre de contrôle sera situé après avoir cliqué sur le widget de la barre",
-          "label": "Le long de la barre"
-        },
         "open-near-click-launcher": {
           "description": "Où le lanceur sera situé après avoir cliqué sur le widget de la barre",
           "label": "Ouvrir proche de la barre"
         },
-        "placement-control-center": {
-          "description": "Définit si le centre de contrôle s’attache à la barre ou flotte à un position détérminée",
-          "label": "Positionnement"
-        },
         "placement-launcher": {
           "description": "Définit si le lanceur s’attache à la barre ou flotte à un position détérminée",
           "label": "Positionnement"
-        },
-        "position-control-center": {
-          "description": "Position du Centre de contrôle à l'écran lorsqu'il flotte; Suivre la Bar le garde près de la Bar",
-          "label": "Position"
         },
         "position-launcher": {
           "description": "Position du Launcher à l'écran lorsqu'il flotte; Suivre la Bar le garde près de la Bar",

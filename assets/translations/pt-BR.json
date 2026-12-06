@@ -1261,11 +1261,6 @@
       "custom-schedule-times": "Uma programação personalizada precisa tanto da hora do nascer do sol quanto da hora do pôr do sol no formato HH:MM.",
       "export-config": "Falha em salvar configuração exportada.",
       "export-wallpaper-palette": "Não foi possível salvar a paleta de papéis de parede como uma paleta personalizada.",
-      "monitor-override": {
-        "create": "Não foi possível criar a sobreposição do monitor.",
-        "delete": "Não foi possível deletar a sobreposição do monitor.",
-        "rename": "Não foi possível renomear a sobreposição do monitor."
-      },
       "reset-page": "Falha ao redefinir algumas configurações.",
       "support-report": "Falha em salvar o relatório de suporte.",
       "sync-greeter": "Não foi possível sincronizar a aparência com o OKARU Greeter.",
@@ -1589,10 +1584,6 @@
           "bottom": "Inferior",
           "top": "Topo"
         },
-        "panel-placement": {
-          "attached": "Acoplado",
-          "floating": "Flutuante"
-        },
         "panel-transparency": {
           "glass": "Vidro",
           "soft": "Leve",
@@ -1692,14 +1683,6 @@
         "layer": {
           "description": "Camada layer-shell usada quando o painel está flutuando",
           "label": "Camada"
-        },
-        "open-near-click": {
-          "description": "Quando aberto ao clicar no widget de sua barra, abrir painel próximo ao widget ao invés de sua Posição",
-          "label": "Abrir Próximo ao Widget Clicado"
-        },
-        "placement": {
-          "description": "Anexe o painel à barra ou deixe-o flutuando próximo à borda da barra",
-          "label": "Posicionamento"
         },
         "position": {
           "description": "Fluturante: onde o Painel  fica na tela; Seguir Barra mantém-no perto da barra. Anexado: uma posição ao longo da extremidade da barra alinha-o ao fim da barra",
@@ -2597,29 +2580,13 @@
           "description": "Adicionar um fundo arredondado em cada item do launcher e da área de transferência",
           "label": "Fundo dos Itens de Lista"
         },
-        "open-near-click-control-center": {
-          "description": "Quando aberto ao clicar no widget de sua barra, abrir a Central de Configurações próxima ao widget ao invés de sua Posição",
-          "label": "Abrir Próximo ao Widget Clicado"
-        },
         "open-near-click-launcher": {
           "description": "Quando aberto ao clicar no widget de sua barra, abrir o Launcher próximo ao widget ao invés de sua Posição",
           "label": "Abrir Próximo ao Widget Clicado"
         },
-        "panel-anchor-bar": {
-          "description": "Barra à qual os painéis se anexam quando abertos; Deixe vazio para seguir o widget, atalho ou Dock que os abriu",
-          "label": "Barra Âncora"
-        },
-        "placement-control-center": {
-          "description": "Escolha se a Central de Controle fica acoplada à barra ou flutua em uma posição escolhida na tela",
-          "label": "Posicionamento"
-        },
         "placement-launcher": {
           "description": "Escolha se o launcher fica acoplado à barra ou flutua em uma posição escolhida na tela",
           "label": "Posicionamento"
-        },
-        "position-control-center": {
-          "description": "Fluturante: onde a Central de Controle fica na tela; Seguir Barra mantém-na perto da barra. Anexado: uma posição ao longo da extremidade da barra alinha-a ao fim da barra",
-          "label": "Posição"
         },
         "position-launcher": {
           "description": "Fluturante: onde o Launcher fica na tela; Seguir Barra mantém-no perto da barra. Anexado: uma posição ao longo da extremidade da barra alinha-o ao fim da barra",
@@ -4187,10 +4154,6 @@
         "custom-label": {
           "description": "Texto personalizado mostrado ao lado do símbolo ou imagem personalizada; permanece visível quando Mostrar Símbolo estiver desativada",
           "label": "Rótulo Personalizado"
-        },
-        "detached-panel": {
-          "description": "Abre a gaveta como um painel flutuante ao invés de ancorá-lo à extremidade da barra",
-          "label": "Painel Descolado"
         },
         "device": {
           "description": "Dispositivo para monitorar ou controlar",

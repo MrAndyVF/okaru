@@ -873,11 +873,6 @@
       "batch-write": "Niektórych ustawień nie udało się zapisać.",
       "export-config": "Nie udało się zapisać eksportu konfigu.",
       "export-wallpaper-palette": "Nie udało się zapisać palety tapet jako palety niestandardowej.",
-      "monitor-override": {
-        "create": "Nie udało się utworzyć nadpisania monitora.",
-        "delete": "Nie udało się usunąć nadpisania monitora.",
-        "rename": "Nie udało się zmienić nazwy nadpisania monitora."
-      },
       "reset-page": "Nie udało się resetować niektórych ustawień.",
       "support-report": "Nie udało się zapisać raportu wsparcia.",
       "sync-greeter": "Nie udało się zsynchronizować wyglądu z OKARU Greeter.",
@@ -1066,10 +1061,6 @@
         "top-right": "Prawy górny róg"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Przyłączone",
-          "floating": "Pływające"
-        },
         "panel-transparency": {
           "glass": "Szklane",
           "soft": "Miękkie",
@@ -1604,17 +1595,9 @@
           "description": "Pokaż ikony aplikacji w wynikach launchera",
           "label": "Pokaż ikony aplikacji"
         },
-        "open-near-click-control-center": {
-          "description": "Umieść panel Centrum sterowania blisko kliknięcia na pasku zamiast wyśrodkowywać go wzdłuż paska",
-          "label": "Wzdłuż Paska"
-        },
         "open-near-click-launcher": {
           "description": "Umieść panel launchera blisko kliknięcia na pasku zamiast wyśrodkowywać go wzdłuż paska",
           "label": "Wzdłuż Paska"
-        },
-        "placement-control-center": {
-          "description": "Zdecyduj czy Centrum Sterowania przyczepia się do paska, czy unosi się w wybranej pozycji na ekranie",
-          "label": "Umiejscowienie"
         },
         "placement-launcher": {
           "description": "Zdecyduj czy program uruchamiający przyczepia się do paska, czy unosi się w wybranej pozycji na ekranie",
@@ -2245,10 +2228,6 @@
         "custom-image-colorize": {
           "description": "Zastosuj odcień do obrazu niestandardowego za pomocą ustawienia widżetu Kolor Ikony",
           "label": "Zabarw obraz niestandardowy"
-        },
-        "detached-panel": {
-          "description": "Otwórz szufladę jako pływający panel zamiast łączyć ją z paskiem",
-          "label": "Odłączony panel"
         },
         "device": {
           "description": "Urządzenie do monitorowania lub sterowania",

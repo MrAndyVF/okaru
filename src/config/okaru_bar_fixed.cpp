@@ -31,56 +31,6 @@ namespace okaru::bar {
         "font_weight",
     };
 
-    void fixLook(BarConfig& bar) {
-      bar.name = "default";
-      bar.position = "top";
-      bar.enabled = true;
-      bar.layer = "top";
-      bar.thickness = 25;
-      bar.border = colorSpecFromRole(ColorRole::OutlineVariant);
-      bar.borderWidth = 0.0F;
-      bar.radius = bar.radiusTopLeft = bar.radiusTopRight = bar.radiusBottomLeft = bar.radiusBottomRight = 0;
-      bar.concaveEdgeCorners = true;
-      bar.marginEnds = 0;
-      bar.marginEdge = 0;
-      bar.marginOppositeEdge = 0;
-      bar.padding = 4;
-      bar.widgetSpacing = 6;
-      bar.shadow = true;
-      bar.contactShadow = false;
-      bar.capsuleThickness = 0.76F;
-      bar.scale = 0.8F;
-      bar.fontScale = 1.0F;
-      bar.fontWeight = 500;
-      bar.fontFamily.reset();
-      bar.widgetCapsuleDefault = true;
-      bar.widgetCapsuleFill = colorSpecFromRole(ColorRole::SurfaceContainerHighest);
-      bar.widgetCapsuleForeground.reset();
-      bar.widgetColor.reset();
-      bar.widgetIconColor.reset();
-      bar.widgetCapsulePadding = 6.0F;
-      bar.widgetCapsuleRadius = 0.0;
-      bar.widgetCapsuleOpacity = 0.0F;
-      bar.widgetCapsuleBorderSpecified = true;
-      bar.widgetCapsuleBorder = colorSpecFromRole(ColorRole::OutlineVariant);
-      bar.widgetCapsuleBorderWidth = 0.0F;
-      bar.hoverHighlight = true;
-      bar.monitorOverrides.clear();
-
-      // Grupos: se conservan miembros y acordeón; el aspecto es el de las cápsulas de la barra.
-      for (auto& group : bar.widgetCapsuleGroups) {
-        group.fill = bar.widgetCapsuleFill;
-        group.borderSpecified = true;
-        group.border = bar.widgetCapsuleBorder;
-        group.borderWidth = 0.0F;
-        group.foreground.reset();
-        group.padding = 6.0F;
-        group.radius = 0.0F;
-        group.opacity = 0.0F;
-        group.widgetSpacing = 10;
-      }
-    }
-
     void workspacesFirst(BarConfig& bar) {
       const auto drop = [](std::vector<std::string>& list) { std::erase(list, std::string(kWorkspaces)); };
       drop(bar.startWidgets);
@@ -107,7 +57,8 @@ namespace okaru::bar {
     const auto it = std::ranges::find(config.bars, std::string("default"), &BarConfig::name);
     BarConfig bar = it != config.bars.end() ? *it : config.bars.front();
     config.bars.clear();
-    fixLook(bar);
+    // El aspecto no se lee de la config: los valores por defecto de BarConfig son los de OKARU.
+    bar.name = "default";
     workspacesFirst(bar);
     config.bars.push_back(std::move(bar));
 

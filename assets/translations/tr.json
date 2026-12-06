@@ -1048,11 +1048,6 @@
       "custom-schedule-times": "Özel bir planın çalışabilmesi için SS:DD formatında hem gün doğumu hem de gün batımı saatine ihtiyacı vardır.",
       "export-config": "Yapılandırma dışa aktarımı kaydedilemedi.",
       "export-wallpaper-palette": "Duvar kağıdı paleti, özel palet olarak kaydedilemedi.",
-      "monitor-override": {
-        "create": "Monitör geçersiz kılma kuralı oluşturulamadı.",
-        "delete": "Monitör geçersiz kılma kuralı silinemedi.",
-        "rename": "Monitör geçersiz kılma kuralı yeniden adlandırılamadı."
-      },
       "reset-page": "Bazı ayarlar sıfırlanamadı.",
       "support-report": "Destek raporu kaydedilemedi.",
       "sync-greeter": "Görünüm, OKARU Karşılama Ekranı ile senkronize edilemedi.",
@@ -1318,10 +1313,6 @@
         "top-right": "Üst Sağ"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Bitişik",
-          "floating": "Yüzen"
-        },
         "panel-transparency": {
           "glass": "Cam",
           "soft": "Yumuşak",
@@ -1396,14 +1387,6 @@
       "panels": {
         "layer": {
           "label": "Katman"
-        },
-        "open-near-click": {
-          "description": "Çubuk bileşenine tıklayarak açıldığında panelin nerede konumlandırılacağı",
-          "label": "Çubuk Boyunca"
-        },
-        "placement": {
-          "description": "Paneli çubuğa iliştirin ya da çubuğun kenarında yüzen halde bırakın",
-          "label": "Yerleşim"
         },
         "position": {
           "description": "Panel yüzer haldeyken ekrandaki konumu",
@@ -2166,29 +2149,13 @@
           "description": "Her bir başlat ve pano listesi elemanına yuvarlak bir arka plan çiz",
           "label": "Liste Öğesi Arka Planı"
         },
-        "open-near-click-control-center": {
-          "description": "Çubuk bileşenine tıklayarak açıldığında kontrol merkezinin nerede konumlandırılacağı",
-          "label": "Çubuk Boyunca"
-        },
         "open-near-click-launcher": {
           "description": "Çubuk bileşenine tıklayarak açıldığında başlatın nerede konumlandırılacağı",
           "label": "Çubuk Boyunca"
         },
-        "panel-anchor-bar": {
-          "description": "Panellerin açıldığında tutunacağı çubuk; paneli açan aracı, kısayolu veya rıhtımı takip etmesi için boş bırakın",
-          "label": "Çapalanan Çubuk"
-        },
-        "placement-control-center": {
-          "description": "Kontrol Merkezinin çubuğa mı tutunacağını, yoksa ekranda seçilen konumda mı yer alacağını seçin",
-          "label": "Yerleşim"
-        },
         "placement-launcher": {
           "description": "Başlatın çubuğa mı tutunacağını, yoksa ekranda seçilen konumda mı yer alacağını seçin",
           "label": "Yerleşim"
-        },
-        "position-control-center": {
-          "description": "Kontrol Merkezinin nerede açılacağı; Çubuğu Takip Et, çubuğa yakın olmasını sağlar",
-          "label": "Konum"
         },
         "position-launcher": {
           "description": "Başlatın nerede açılacağı; Çubuğu Takip Et, çubuğa yakın olmasını sağlar",
@@ -3119,10 +3086,6 @@
         "custom-image-colorize": {
           "description": "Özel resmi, bileşenin İkon Rengi ayarıyla renklendir",
           "label": "Özel Resmi Renklendir"
-        },
-        "detached-panel": {
-          "description": "Çekmeceyi çubuk kenarına sabitlemek yerine yüzen bir panel olarak aç",
-          "label": "Ayrık Panel"
         },
         "device": {
           "description": "İzlenecek veya kontrol edilecek cihaz",

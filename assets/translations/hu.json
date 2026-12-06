@@ -1023,11 +1023,6 @@
       "custom-schedule-times": "Egy egyéni ütemtervhez mind a napkelte, mind a napnyugta idejére szükség van ÓÓ:PP formátumban.",
       "export-config": "Nem sikerült menteni a konfigurációexportálást.",
       "export-wallpaper-palette": "Nem sikerült elmenteni a háttérkép-palettát egyedi palettaként.",
-      "monitor-override": {
-        "create": "Nem sikerült létrehozni a monitor felülbírálást.",
-        "delete": "Nem sikerült törölni a monitor-felülbírálást.",
-        "rename": "Nem sikerült átnevezni a monitor-felülbírálást."
-      },
       "reset-page": "Nem sikerült visszaállítani néhány beállítást.",
       "support-report": "Nem sikerült menteni a támogatási jelentést.",
       "sync-greeter": "Nem sikerült szinkronizálni a megjelenést a OKARU Greeterrel.",
@@ -1284,10 +1279,6 @@
         "top-right": "Jobb felül"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Rögzített",
-          "floating": "Lebegő"
-        },
         "panel-transparency": {
           "glass": "Üveg",
           "soft": "Lágy",
@@ -1357,14 +1348,6 @@
     "plugins": {
       "browse-store": "Bővítmények böngészése",
       "panels": {
-        "open-near-click": {
-          "description": "A panelt az azt megnyitó sáv-widget közelében, egyéb esetben pedig középen helyezze el.",
-          "label": "Sáv mentén"
-        },
-        "placement": {
-          "description": "Rögzítse a panelt a sávhoz, vagy hagyja szabadon lebegni a sáv szélének közelében",
-          "label": "Elhelyezés"
-        },
         "position": {
           "description": "A képernyő helyzete lebegő panel esetén",
           "label": "Pozíció"
@@ -2075,29 +2058,13 @@
           "description": "Rajzoljon egy lekerekített hátteret minden indítóelem és vágólap-listaelem mögé",
           "label": "Listaelem háttér"
         },
-        "open-near-click-control-center": {
-          "description": "A vezérlőközpontot az azt megnyitó sáv-widget közelében, egyéb esetben pedig középen helyezze el.",
-          "label": "Sáv mentén"
-        },
         "open-near-click-launcher": {
           "description": "A indító panelt az azt megnyitó sáv-widget közelében, egyéb esetben pedig középen helyezze el.",
           "label": "Sáv mentén"
         },
-        "panel-anchor-bar": {
-          "description": "Melyik sávhoz kapcsolódnak a panelek, ha parancsikonnal vagy a dokkból nyitják meg őket. Ha üresen hagyod, akkor azt a widgetet követik, amelyik megnyitotta őket.",
-          "label": "Sáv rögzítése"
-        },
-        "placement-control-center": {
-          "description": "Válaszd ki, hogy a Vezérlőközpont a sávhoz legyen rögzítve, vagy a képernyőn egy kiválasztott pozícióban lebegjen",
-          "label": "Elhelyezés"
-        },
         "placement-launcher": {
           "description": "Válaszd ki, hogy az Indító a sávhoz legyen rögzítve, vagy a képernyőn egy kiválasztott pozícióban lebegjen",
           "label": "Elhelyezés"
-        },
-        "position-control-center": {
-          "description": "Ha a Vezérlőközpont a képernyőn szabadon lebeg, a \"Sáv követése\" a sáv közelében tartja",
-          "label": "Pozíció"
         },
         "position-launcher": {
           "description": "Ha az Indító a képernyőn szabadon lebeg, a \"Sáv követése\" a sáv közelében tartja",
@@ -2935,10 +2902,6 @@
         "custom-image-colorize": {
           "description": "Az egyéni kép színének beállítása a widget „Ikon színe” beállításával",
           "label": "Egyéni kép színezése"
-        },
-        "detached-panel": {
-          "description": "A fiókot lebegő panelként nyissa meg, saját háttérrel, a sávval való összevonás helyett",
-          "label": "Leválasztott panel"
         },
         "device": {
           "description": "Felügyelendő vagy vezérelendő eszköz",

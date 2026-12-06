@@ -1211,11 +1211,6 @@
       "custom-schedule-times": "自定义时间表必须同时设置日出和日落时间，且格式为 HH:MM。",
       "export-config": "配置导出保存失败。",
       "export-wallpaper-palette": "无法将壁纸配色方案保存为自定义配色方案。",
-      "monitor-override": {
-        "create": "无法创建屏幕设置。",
-        "delete": "无法删除屏幕设置。",
-        "rename": "无法重命名屏幕设置。"
-      },
       "reset-page": "部分设置重置失败。",
       "support-report": "诊断报告保存失败。",
       "sync-greeter": "无法将外观同步至 OKARU Greeter。",
@@ -1539,10 +1534,6 @@
           "bottom": "底部",
           "top": "顶部"
         },
-        "panel-placement": {
-          "attached": "吸附",
-          "floating": "悬浮"
-        },
         "panel-transparency": {
           "glass": "毛玻璃",
           "soft": "柔和",
@@ -1642,14 +1633,6 @@
         "layer": {
           "description": "面板处于浮动模式时使用的 layer-shell 层级",
           "label": "层级"
-        },
-        "open-near-click": {
-          "description": "通过点击状态栏小组件打开时，将面板显示在小组件旁，而非固定的“屏幕位置”",
-          "label": "在被点击的小组件旁打开"
-        },
-        "placement": {
-          "description": "将面板附着于状态栏，或在状态栏边缘附近浮动",
-          "label": "显示模式"
         },
         "position": {
           "description": "悬浮模式：面板在屏幕上的显示位置，选择“跟随状态栏”可使其保持在状态栏附近；吸附模式：沿状态栏边缘的位置，使其与状态栏对应一端对齐",
@@ -2539,29 +2522,13 @@
           "description": "为每个启动器和剪贴板列表项绘制圆角背景",
           "label": "列表项背景"
         },
-        "open-near-click-control-center": {
-          "description": "通过点击状态栏小组件打开时，将控制中心显示在小组件旁，而非固定的“屏幕位置”",
-          "label": "在被点击的小组件旁打开"
-        },
         "open-near-click-launcher": {
           "description": "通过点击状态栏小组件打开时，将启动器显示在小组件旁，而非固定的“屏幕位置”",
           "label": "在被点击的小组件旁打开"
         },
-        "panel-anchor-bar": {
-          "description": "面板打开时依附的状态栏；留空时跟随打开面板的小组件、快捷项或 Dock",
-          "label": "锚定状态栏"
-        },
-        "placement-control-center": {
-          "description": "选择控制中心是附着于状态栏，还是在指定屏幕位置浮动",
-          "label": "显示模式"
-        },
         "placement-launcher": {
           "description": "选择启动器是附着于状态栏，还是在指定屏幕位置浮动",
           "label": "显示模式"
-        },
-        "position-control-center": {
-          "description": "悬浮模式：控制中心在屏幕上的显示位置，选择“跟随状态栏”可使其保持在状态栏附近；吸附模式：沿状态栏边缘的位置，使其与状态栏对应一端对齐",
-          "label": "屏幕位置"
         },
         "position-launcher": {
           "description": "悬浮模式：启动器在屏幕上的显示位置，选择“跟随状态栏”可使其保持在状态栏附近；吸附模式：沿状态栏边缘的位置，使其与状态栏对应一端对齐",
@@ -4105,10 +4072,6 @@
         "custom-label": {
           "description": "显示在图标或自定义图片旁的文本；关闭“显示图标”时仍会显示",
           "label": "自定义标签"
-        },
-        "detached-panel": {
-          "description": "将抽屉作为悬浮面板打开，而不是吸附在状态栏边缘",
-          "label": "独立面板"
         },
         "device": {
           "description": "监视或控制的设备",

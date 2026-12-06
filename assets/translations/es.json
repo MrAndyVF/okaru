@@ -1606,11 +1606,6 @@
       "custom-schedule-times": "Una programación personalizada requiere tanto la hora de salida del sol como la de puesta del sol en formato HH:MM.",
       "export-config": "No se pudo guardar la exportación de configuración.",
       "export-wallpaper-palette": "No se pudo guardar la paleta del fondo de pantalla como paleta personalizada.",
-      "monitor-override": {
-        "create": "No se pudo crear la anulación de monitor.",
-        "delete": "No se pudo eliminar la anulación de monitor.",
-        "rename": "No se pudo renombrar la anulación de monitor."
-      },
       "reset-page": "No se pudieron restablecer algunas configuraciones.",
       "support-report": "No se pudo guardar el informe de soporte.",
       "sync-greeter": "No se pudo sincronizar la apariencia con OKARU Greeter.",
@@ -2801,10 +2796,6 @@
         "top-right": "Superior derecha"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Anclado",
-          "floating": "Flotante"
-        },
         "panel-transparency": {
           "glass": "Cristal",
           "soft": "Suave",
@@ -2900,14 +2891,6 @@
         "layer": {
           "description": "Capa de tipo «layer-shell» utilizada cuando el panel está flotando",
           "label": "Capa"
-        },
-        "open-near-click": {
-          "description": "Posición del panel al abrirlo haciendo clic en el widget de la barra",
-          "label": "A lo largo de la barra"
-        },
-        "placement": {
-          "description": "Anclar el panel a la barra o flotarlo cerca del borde de la barra",
-          "label": "Ubicación"
         },
         "position": {
           "description": "Posición en pantalla cuando el panel está flotando",
@@ -3646,22 +3629,6 @@
         "list-item-background": {
           "description": "Dibujar un fondo redondeado detras de cada lanzador y elemento del portapapeles",
           "label": "Fondo para elementos de la lista"
-        },
-        "open-near-click-control-center": {
-          "description": "Posición del Centro de control al abrirlo haciendo clic en el widget de la barra",
-          "label": "A lo largo de la barra"
-        },
-        "panel-anchor-bar": {
-          "description": "Los paneles de la barra se acoplan al elemento que los abrió; deje el campo vacío para seguir al widget, acceso directo o dock que los abrió",
-          "label": "Anclaje de la barra"
-        },
-        "placement-control-center": {
-          "description": "Elige si el Centro de control se ancla a la barra o flota en una posición de pantalla elegida",
-          "label": "Ubicación"
-        },
-        "position-control-center": {
-          "description": "Dónde flota el Centro de control en la pantalla; Seguir barra lo mantiene cerca de la barra",
-          "label": "Posición"
         },
         "shadow": {
           "description": "Proyectar la sombra global de superficie desde las superficies de los paneles"
@@ -5238,10 +5205,6 @@
         "custom-label": {
           "description": "Texto personalizado que se muestra junto al glifo o la imagen personalizada; permanece visible cuando la opción \"Mostrar glifo\" está desactivada",
           "label": "Etiqueta personalizada"
-        },
-        "detached-panel": {
-          "description": "Abrir bandeja desplegable como un panel flotante con fondo propio en lugar de fusionarse con la barra",
-          "label": "Panel desanclado"
         },
         "device": {
           "description": "Dispositivo a monitorizar o controlar",

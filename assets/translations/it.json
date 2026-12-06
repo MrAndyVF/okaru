@@ -1197,11 +1197,6 @@
       "custom-schedule-times": "Una pianificazione personalizzata richiede sia l'ora dell'alba che quella del tramonto nel formato HH:MM.",
       "export-config": "Salvataggio esportazione configurazione non riuscito.",
       "export-wallpaper-palette": "Impossibile salvare la palette dello sfondo come palette personalizzata.",
-      "monitor-override": {
-        "create": "Impossibile creare l'override del monitor.",
-        "delete": "Impossibile eliminare l'override del monitor.",
-        "rename": "Impossibile rinominare l'override del monitor."
-      },
       "reset-page": "Ripristino di alcune impostazioni non riuscito.",
       "support-report": "Salvataggio report di supporto non riuscito.",
       "sync-greeter": "Impossibile sincronizzare l'aspetto con OKARU Greeter.",
@@ -1519,10 +1514,6 @@
           "bottom": "Basso",
           "top": "Alto"
         },
-        "panel-placement": {
-          "attached": "Attaccato",
-          "floating": "Flottante"
-        },
         "panel-transparency": {
           "glass": "Vetro",
           "soft": "Morbida",
@@ -1622,14 +1613,6 @@
         "layer": {
           "description": "Layer-shell utilizzata quando il pannello è flottante",
           "label": "Layer"
-        },
-        "open-near-click": {
-          "description": "Dove si posiziona il pannello quando viene aperto cliccando sul widget della barra",
-          "label": "Lungo la barra"
-        },
-        "placement": {
-          "description": "Attacca il pannello alla barra o posizionalo vicino al bordo della barra",
-          "label": "Posizione"
         },
         "position": {
           "description": "Posizione dello schermo quando il pannello è mobile",
@@ -2511,29 +2494,13 @@
           "description": "Disegna uno sfondo arrotondato dietro ogni elemento dell'elenco di avvio e appunti",
           "label": "Sfondo elenco item"
         },
-        "open-near-click-control-center": {
-          "description": "Dove si posiziona il Centro di Controllo quando viene aperto facendo clic sul widget della barra",
-          "label": "Lungo la barra"
-        },
         "open-near-click-launcher": {
           "description": "Dove viene posizionato il launcher quando viene aperto facendo clic sul widget della barra",
           "label": "Lungo la barra"
         },
-        "panel-anchor-bar": {
-          "description": "I pannelli della barra si attaccano quando vengono aperti; lascia vuoto per seguire il widget, il collegamento o il dock che li ha aperti",
-          "label": "Barra di ancoraggio"
-        },
-        "placement-control-center": {
-          "description": "Scegli se il Centro di controllo si attacca alla barra o fluttua in una posizione scelta",
-          "label": "Posizionamento"
-        },
         "placement-launcher": {
           "description": "Scegli se il launcher si attacca alla barra o fluttua in una posizione scelta",
           "label": "Posizionamento"
-        },
-        "position-control-center": {
-          "description": "Dove il centro di controllo appare sullo schermo; Segui la barra lo mantiene vicino ad essa",
-          "label": "Posizione"
         },
         "position-launcher": {
           "description": "Dove il launcher appare sullo schermo; Segui la barra lo mantiene vicino ad essa",
@@ -4064,10 +4031,6 @@
         "custom-label": {
           "description": "Testo personalizzato visualizzato accanto al glifo o immagine personalizzata; rimane visibile anche quando l'opzione \"Mostra glifo\" è disabilitata.",
           "label": "Etichetta personalizzata"
-        },
-        "detached-panel": {
-          "description": "Apri il cassetto come un pannello mobile invece di ancorarlo al bordo della barra",
-          "label": "Pannello separato"
         },
         "device": {
           "description": "Dispositivo da monitorare o controllare",

@@ -81,20 +81,6 @@ namespace {
           bar.reserveSpace, bar.layer, bar.thickness, bar.marginEnds, bar.marginEdge, bar.shadow
       );
 
-      item.push_back('\x1e');
-      for (const auto& override : bar.monitorOverrides) {
-        item += override.match;
-        item.push_back('\x1F');
-        appendOptionalStackPart(item, override.enabled);
-        appendOptionalStackPart(item, override.autoHide);
-        appendOptionalStackPart(item, override.reserveSpace);
-        appendOptionalStackPart(item, override.layer);
-        appendOptionalStackPart(item, override.thickness);
-        appendOptionalStackPart(item, override.marginEnds);
-        appendOptionalStackPart(item, override.marginEdge);
-        appendOptionalStackPart(item, override.shadow);
-        item.push_back('\x1e');
-      }
 
       signature.push_back(std::move(item));
     }

@@ -1194,11 +1194,6 @@
       "custom-schedule-times": "Một lịch trình tùy chỉnh cần thời gian bình minh và hoàng hôn ở dạng HH:MM.",
       "export-config": "Lưu xuất cấu hình thất bại.",
       "export-wallpaper-palette": "Không thể lưu bảng màu hình nền thành bảng màu tùy chỉnh.",
-      "monitor-override": {
-        "create": "Không thể tạo ghi đè màn hình.",
-        "delete": "Không thể xóa ghi đè màn hình.",
-        "rename": "Không thể đổi tên ghi đè màn hình."
-      },
       "reset-page": "Không thể đặt lại một số cài đặt.",
       "support-report": "Không thể lưu báo cáo hỗ trợ.",
       "sync-greeter": "Không thể đồng bộ giao diện với OKARU Greeter.",
@@ -1509,10 +1504,6 @@
           "bottom": "Dưới cùng",
           "top": "Trên cùng"
         },
-        "panel-placement": {
-          "attached": "Gắn vào",
-          "floating": "Nổi"
-        },
         "panel-transparency": {
           "glass": "Kính",
           "soft": "Dịu",
@@ -1612,14 +1603,6 @@
         "layer": {
           "description": "Lớp layer-shell được sử dụng khi bảng ở trạng thái nổi",
           "label": "Lớp"
-        },
-        "open-near-click": {
-          "description": "Mở bảng điều khiển gần widget trên thanh đã kích hoạt nó",
-          "label": "Mở tại nơi click"
-        },
-        "placement": {
-          "description": "Gắn bảng điều khiển vào thanh hoặc hiển thị nổi gần mép thanh",
-          "label": "Vị trí đặt"
         },
         "position": {
           "description": "Vị trí trên màn hình khi bảng điều khiển ở chế độ nổi",
@@ -2312,27 +2295,12 @@
           "description": "Đưa các ứng dụng được sử dụng thường xuyên lên đầu danh sách và hiển thị bộ lọc \"Dùng gần đây\"",
           "label": "Sắp xếp theo mức độ sử dụng"
         },
-        "open-near-click-control-center": {
-          "description": "Khi được gắn vào thanh hoặc hiển thị nổi với vị trí tự động, Trung tâm điều khiển sẽ được đặt gần widget trên thanh đã mở nó",
-          "label": "Mở gần điểm nhấp"
-        },
         "open-near-click-launcher": {
           "description": "Khi được gắn vào thanh hoặc hiển thị nổi với vị trí tự động, trình khởi chạy sẽ được đặt gần widget trên thanh đã mở nó.",
           "label": "Mở gần vị trí nhấp"
         },
-        "panel-anchor-bar": {
-          "description": "Các bảng thanh sẽ gắn vào vị trí kích hoạt khi được mở; hãy để trống để chúng đi theo widget, lối tắt hoặc thanh dock đã mở chúng."
-        },
-        "placement-control-center": {
-          "description": "Chọn xem Control Center gắn vào thanh, nổi gần đó, hay mở ở giữa",
-          "label": "Vị trí"
-        },
         "placement-launcher": {
           "description": "Chọn xem trình khởi chạy gắn vào Bar, nổi gần đó, hay mở ở giữa màn hình",
-          "label": "Vị trí"
-        },
-        "position-control-center": {
-          "description": "Vị trí nổi của Trung tâm điều khiển trên màn hình; Chế độ Theo thanh sẽ đặt nó gần thanh",
           "label": "Vị trí"
         },
         "position-launcher": {
@@ -3122,10 +3090,6 @@
         "custom-image-colorize": {
           "description": "Tô màu hình ảnh tùy chỉnh bằng cài đặt Màu của widget",
           "label": "Tô màu ảnh tùy chỉnh"
-        },
-        "detached-panel": {
-          "description": "Mở bảng điều khiển dưới dạng bảng nổi với nền riêng thay vì hòa vào thanh.",
-          "label": "Bảng điều khiển tách rời"
         },
         "device": {
           "description": "Thiết bị để giám sát hoặc điều khiển",

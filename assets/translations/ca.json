@@ -1028,11 +1028,6 @@
       "custom-schedule-times": "Un horari personalitzat necessita una hora de sortida i de posta de sol en format HH:MM.",
       "export-config": "No s'ha pogut desar l'exportació de la configuració.",
       "export-wallpaper-palette": "No s'ha pogut desar la paleta del fons de pantalla com a paleta personalitzada.",
-      "monitor-override": {
-        "create": "No s'ha pogut crear la sobrescriptura de monitor.",
-        "delete": "No s'ha pogut eliminar la sobrescriptura de monitor.",
-        "rename": "No s'ha pogut canviar el nom de la sobrescriptura de monitor."
-      },
       "reset-page": "No s'han pogut restablir alguns paràmetres.",
       "support-report": "No s'ha pogut desar l'informe d'assistència.",
       "sync-greeter": "No s'ha pogut sincronitzar l'aparença amb el OKARU Greeter.",
@@ -1292,10 +1287,6 @@
         "top-right": "Superior dreta"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Adjunt",
-          "floating": "Flotant"
-        },
         "panel-transparency": {
           "glass": "Vidre",
           "soft": "Suau",
@@ -1365,14 +1356,6 @@
     "plugins": {
       "browse-store": "Explora els connectors",
       "panels": {
-        "open-near-click": {
-          "description": "On se situa el panell quan s'obre en clicar el giny de la barra",
-          "label": "Al llarg de la barra"
-        },
-        "placement": {
-          "description": "Ancora el panell a la barra o fes-lo flotar prop del seu extrem",
-          "label": "Ubicació"
-        },
         "position": {
           "description": "Posició a la pantalla quan el panell flota",
           "label": "Posició"
@@ -2136,29 +2119,13 @@
           "description": "Dibuixa un fons arrodonit darrere de cada element de llista del llançador i del porta-retalls",
           "label": "Fons de l'element de llista"
         },
-        "open-near-click-control-center": {
-          "description": "On se situa el Centre de control quan s'obre en clicar el giny de la barra",
-          "label": "Al llarg de la barra"
-        },
         "open-near-click-launcher": {
           "description": "On se situa el llançador quan s'obre en clicar el giny de la barra",
           "label": "Al llarg de la barra"
         },
-        "panel-anchor-bar": {
-          "description": "Barra a la qual s'ancoren els panells en obrir-se; deixa-ho buit per seguir el giny, drecera o dock que els ha obert",
-          "label": "Barra d'ancoratge"
-        },
-        "placement-control-center": {
-          "description": "Tria si el Centre de control s'ancora a la barra o flota en una posició escollida de la pantalla",
-          "label": "Ubicació"
-        },
         "placement-launcher": {
           "description": "Tria si el llançador s'ancora a la barra o flota en una posició escollida de la pantalla",
           "label": "Ubicació"
-        },
-        "position-control-center": {
-          "description": "On flota el Centre de control a la pantalla; «Segueix la barra» el manté a prop de la barra",
-          "label": "Posició"
         },
         "position-launcher": {
           "description": "On flota el llançador a la pantalla; «Segueix la barra» el manté a prop de la barra",
@@ -3069,10 +3036,6 @@
         "custom-image-colorize": {
           "description": "Tinta la imatge personalitzada amb el color d'icona del widget",
           "label": "Acoloreix la imatge personalitzada"
-        },
-        "detached-panel": {
-          "description": "Obre el calaix com a panell flotant en lloc d'ancorar-lo a la vora de la barra",
-          "label": "Panell desacoblat"
         },
         "device": {
           "description": "Dispositiu a monitoritzar o controlar",

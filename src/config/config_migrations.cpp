@@ -1050,14 +1050,79 @@ namespace okaru::config {
     }
 
     // OKARU: opciones que ya son parte fija del diseño (la ✕ de cerrar siempre está, el menú de sesión
-    // siempre es un grid) o que ningún código leía: sobran.
+    // siempre es un grid, los paneles tienen un lugar fijo, la barra es una sola arriba con aspecto fijo)
+    // o que ningún código leía: sobran.
+    constexpr std::array<std::string_view, 11> kRedundantPanelKeys = {
+        "clipboard_placement",       "clipboard_position",
+        "control_center_placement",  "control_center_position",
+        "polkit_placement",          "polkit_position",
+        "session_placement",         "session_position",
+        "open_near_click_clipboard", "open_near_click_control_center",
+        "open_near_click_session",
+    };
+    constexpr std::array<std::string_view, 36> kRedundantBarKeys = {
+        "panel_overlap",
+        "position",
+        "enabled",
+        "layer",
+        "thickness",
+        "border",
+        "border_width",
+        "radius",
+        "radius_top_left",
+        "radius_top_right",
+        "radius_bottom_left",
+        "radius_bottom_right",
+        "concave_edge_corners",
+        "margin_ends",
+        "margin_edge",
+        "margin_opposite_edge",
+        "padding",
+        "widget_spacing",
+        "shadow",
+        "contact_shadow",
+        "capsule_thickness",
+        "scale",
+        "font_scale",
+        "font_weight",
+        "font_family",
+        "capsule",
+        "capsule_fill",
+        "capsule_foreground",
+        "color",
+        "icon_color",
+        "capsule_padding",
+        "capsule_radius",
+        "capsule_opacity",
+        "capsule_border",
+        "capsule_border_width",
+        "hover_highlight",
+    };
+    constexpr std::array<std::string_view, 8> kRedundantCapsuleGroupKeys = {
+        "fill", "border", "border_width", "foreground", "padding", "radius", "opacity", "widget_spacing",
+    };
+
     void migrateRedundantOptionsSidecar(toml::table& root, schema::Diagnostics& /*diag*/) {
       if (auto* shell = root["shell"].as_table(); shell != nullptr) {
         shell->erase("show_close_buttons");
         shell->erase("settings_show_advanced");
+        shell->erase("corner_radius_scale");
+        shell->erase("panel_anchor_bar");
       }
       if (auto* session = root["shell"]["session"].as_table(); session != nullptr) {
         session->erase("grid");
+      }
+      if (auto* panel = root["shell"]["panel"].as_table(); panel != nullptr) {
+        for (const auto key : kRedundantPanelKeys) {
+          panel->erase(key);
+        }
+      }
+      if (auto* widgets = root["widget"].as_table(); widgets != nullptr) {
+        for (auto& [name, node] : *widgets) {
+          if (auto* widget = node.as_table(); widget != nullptr) {
+            widget->erase("detached_panel");
+          }
+        }
       }
       if (auto* bars = root["bar"].as_table(); bars != nullptr) {
         for (auto& [name, node] : *bars) {
@@ -1065,11 +1130,16 @@ namespace okaru::config {
           if (bar == nullptr) {
             continue;
           }
-          bar->erase("panel_overlap");
-          if (auto* monitors = (*bar)["monitor"].as_table(); monitors != nullptr) {
-            for (auto& [monitorName, monitorNode] : *monitors) {
-              if (auto* monitor = monitorNode.as_table(); monitor != nullptr) {
-                monitor->erase("panel_overlap");
+          bar->erase("monitor");
+          for (const auto key : kRedundantBarKeys) {
+            bar->erase(key);
+          }
+          if (auto* groups = (*bar)["capsule_group"].as_array(); groups != nullptr) {
+            for (auto& item : *groups) {
+              if (auto* group = item.as_table(); group != nullptr) {
+                for (const auto key : kRedundantCapsuleGroupKeys) {
+                  group->erase(key);
+                }
               }
             }
           }
@@ -1445,7 +1515,7 @@ namespace okaru::config {
         {
             .toVersion = kOkaruRedundantOptionsMigrationVersion,
             .summary = "drop options fixed by design or never read (show_close_buttons, session grid, "
-                       "settings_show_advanced, bar panel_overlap)",
+                       "settings_show_advanced, panel placement, corner radius, bar look and per-monitor bars)",
             .apply = migrateRedundantOptionsSidecar,
         },
     };

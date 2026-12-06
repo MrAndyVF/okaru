@@ -858,11 +858,6 @@
       }
     },
     "plugins": {
-      "panels": {
-        "placement": {
-          "label": "Placering"
-        }
-      },
       "plugins": {
         "delete-confirm-title": "Ta bort \"{name}\"?",
         "update-available": "uppdatering tillgänglig"
@@ -892,9 +887,6 @@
         }
       },
       "panels": {
-        "placement-control-center": {
-          "label": "Placering"
-        },
         "placement-launcher": {
           "label": "Placering"
         }

@@ -905,11 +905,6 @@
       "batch-write": "Některá nastavení se nepodařilo uložit.",
       "export-config": "Nepodařilo se uložit export konfigurace.",
       "export-wallpaper-palette": "Nepodařilo se uložit paletu tapety jako vlastní paletu.",
-      "monitor-override": {
-        "create": "Nepodařilo se vytvořit přepsání monitoru.",
-        "delete": "Nepodařilo se smazat přepsání monitoru.",
-        "rename": "Nepodařilo se přejmenovat přepsání monitoru."
-      },
       "reset-page": "Nepodařilo se resetovat některá nastavení.",
       "support-report": "Nepodařilo se uložit podpůrnou zprávu.",
       "sync-greeter": "Nepodařilo se synchronizovat vzhled s OKARU Greeter.",
@@ -1140,10 +1135,6 @@
         "top-right": "Nahoře vpravo"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Připojeno",
-          "floating": "Plovoucí"
-        },
         "panel-transparency": {
           "glass": "Sklo",
           "soft": "Jemné",
@@ -1213,14 +1204,6 @@
     "plugins": {
       "browse-store": "Procházet pluginy",
       "panels": {
-        "open-near-click": {
-          "description": "Otevřít panel poblíž widgetu lišty, který jej přepnul",
-          "label": "Otevřít u kliknutí"
-        },
-        "placement": {
-          "description": "Připojit panel k liště nebo jej vznášet poblíž jejího okraje",
-          "label": "Umístění"
-        },
         "position": {
           "description": "Pozice na obrazovce, když panel plovoucí",
           "label": "Pozice"
@@ -1797,25 +1780,13 @@
           "description": "Posunout často používané aplikace nahoru a zobrazit filtr kategorie Nedávno použité",
           "label": "Řadit podle používání"
         },
-        "open-near-click-control-center": {
-          "description": "Umístit panel Ovládacího centra poblíž kliknutí na liště místo vystředění podél lišty",
-          "label": "Otevřít u kliknutí"
-        },
         "open-near-click-launcher": {
           "description": "Umístit panel spouštěče poblíž kliknutí na liště místo vystředění podél lišty",
           "label": "Otevřít u kliknutí"
         },
-        "placement-control-center": {
-          "description": "Vybrat, zda se Ovládací centrum připojí k liště nebo bude plovoucí na zvolené pozici obrazovky",
-          "label": "Umístění"
-        },
         "placement-launcher": {
           "description": "Vybrat, zda se spouštěč připojí k liště nebo bude plovoucí na zvolené pozici obrazovky",
           "label": "Umístění"
-        },
-        "position-control-center": {
-          "description": "Kde se Ovládací centrum na obrazovce vznáší; Sledovat lištu ho udrží poblíž lišty",
-          "label": "Pozice"
         },
         "position-launcher": {
           "description": "Kde se spouštěč na obrazovce vznáší; Sledovat lištu ho udrží poblíž lišty",
@@ -2528,10 +2499,6 @@
         "custom-image-colorize": {
           "description": "Obarvit vlastní obrázek podle nastavení barvy ikony widgetu",
           "label": "Obarvit vlastní obrázek"
-        },
-        "detached-panel": {
-          "description": "Otevřít zásuvku jako plovoucí panel s vlastním pozadím místo sloučení s lištou",
-          "label": "Oddělený panel"
         },
         "device": {
           "description": "Zařízení ke sledování nebo ovládání",

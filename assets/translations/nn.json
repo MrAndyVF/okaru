@@ -1051,11 +1051,6 @@
       "custom-schedule-times": "Sjølvvalt oppsett krev både solrennings- og solegladtid i HH:MM-format",
       "export-config": "Utførsla av tilmåtinga gjekk gale.",
       "export-wallpaper-palette": "Kunne ikkje lagra paletten frå bakgrunnabiletet som sjølvvald palett.",
-      "monitor-override": {
-        "create": "Kunne ikkje skapa skjermoverstyring.",
-        "delete": "Kunne ikkje sletta skjermoverstyring.",
-        "rename": "Kunne ikkje gjeva skjermoverstyring eit nytt namn."
-      },
       "reset-page": "Kunne ikkje nullstille sume innstillingar.",
       "support-report": "Kunne ikkje lagra støtterapport.",
       "sync-greeter": "Kunne ikkje synkronisera utsjånad med OKARUhelsaren.",
@@ -1313,10 +1308,6 @@
         "top-right": "Topp høgre"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Bunden",
-          "floating": "Svivande"
-        },
         "panel-transparency": {
           "glass": "Glas",
           "soft": "Mjuk",
@@ -1386,14 +1377,6 @@
     "plugins": {
       "browse-store": "Leita i Utvidingar",
       "panels": {
-        "open-near-click": {
-          "description": "Der fjøla er når du opnar henne med eit trykk på stongnøytelen",
-          "label": "Langs med stonga"
-        },
-        "placement": {
-          "description": "Bind fjøla til stonga eller flyt henne nær stongranda",
-          "label": "Stadsetjing"
-        },
         "position": {
           "description": "Stad på skjermen når fjøla flyt",
           "label": "Stad"
@@ -2149,28 +2132,12 @@
           "description": "Teikna ein avrunda bakgrunn bak kvar veljar- og tavlelisteoppslag",
           "label": "Bakgrunn fo listeoppslag"
         },
-        "open-near-click-control-center": {
-          "description": "Der Styreromsfjøla er når du opnar henne med eit trykk på stongnøytelen",
-          "label": "Langs med stonga"
-        },
         "open-near-click-launcher": {
           "description": "Der veljarfjøla er når du opnar henne med eit trykk på stongnøytelen",
           "label": "Langs med stonga"
         },
-        "panel-anchor-bar": {
-          "description": "Stongfjøler bind seg til dette når dei er opna; haldt dette tomt for å fylgja nøytelen, snarvegen eller festepunktet som opna dei",
-          "label": "Ankra stong"
-        },
-        "placement-control-center": {
-          "description": "Vel om Styreromet er bunden til stonga eller flyter i ein stad du vel",
-          "label": "Stad"
-        },
         "placement-launcher": {
           "description": "Vel om programveljaren er bunden til stongaeller flyter i ein stad du vel",
-          "label": "Stad"
-        },
-        "position-control-center": {
-          "description": "Der Styreromet flyt på skjermen; Fylg stonga held det nært stonga",
           "label": "Stad"
         },
         "position-launcher": {
@@ -3081,10 +3048,6 @@
         "custom-image-colorize": {
           "description": "Leta det sjølvvalde biletet lett med innstillinga \"Merkelet\"",
           "label": "Leta sjølvvalt bilete"
-        },
-        "detached-panel": {
-          "description": "Opna ilåtet som ei flytande fjøl heller enn å binda det til stongranda",
-          "label": "Fri fjøl"
         },
         "device": {
           "description": "Eining å vakta eller styra",

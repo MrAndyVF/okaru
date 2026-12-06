@@ -74,13 +74,10 @@ int main() {
   expectKnown({"keybinds", "validate"});
   expectKnown({"control_center", "cards"});
   expectKnown({"hooks", "wallpaper_changed"});
-  // Bar: base field, container levels, and a resolved monitor-override field.
-  expectKnown({"bar", "default", "thickness"});
-  expectKnown({"bar", "default", "concave_edge_corners"});
-  expectKnown({"bar", "default", "position"});
+  // Bar: user fields and the container level. The look and the per-monitor tables are fixed.
+  expectKnown({"bar", "default", "auto_hide"});
+  expectKnown({"bar", "default", "start"});
   expectKnown({"bar", "default"});
-  expectKnown({"bar", "default", "monitor", "DP-1", "thickness"});
-  expectKnown({"bar", "default", "monitor", "DP-1", "concave_edge_corners"});
 
   // Typos and bogus paths must NOT resolve.
   expectUnknown({"shell", "ui_scl"});                            // leaf typo
@@ -93,8 +90,10 @@ int main() {
   expectUnknown({"desktop_widgets", "enabeld"});
   expectUnknown({"desktop_widgets", "grid", "cell_szie"});
   expectUnknown({"desktop_widgets", "widget", "clock1", "bogus"});
-  expectUnknown({"bar", "default", "thicknesss"});
-  expectUnknown({"bar", "default", "monitor", "DP-1", "bogus"});
+  expectUnknown({"bar", "default", "auto_hidee"});
+  expectUnknown({"bar", "default", "thickness"});
+  expectUnknown({"bar", "default", "position"});
+  expectUnknown({"bar", "default", "monitor", "DP-1", "auto_hide"});
   expectUnknown({});
 
   if (g_failures == 0) {

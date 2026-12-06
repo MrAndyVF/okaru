@@ -877,11 +877,6 @@
       "batch-write": "Sommige instellingen konden niet worden opgeslagen.",
       "export-config": "Opslaan van geëxporteerde configuratie mislukt.",
       "export-wallpaper-palette": "Kon het achtergrondpalet niet opslaan als een aangepast palet.",
-      "monitor-override": {
-        "create": "Kon monitoroverschrijving niet aanmaken.",
-        "delete": "Kon monitoroverschrijving niet verwijderen.",
-        "rename": "Kon monitoroverschrijving niet hernoemen."
-      },
       "reset-page": "Herstellen van sommige instellingen mislukt.",
       "support-report": "Opslaan van ondersteuningsrapport mislukt.",
       "sync-greeter": "Kon uiterlijk niet synchroniseren met OKARU Greeter.",
@@ -1083,10 +1078,6 @@
         "top-right": "Rechts boven"
       },
       "shell": {
-        "panel-placement": {
-          "attached": "Vastgemaakt",
-          "floating": "Zwevend"
-        },
         "panel-transparency": {
           "glass": "Glas",
           "soft": "Zacht",
@@ -1646,17 +1637,9 @@
         "launcher-sort-by-usage": {
           "label": "Sorteer op Gebruik"
         },
-        "open-near-click-control-center": {
-          "description": "Positioneer het controlecentrumpaneel dicht bij de klik op de balk in plaats van het langs de balk te centreren",
-          "label": "Openen nabij klik"
-        },
         "open-near-click-launcher": {
           "description": "Positioneer het launcherpaneel dicht bij de klik op de balk in plaats van het langs de balk te centreren",
           "label": "Openen nabij klik"
-        },
-        "placement-control-center": {
-          "description": "Kies of het controlecentrum zich vastmaakt aan de balk, er dichtbij zweeft of gecentreerd opent",
-          "label": "Plaatsing"
         },
         "placement-launcher": {
           "description": "Kies of Launcher zich vastmaakt aan de balk, er dichtbij zweeft of gecentreerd opent",
@@ -2309,10 +2292,6 @@
         "custom-image-colorize": {
           "description": "Kleur de aangepaste afbeelding in met de kleurinstelling van het widget-icoon",
           "label": "Aangepaste afbeelding inkleuren"
-        },
-        "detached-panel": {
-          "description": "Open de lade als een zwevend paneel met een eigen achtergrond in plaats van samen te voegen met de balk",
-          "label": "Losgekoppeld paneel"
         },
         "device": {
           "description": "Te controleren of te beheren apparaat",

@@ -1215,11 +1215,6 @@
       "custom-schedule-times": "Un program personalizat necesită atât ora de răsărit, cât și cea de apus, în format HH:MM.",
       "export-config": "Salvarea exportului configurației a eșuat.",
       "export-wallpaper-palette": "Nu s-a putut salva paleta fundalului ca paletă personalizată.",
-      "monitor-override": {
-        "create": "Nu s-a putut crea suprascrierea monitorului.",
-        "delete": "Nu s-a putut șterge suprascrierea monitorului.",
-        "rename": "Nu s-a putut redenumi suprascrierea monitorului."
-      },
       "reset-page": "Resetarea unor setări a eșuat.",
       "support-report": "Salvarea raportului de asistență a eșuat.",
       "sync-greeter": "Nu s-a putut sincroniza aspectul cu OKARU Greeter.",
@@ -1543,10 +1538,6 @@
           "bottom": "Jos",
           "top": "Sus"
         },
-        "panel-placement": {
-          "attached": "Atașat",
-          "floating": "Flotant"
-        },
         "panel-transparency": {
           "glass": "Sticlă",
           "soft": "Fin",
@@ -1646,14 +1637,6 @@
         "layer": {
           "description": "Stratul layer-shell folosit când panoul este flotant",
           "label": "Strat"
-        },
-        "open-near-click": {
-          "description": "Când este deschis prin clic pe widgetul său din bară, deschide panoul lângă widget în loc de poziția sa",
-          "label": "Deschide lângă widgetul apăsat"
-        },
-        "placement": {
-          "description": "Atașează panoul la bară sau plutește-l lângă marginea barei",
-          "label": "Plasare"
         },
         "position": {
           "description": "Flotant: unde se află panoul pe ecran; Urmează bara îl menține lângă bară. Atașat: o poziție de-a lungul marginii barei îl aliniază la acel capăt al barei",
@@ -2547,29 +2530,13 @@
           "description": "Desenează un fundal rotunjit în spatele fiecărui element din listele lansatorului și clipboardului",
           "label": "Fundalul elementelor din listă"
         },
-        "open-near-click-control-center": {
-          "description": "Când este deschis prin clic pe widgetul său din bară, deschide centrul de control lângă widget în loc de poziția sa",
-          "label": "Deschide lângă widgetul apăsat"
-        },
         "open-near-click-launcher": {
           "description": "Când este deschis prin clic pe widgetul său din bară, deschide lansatorul lângă widget în loc de poziția sa",
           "label": "Deschide lângă widgetul apăsat"
         },
-        "panel-anchor-bar": {
-          "description": "Bara de care se atașează panourile când sunt deschise; lasă gol pentru a urma widgetul, comanda rapidă sau dock-ul care le-a deschis",
-          "label": "Bară de ancorare"
-        },
-        "placement-control-center": {
-          "description": "Alege dacă centrul de control se atașează la bară sau plutește la o poziție aleasă pe ecran",
-          "label": "Plasare"
-        },
         "placement-launcher": {
           "description": "Alege dacă lansatorul se atașează la bară sau plutește la o poziție aleasă pe ecran",
           "label": "Plasare"
-        },
-        "position-control-center": {
-          "description": "Flotant: unde se află centrul de control pe ecran; Urmează bara îl menține lângă bară. Atașat: o poziție de-a lungul marginii barei îl aliniază la acel capăt al barei",
-          "label": "Poziție"
         },
         "position-launcher": {
           "description": "Flotant: unde se află lansatorul pe ecran; Urmează bara îl menține lângă bară. Atașat: o poziție de-a lungul marginii barei îl aliniază la acel capăt al barei",
@@ -4125,10 +4092,6 @@
         "custom-label": {
           "description": "Text personalizat afișat lângă pictogramă sau lângă imaginea personalizată; rămâne vizibil când Arată pictograma este dezactivat",
           "label": "Etichetă personalizată"
-        },
-        "detached-panel": {
-          "description": "Deschide sertarul ca panou flotant în loc să îl ancoreze la marginea barei",
-          "label": "Panou detașat"
         },
         "device": {
           "description": "Dispozitivul de monitorizat sau controlat",

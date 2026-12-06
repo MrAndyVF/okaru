@@ -6,8 +6,8 @@
 //   - read inverse: readInto(writeTable(x)) == x for every section: the schema's
 //                    read and write are mutual inverses (catches a field whose read
 //                    key != write key, or a lossy codec).
-//   - bar golden: config_export::serialize(probe)["bar"] stays byte-identical to a captured
-//                    reference (locks the resolve-and-flatten monitor-override emit).
+//   - bar golden: config_export::serialize(probe)["bar"] stays identical to a captured
+//                    reference.
 //   - clamp goldens: pin parse-time range behavior.
 
 #include "config/config_export.h"
@@ -189,34 +189,18 @@ location = "https://example.invalid/bad"
     }
   }
 
-  // A fully-specified bar with a fully-specified monitor override. Every override
-  // optional is set so the resolve-and-flatten write round-trips back into the
-  // same override on read (a partial override would come back fully resolved).
+  // A bar with every user-settable field changed from its default (OKARU: lanes and
+  // experience only; the look is fixed and not part of the schema).
   BarConfig makeProbeBar() {
     BarConfig bar;
     bar.name = "default";
-    bar.position = "bottom";
-    bar.enabled = false;
     bar.autoHide = true;
     bar.autoHideDelayMs = 300000;
     bar.smartAutoHide = false;
     bar.showOnWorkspaceSwitch = true;
     bar.reserveSpace = false;
-    bar.layer = "overlay";
-    bar.thickness = 44;
     bar.backgroundOpacity = 0.85F;
     bar.compositorBlur = false;
-    bar.border = colorSpecFromConfigString("#123456");
-    bar.borderWidth = 2.0F;
-    bar.radius = 18;
-    bar.radiusTopLeft = 4;
-    bar.radiusTopRight = 6;
-    bar.radiusBottomLeft = 8;
-    bar.radiusBottomRight = 10;
-    bar.concaveEdgeCorners = true;
-    bar.marginEnds = 100;
-    bar.marginEdge = 5;
-    bar.marginOppositeEdge = 12;
     bar.actions = {{"middle", "none"}, {"right", "media toggle"}};
     bar.deadZone.actions = {
         {"left", "exec notify-send bar-left"},
@@ -228,113 +212,16 @@ location = "https://example.invalid/bad"
         {"forward", "media next"},
     };
     bar.deadZone.clickThrough = true;
-    bar.padding = 12;
-    bar.widgetSpacing = 8;
-    bar.shadow = false;
-    bar.contactShadow = true;
-    bar.capsuleThickness = 0.5F;
-    bar.scale = 2.0F;
-    bar.fontScale = 1.5F;
-    bar.fontWeight = 600;
-    bar.fontFamily = "Inter";
     bar.startWidgets = {"launcher"};
     bar.centerWidgets = {"clock", "weather"};
     bar.endWidgets = {"battery"};
-    bar.widgetCapsuleDefault = true;
-    bar.widgetCapsuleFill = colorSpecFromConfigString("#abcdef");
-    bar.widgetCapsuleForeground = colorSpecFromConfigString("#fedcba");
-    bar.widgetColor = colorSpecFromConfigString("#0a0b0c");
-    bar.widgetIconColor = colorSpecFromConfigString("#0c0b0a");
-    bar.widgetCapsulePadding = 16.0F;
-    bar.widgetCapsuleRadius = 12.0;
-    bar.widgetCapsuleOpacity = 0.9F;
-    bar.widgetCapsuleBorderSpecified = true;
-    bar.widgetCapsuleBorder = colorSpecFromConfigString("#111213");
-    bar.widgetCapsuleBorderWidth = 2.5F;
-    bar.hoverHighlight = false;
     bar.showTooltip = false;
     BarCapsuleGroupStyle group;
     group.id = "grp1";
     group.members = {"clock", "weather"};
-    group.fill = colorSpecFromConfigString("#222324");
-    group.borderSpecified = true;
-    group.border = colorSpecFromConfigString("#333435");
-    group.borderWidth = 3.0F;
-    group.foreground = colorSpecFromConfigString("#444546");
-    group.padding = 20.0F;
-    group.radius = 14.0F;
-    group.opacity = 0.8F;
     group.accordion = true;
     group.accordionDirection = BarAccordionDirection::Start;
-    group.widgetSpacing = 10;
     bar.widgetCapsuleGroups = {group};
-
-    BarMonitorOverride ovr;
-    ovr.match = "DP-1";
-    ovr.position = "top";
-    ovr.enabled = true;
-    ovr.autoHide = false;
-    ovr.autoHideDelayMs = 5000;
-    ovr.smartAutoHide = false;
-    ovr.showOnWorkspaceSwitch = true;
-    ovr.reserveSpace = true;
-    ovr.layer = "top";
-    ovr.thickness = 50;
-    ovr.backgroundOpacity = 0.7F;
-    ovr.compositorBlur = true;
-    ovr.border = colorSpecFromConfigString("#a1a2a3");
-    ovr.borderWidth = 3.0F;
-    ovr.radius = 22;
-    ovr.radiusTopLeft = 1;
-    ovr.radiusTopRight = 2;
-    ovr.radiusBottomLeft = 3;
-    ovr.radiusBottomRight = 4;
-    ovr.concaveEdgeCorners = false;
-    ovr.marginEnds = 70;
-    ovr.marginEdge = 9;
-    ovr.marginOppositeEdge = 4;
-    ovr.deadZone.actions = std::unordered_map<std::string, std::string>{
-        {"left", "exec notify-send bar-left"},
-        {"right", "exec notify-send bar-right"},
-    };
-    ovr.deadZone.clickThrough = false;
-    ovr.padding = 11;
-    ovr.widgetSpacing = 7;
-    ovr.shadow = true;
-    ovr.contactShadow = false;
-    ovr.capsuleThickness = 0.25F;
-    ovr.scale = 1.5F;
-    ovr.fontScale = 1.5F;
-    ovr.fontFamily = "Fira Sans";
-    ovr.startWidgets = std::vector<std::string>{"tray"};
-    ovr.centerWidgets = std::vector<std::string>{"media"};
-    ovr.endWidgets = std::vector<std::string>{"volume"};
-    ovr.widgetCapsuleDefault = false;
-    ovr.widgetCapsuleFill = colorSpecFromConfigString("#b1b2b3");
-    ovr.widgetCapsuleBorderSpecified = true;
-    ovr.widgetCapsuleBorder = colorSpecFromConfigString("#c1c2c3");
-    ovr.widgetCapsuleForeground = colorSpecFromConfigString("#d1d2d3");
-    ovr.widgetColor = colorSpecFromConfigString("#e1e2e3");
-    ovr.widgetIconColor = colorSpecFromConfigString("#e3e2e1");
-    ovr.hoverHighlight = true;
-    ovr.showTooltip = true;
-    BarCapsuleGroupStyle ogroup;
-    ogroup.id = "ogrp";
-    ogroup.members = {"volume"};
-    ogroup.fill = colorSpecFromConfigString("#f1f2f3");
-    ogroup.borderSpecified = true;
-    ogroup.border = colorSpecFromConfigString("#0f0e0d");
-    ogroup.borderWidth = 1.5F;
-    ogroup.foreground = colorSpecFromConfigString("#0c0b0a");
-    ogroup.padding = 18.0F;
-    ogroup.radius = 9.0F;
-    ogroup.opacity = 0.6F;
-    ovr.widgetCapsuleGroups = std::vector<BarCapsuleGroupStyle>{ogroup};
-    ovr.widgetCapsulePadding = 24.0;
-    ovr.widgetCapsuleBorderWidth = 4.0F;
-    ovr.widgetCapsuleRadius = 30.0;
-    ovr.widgetCapsuleOpacity = 0.5;
-    bar.monitorOverrides = {ovr};
     return bar;
   }
 
@@ -669,16 +556,6 @@ location = "https://example.invalid/bad"
         fail("osd.scale clamp: expected 0.5");
       }
     }
-    // Bar font_scale uses the same lower bound exposed by the Settings slider.
-    {
-      auto t = toml::parse("font_scale = 0.1");
-      BarConfig b{};
-      Diagnostics d;
-      readInto(t, b, barFieldsSchema(), "bar", d);
-      if (b.fontScale != *kBarFontScaleRange.min) {
-        fail("bar.font_scale clamp: expected 0.2");
-      }
-    }
     // Lockscreen transitions own their duration range and retain an empty effect
     // pool as the explicit way to disable animation.
     {
@@ -759,28 +636,6 @@ location = "https://example.invalid/bad"
       if (n.width != static_cast<std::int32_t>(*kNotificationWidthRange.max)) {
         fail("notification.width clamp: expected 500");
       }
-    }
-  }
-
-  void checkMonitorOverrideChangeSet() {
-    Config before;
-    BarConfig bar;
-    bar.name = "default";
-    BarMonitorOverride monitor;
-    monitor.match = "DP-1";
-    bar.monitorOverrides.push_back(monitor);
-    before.bars.push_back(bar);
-
-    Config fontScaleChanged = before;
-    fontScaleChanged.bars.front().monitorOverrides.front().fontScale = 1.5F;
-    if (!computeConfigChangeSet(before, fontScaleChanged).bars) {
-      fail("monitor font_scale override did not mark bars changed");
-    }
-
-    Config blurChanged = before;
-    blurChanged.bars.front().monitorOverrides.front().compositorBlur = false;
-    if (!computeConfigChangeSet(before, blurChanged).bars) {
-      fail("monitor compositor_blur override did not mark bars changed");
     }
   }
 
@@ -1130,50 +985,15 @@ int main() {
 [default]
 auto_hide = true
 auto_hide_delay_ms = 300000
-background_opacity = 0.85000002384185791
-border = "#123456"
-border_width = 2.0
-capsule = true
-capsule_border = "#111213"
-capsule_border_width = 2.5
-capsule_fill = "#ABCDEF"
-capsule_foreground = "#FEDCBA"
-capsule_opacity = 0.89999997615814209
-capsule_padding = 16.0
-capsule_radius = 12.0
-capsule_thickness = 0.5
+background_opacity = 0.8500000238418579
 center = [ "clock", "weather" ]
-color = "#0A0B0C"
 compositor_blur = false
-concave_edge_corners = true
-contact_shadow = true
-enabled = false
 end = [ "battery" ]
-font_family = "Inter"
-font_scale = 1.5
-font_weight = 600
-hover_highlight = false
-icon_color = "#0C0B0A"
-layer = "overlay"
-margin_edge = 5
-margin_ends = 100
-margin_opposite_edge = 12
-padding = 12
-position = "bottom"
-radius = 18
-radius_bottom_left = 8
-radius_bottom_right = 10
-radius_top_left = 4
-radius_top_right = 6
 reserve_space = false
-scale = 2.0
-shadow = false
 show_on_workspace_switch = true
 show_tooltip = false
 smart_auto_hide = false
 start = [ "launcher" ]
-thickness = 44
-widget_spacing = 8
 
     [default.actions]
     middle = "none"
@@ -1191,94 +1011,12 @@ widget_spacing = 8
         scroll_down = "exec notify-send bar-scroll-down"
         scroll_up = "exec notify-send bar-scroll-up"
 
-    [default.monitor.DP-1]
-    auto_hide = false
-    auto_hide_delay_ms = 5000
-    background_opacity = 0.69999998807907104
-    border = "#A1A2A3"
-    border_width = 3.0
-    capsule = false
-    capsule_border = "#C1C2C3"
-    capsule_border_width = 4.0
-    capsule_fill = "#B1B2B3"
-    capsule_foreground = "#D1D2D3"
-    capsule_opacity = 0.5
-    capsule_padding = 24.0
-    capsule_radius = 30.0
-    capsule_thickness = 0.25
-    center = [ "media" ]
-    color = "#E1E2E3"
-    compositor_blur = true
-    concave_edge_corners = false
-    contact_shadow = false
-    enabled = true
-    end = [ "volume" ]
-    font_family = "Fira Sans"
-    font_scale = 1.5
-    font_weight = 600
-    hover_highlight = true
-    icon_color = "#E3E2E1"
-    layer = "top"
-    margin_edge = 9
-    margin_ends = 70
-    margin_opposite_edge = 4
-    match = "DP-1"
-    padding = 11
-    position = "top"
-    radius = 22
-    radius_bottom_left = 3
-    radius_bottom_right = 4
-    radius_top_left = 1
-    radius_top_right = 2
-    reserve_space = true
-    scale = 1.5
-    shadow = true
-    show_on_workspace_switch = true
-    show_tooltip = true
-    smart_auto_hide = false
-    start = [ "tray" ]
-    thickness = 50
-    widget_spacing = 7
-
-        [default.monitor.DP-1.actions]
-        middle = "none"
-        right = "media toggle"
-
-        [default.monitor.DP-1.dead_zone]
-        click_through = false
-
-            [default.monitor.DP-1.dead_zone.actions]
-            left = "exec notify-send bar-left"
-            right = "exec notify-send bar-right"
-
-        [[default.monitor.DP-1.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border = "#0F0E0D"
-        border_width = 1.5
-        enabled = true
-        fill = "#F1F2F3"
-        foreground = "#0C0B0A"
-        id = "ogrp"
-        members = [ "volume" ]
-        opacity = 0.60000002384185791
-        padding = 18.0
-        radius = 9.0
-
     [[default.capsule_group]]
     accordion = true
     accordion_direction = "start"
-    border = "#333435"
-    border_width = 3.0
     enabled = true
-    fill = "#222324"
-    foreground = "#444546"
     id = "grp1"
-    members = [ "clock", "weather" ]
-    opacity = 0.80000001192092896
-    padding = 20.0
-    radius = 14.0
-    widget_spacing = 10)";
+    members = [ "clock", "weather" ])";
 
   const Config probe = makeProbe();
   const toml::table serialized = config_export::serialize(probe);
@@ -1316,22 +1054,9 @@ widget_spacing = 8
     BarConfig rt;
     rt.name = "default";
     Diagnostics diag;
-    if (auto v = (*barTbl)["position"].value<std::string>()) {
-      rt.position = *v;
-    }
     readInto(*barTbl, rt, barFieldsSchema(), "bar.default", diag);
-    if (const auto* monMap = (*barTbl)["monitor"].as_table()) {
-      for (const auto& [monName, monNode] : *monMap) {
-        if (const auto* monTbl = monNode.as_table()) {
-          BarMonitorOverride ovr;
-          ovr.match = std::string(monName.str());
-          readInto(*monTbl, ovr, barMonitorOverrideSchema(), "bar.default.monitor", diag);
-          rt.monitorOverrides.push_back(std::move(ovr));
-        }
-      }
-    }
     if (!(rt == probe.bars[0])) {
-      fail("bar: read inverse did not reconstruct the original bar (incl. monitor override)");
+      fail("bar: read inverse did not reconstruct the original bar");
     }
   }
 
@@ -1383,7 +1108,6 @@ widget_spacing = 8
   checkStorageKeySourceValidation();
   checkPanelFloatingLayerValidation();
   checkClamps();
-  checkMonitorOverrideChangeSet();
   checkPluginAutoUpdateMode();
   checkAutoUpdateScopeSelection();
   checkDuplicatePluginSourceRejection();
