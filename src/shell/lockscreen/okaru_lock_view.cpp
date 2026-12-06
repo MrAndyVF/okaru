@@ -227,7 +227,8 @@ namespace lockscreen {
     const float logoWidth = std::round(logoHeight * kLogoAspect);
     syncLogo(renderer, static_cast<int>(logoHeight));
     const float logoY = std::round(height * 0.47F - logoHeight);
-    m_logo->setPosition(std::round((width - logoWidth) * 0.5F), logoY);
+    // Centrado óptico: la sombra de OKARU carga el lado derecho; se corre un 2 % del ancho a la izquierda.
+    m_logo->setPosition(std::round((width - logoWidth) * 0.5F - logoWidth * 0.02F), logoY);
     m_logo->setSize(logoWidth, logoHeight);
 
     // Usuario.
