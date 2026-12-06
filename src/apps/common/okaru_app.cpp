@@ -147,7 +147,6 @@ namespace okaru::apps {
 
   void OkaruApp::applyConfig() {
     const auto& shell = m_config.config().shell;
-    Style::setCornerRadiusScale(shell.cornerRadiusScale);
     Style::setButtonBordersEnabled(shell.buttonBorders);
     Style::setInputBordersEnabled(shell.inputBorders);
     Style::setCardBordersEnabled(shell.cardBorders);

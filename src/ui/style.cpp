@@ -4,7 +4,7 @@
 
 namespace {
 
-  float g_cornerRadiusScale = 1.0F;
+  float g_cornerRadiusScale = 0.0F; // OKARU: esquinas rectas en todo el sistema
   bool g_buttonBordersEnabled = true;
   bool g_inputBordersEnabled = true;
   bool g_popupBordersEnabled = true;

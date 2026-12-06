@@ -35,7 +35,6 @@ public:
   [[nodiscard]] float preferredHeight() const override;
   [[nodiscard]] bool hasDecoration() const override { return true; }
   [[nodiscard]] LayerShellKeyboard keyboardMode() const override { return LayerShellKeyboard::Exclusive; }
-  [[nodiscard]] PanelPlacement panelPlacement() const noexcept override;
 
 private:
   // OKARU: como dux-shell, una acción se confirma manteniendo presionado su botón (o su tecla) kHoldMs;

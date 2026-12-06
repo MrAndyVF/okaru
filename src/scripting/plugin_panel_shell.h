@@ -20,23 +20,20 @@ namespace scripting {
   inline constexpr std::array<std::string_view, 2> kPanelLayers = {"top", "overlay"};
 
   struct PluginPanelShellConfig {
-    PanelPlacement placement = PanelPlacement::Floating;
     std::string position = "auto";
-    bool openNearClick = false;
     std::string layer = "top";
   };
 
   [[nodiscard]] std::string panelShellSettingKey(std::string_view entryId, std::string_view suffix);
 
-  // Seeds standard placement, position, open-near-click, and layer settings on
-  // a [[panel]] entry when the plugin manifest does not declare them explicitly.
+  // Seeds the standard position (persistent panels) and layer settings on a [[panel]]
+  // entry when the plugin manifest does not declare them explicitly.
   void injectStandardPanelShellSettings(PluginEntry& entry);
 
   [[nodiscard]] PluginPanelShellConfig resolvePluginPanelShellConfig(
       const PluginEntry& entry, const std::unordered_map<std::string, WidgetSettingValue>& settings
   );
 
-  [[nodiscard]] PanelPlacement panelPlacementFromString(std::string_view value, PanelPlacement fallback) noexcept;
   [[nodiscard]] bool isValidPanelPosition(std::string_view value) noexcept;
   [[nodiscard]] bool isValidPanelKeyboardFocus(std::string_view value) noexcept;
   [[nodiscard]] bool isValidPanelLayer(std::string_view value) noexcept;

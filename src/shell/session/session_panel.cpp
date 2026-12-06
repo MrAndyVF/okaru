@@ -78,10 +78,6 @@ std::vector<SessionPanelActionConfig> SessionPanel::effectiveActions() const {
   return out;
 }
 
-PanelPlacement SessionPanel::panelPlacement() const noexcept {
-  return m_config != nullptr ? m_config->config().shell.panel.sessionPlacement : PanelPlacement::Attached;
-}
-
 float SessionPanel::preferredWidth() const {
   const std::size_t n = visibleColumnCount();
   const float gap = Style::spaceMd;

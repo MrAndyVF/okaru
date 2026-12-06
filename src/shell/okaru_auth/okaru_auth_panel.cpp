@@ -19,11 +19,6 @@ using okaru::auth::AuthRequest;
 OkaruAuthPanel::OkaruAuthPanel(ConfigService* config, okaru::auth::AuthPromptService* service)
     : m_config(config), m_service(service) {}
 
-PanelPlacement OkaruAuthPanel::panelPlacement() const noexcept {
-  // Misma ubicación que el diálogo de polkit: los dos piden permisos de administrador.
-  return m_config != nullptr ? m_config->config().shell.panel.polkitPlacement : PanelPlacement::Floating;
-}
-
 float OkaruAuthPanel::measureContentHeight(Renderer& renderer, float contentWidth) {
   if (m_rootLayout == nullptr) {
     return 0.0F;

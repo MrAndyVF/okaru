@@ -1482,18 +1482,7 @@ namespace okaru::config::schema {
                 tbl.insert_or_assign("floating_layer", in.floatingLayer);
               }
           ),
-          enumField(&ShellConfig::PanelConfig::clipboardPlacement, "clipboard_placement", kPanelPlacements),
-          enumField(&ShellConfig::PanelConfig::controlCenterPlacement, "control_center_placement", kPanelPlacements),
-          enumField(&ShellConfig::PanelConfig::sessionPlacement, "session_placement", kPanelPlacements),
-          enumField(&ShellConfig::PanelConfig::polkitPlacement, "polkit_placement", kPanelPlacements),
-          field(&ShellConfig::PanelConfig::clipboardPosition, "clipboard_position"),
-          field(&ShellConfig::PanelConfig::controlCenterPosition, "control_center_position"),
-          field(&ShellConfig::PanelConfig::sessionPosition, "session_position"),
-          field(&ShellConfig::PanelConfig::polkitPosition, "polkit_position"),
           field(&ShellConfig::PanelConfig::floatingOffset, "floating_offset", Range<std::int64_t>{0, 100}),
-          field(&ShellConfig::PanelConfig::openNearClickControlCenter, "open_near_click_control_center"),
-          field(&ShellConfig::PanelConfig::openNearClickClipboard, "open_near_click_clipboard"),
-          field(&ShellConfig::PanelConfig::openNearClickSession, "open_near_click_session"),
       };
       return s;
     }
@@ -1718,7 +1707,6 @@ namespace okaru::config::schema {
 
   const Schema<ShellConfig>& shellSchema() {
     static const Schema<ShellConfig> s = {
-        field(&ShellConfig::cornerRadiusScale, "corner_radius_scale", kCornerRadiusScaleRange),
         field(&ShellConfig::buttonBorders, "button_borders"),
         field(&ShellConfig::inputBorders, "input_borders"),
         field(&ShellConfig::popupBorders, "popup_borders"),
@@ -1745,7 +1733,6 @@ namespace okaru::config::schema {
         field(&ShellConfig::timeFormat, "time_format"),
         field(&ShellConfig::dateFormat, "date_format"),
         field(&ShellConfig::offlineMode, "offline_mode"),
-        stringIfNonEmptyField(&ShellConfig::panelAnchorBar, "panel_anchor_bar"),
         field(&ShellConfig::externalIpEnabled, "external_ip_enabled"),
         field(&ShellConfig::setupWizardEnabled, "setup_wizard_enabled"),
         field(&ShellConfig::niriOverviewTypeToLaunchEnabled, "niri_overview_type_to_launch_enabled"),

@@ -90,14 +90,8 @@ public:
   // each update/layout pass. Lets content that arrives or changes after the
   // scene build request keyboard focus (e.g. a plugin input with focus = true).
   [[nodiscard]] virtual InputArea* takePendingFocusArea() { return nullptr; }
-  // Panel placement policy. `Attached` anchors the panel surface to a suitable
-  // bar edge; `Floating` opens detached and uses panelScreenPosition().
-  [[nodiscard]] virtual PanelPlacement panelPlacement() const noexcept { return PanelPlacement::Floating; }
-  // Screen position (one of kPanelPositions): pins a floating panel; aligns an attached
-  // panel when it lies on the bar's edge. Plugin panels override; built-in panels resolve
-  // through shell.panel.*_position in PanelManager.
+  // Screen position (one of kPanelPositions) of a persistent plugin panel.
   [[nodiscard]] virtual std::string panelScreenPosition() const { return "auto"; }
-  [[nodiscard]] virtual bool panelOpenNearClick() const { return false; }
   // For attached panels: which bar edge to attach to when more than one bar exists on
   // the target output. Returned value must outlive the call (use a string literal).
   [[nodiscard]] virtual std::string_view preferredAttachedBarPosition() const noexcept { return "top"; }

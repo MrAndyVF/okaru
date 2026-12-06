@@ -988,17 +988,7 @@ constexpr EnumOption<PanelTransparencyMode> kPanelTransparencyModes[] = {
 panelCardOpacityForTransparencyMode(PanelTransparencyMode mode, float panelBackgroundOpacity) noexcept;
 [[nodiscard]] float detachedPanelBackgroundOpacityForTransparencyMode(PanelTransparencyMode mode) noexcept;
 
-enum class PanelPlacement : std::uint8_t {
-  Attached = 0,
-  Floating = 1,
-};
-
-constexpr EnumOption<PanelPlacement> kPanelPlacements[] = {
-    {PanelPlacement::Attached, "attached", "settings.options.shell.panel-placement.attached"},
-    {PanelPlacement::Floating, "floating", "settings.options.shell.panel-placement.floating"},
-};
-
-// Screen-anchor tokens for a floating panel's `<panel>_position`. "auto" keeps the
+// Screen-anchor tokens for a persistent plugin panel's `<panel>_position`. "auto" keeps the
 // panel bar-relative (the historical floating behavior); "center" reserves the
 // screen center; the rest anchor to a screen edge/corner. Same vocabulary as the
 // OSD/notification `position`.
@@ -1104,23 +1094,7 @@ struct ShellConfig {
     bool shadow = true;                    // cast the global [shell.shadow] from panel surfaces
     bool listItemBackground = false;       // filled rounded background behind launcher/clipboard list items
     std::string floatingLayer = "overlay"; // top | overlay; attached panels follow their bar
-    PanelPlacement clipboardPlacement = PanelPlacement::Floating;
-    PanelPlacement controlCenterPlacement = PanelPlacement::Attached;
-    PanelPlacement sessionPlacement = PanelPlacement::Attached;
-    PanelPlacement polkitPlacement = PanelPlacement::Floating;
-    // Screen position per panel (one of kPanelPositions). Pins a floating panel to that
-    // screen position. An attached panel follows it only when the position lies on its
-    // bar's edge (e.g. bottom_right on a bottom bar aligns to the bar's right end); any
-    // other value keeps it bar-centered. Launcher/clipboard default to "center" (the
-    // historical center-screen behavior for their floating default).
-    std::string clipboardPosition = "center";
-    std::string controlCenterPosition = "auto";
-    std::string sessionPosition = "auto";
-    std::string polkitPosition = "center";
     std::int32_t floatingOffset = 8; // logical px gap between a floating/detached panel and the bar edge
-    bool openNearClickControlCenter = false;
-    bool openNearClickClipboard = false;
-    bool openNearClickSession = false;
 
     bool operator==(const PanelConfig&) const = default;
   };
@@ -1225,7 +1199,6 @@ struct ShellConfig {
     bool operator==(const WindowSwitcherConfig&) const = default;
   };
 
-  float cornerRadiusScale = 1.0F;
   bool buttonBorders = true;
   bool inputBorders = true;
   bool popupBorders = true;
@@ -1242,7 +1215,6 @@ struct ShellConfig {
   bool offlineMode = false;
   /// Bar name panels attach to when opened without a source bar (IPC, shortcuts, dock).
   /// Empty keeps per-source resolution (widget click bar, else first enabled bar).
-  std::string panelAnchorBar;
   /// Resolve and show the connection's external (WAN) IP in the Control Center network tab.
   bool externalIpEnabled = false;
   bool setupWizardEnabled = true;

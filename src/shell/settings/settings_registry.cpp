@@ -307,11 +307,6 @@ namespace settings {
     return nullptr;
   }
 
-  const DockMonitorOverride* findDockMonitorOverride(const DockConfig& dock, std::string_view tableName) {
-    const auto it = std::ranges::find(dock.monitorOverrides, tableName, &DockMonitorOverride::tableName);
-    return it != dock.monitorOverrides.end() ? &*it : nullptr;
-  }
-
   std::vector<std::string> barNames(const Config& cfg) {
     std::vector<std::string> names;
     names.reserve(cfg.bars.size());
@@ -852,23 +847,14 @@ namespace settings {
       entries.push_back(std::move(e));
     }
 
-    // Dock and per-monitor dock pages share the same controls. Override pages display effective values while
-    // writing to their own table, so untouched fields continue to inherit from the global dock.
-    const auto addDockSettings = [&](const DockConfig& dock, std::vector<std::string> root,
-                                     const std::optional<std::string>& monitorTable) {
+    // Dock: un solo apartado (lo "por monitor" es la tarjeta Pantallas).
+    const auto addDockSettings = [&](const DockConfig& dock, std::vector<std::string> root) {
       const auto path = [&root](std::string key) {
         auto result = root;
         result.push_back(std::move(key));
         return result;
       };
-      const auto currentDock = [monitorTable](const Config& current) {
-        if (monitorTable) {
-          if (const auto* override = findDockMonitorOverride(current.dock, *monitorTable)) {
-            return resolveDockMonitorOverride(current.dock, *override);
-          }
-        }
-        return current.dock;
-      };
+      const auto currentDock = [](const Config& current) { return current.dock; };
 
       entries.push_back(makeEntry(
           SettingsSection::Dock, "general", tr("settings.schema.shared.enabled.label"),
@@ -1093,22 +1079,9 @@ namespace settings {
       ));
     };
 
-    addDockSettings(cfg.dock, {"dock"}, std::nullopt);
+    addDockSettings(cfg.dock, {"dock"});
 
     // Panels
-    {
-      SelectSetting anchorBarSelect;
-      for (const auto& name : barNames(cfg)) {
-        anchorBarSelect.options.push_back(SelectOption{name, name});
-      }
-      anchorBarSelect.selectedValue = cfg.shell.panelAnchorBar;
-      anchorBarSelect.allowEmptySelection = true;
-      entries.push_back(makeEntry(
-          SettingsSection::Panels, "general", tr("settings.schema.panels.panel-anchor-bar.label"),
-          tr("settings.schema.panels.panel-anchor-bar.description"), {"shell", "panel_anchor_bar"},
-          std::move(anchorBarSelect), "anchor attach bar panel wallpaper launcher"
-      ));
-    }
     entries.push_back(makeEntry(
         SettingsSection::Panels, "general", tr("settings.schema.panels.floating-layer.label"),
         tr("settings.schema.panels.floating-layer.description"), {"shell", "panel", "floating_layer"},

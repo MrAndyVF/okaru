@@ -58,7 +58,6 @@ public:
   void onIconThemeChanged() override;
   [[nodiscard]] float preferredWidth() const override;
   [[nodiscard]] float preferredHeight() const override;
-  [[nodiscard]] PanelPlacement panelPlacement() const noexcept override { return PanelPlacement::Floating; }
   // Spotlight: la tarjeta sigue al contenido (solo la barra hasta escribir) y crece hacia abajo.
   [[nodiscard]] bool fitsContentHeight() const noexcept override { return spotlight(); }
   [[nodiscard]] bool contentFitGrowsDown() const noexcept override { return spotlight(); }

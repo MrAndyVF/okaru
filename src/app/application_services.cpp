@@ -514,21 +514,12 @@ void Application::initStyleThemeAndWayland() {
     motion.setEnabled(m_configService.config().shell.animation.enabled);
     motion.setEasingOverride(okaru::hypr::shellEasing(m_configService.config().shell.animation.style)); // OKARU
   };
-  auto applyStyleConfig = [this, lastCornerRadiusScale = std::numeric_limits<float>::quiet_NaN()] mutable {
-    const float corner = m_configService.config().shell.cornerRadiusScale;
-    const bool cornerChanged =
-        std::isfinite(lastCornerRadiusScale) && std::abs(corner - lastCornerRadiusScale) > 1.0e-4F;
-    Style::setCornerRadiusScale(corner);
+  auto applyStyleConfig = [this] {
     Style::setButtonBordersEnabled(m_configService.config().shell.buttonBorders);
     Style::setInputBordersEnabled(m_configService.config().shell.inputBorders);
     Style::setPopupBordersEnabled(m_configService.config().shell.popupBorders);
     Style::setPopupShadowsEnabled(m_configService.config().shell.popupShadows);
     Style::setCardBordersEnabled(m_configService.config().shell.cardBorders);
-    lastCornerRadiusScale = corner;
-    if (cornerChanged) {
-      m_notificationToast.requestLayout();
-      m_panelManager.requestLayout();
-    }
   };
   auto applyPasswordMaskStyle = [this] {
     const auto style = m_configService.config().shell.passwordMaskStyle == PasswordMaskStyle::RandomIcons

@@ -1660,14 +1660,6 @@ bool ConfigService::renameBarOverride(std::string_view oldName, std::string_view
   if (!setBarOverrideOrder(m_overridesTable, order)) {
     return false;
   }
-  // shell.panel_anchor_bar names a bar; follow the rename so panels keep opening.
-  if (m_config.shell.panelAnchorBar == oldName) {
-    auto* shellTbl = ensureTable(m_overridesTable, "shell");
-    if (shellTbl == nullptr) {
-      return false;
-    }
-    insertOverrideValue(*shellTbl, "panel_anchor_bar", std::string(newName));
-  }
 
   return renameOverrideTable({"bar", std::string(oldName)}, {"bar", std::string(newName)});
 }
@@ -1682,10 +1674,6 @@ bool ConfigService::deleteBarOverride(std::string_view name) {
     return false;
   }
   std::vector<std::vector<std::string>> clearPaths{{"bar", std::string(name)}};
-  // shell.panel_anchor_bar names a bar; drop it with the bar so panels fall back to per-source resolution.
-  if (m_config.shell.panelAnchorBar == name) {
-    clearPaths.push_back({"shell", "panel_anchor_bar"});
-  }
   bool changed = false;
   return clearOverrides(clearPaths, &changed) && changed;
 }

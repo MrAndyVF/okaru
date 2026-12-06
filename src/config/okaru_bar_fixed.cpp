@@ -130,9 +130,6 @@ namespace okaru::bar {
     workspaces.settings.insert_or_assign("active_pill_size", 1.75);
     workspaces.settings.insert_or_assign("inactive_pill_size", 1.75);
     workspaces.settings.insert_or_assign("capsule_radius", 0.0);
-
-    // Esquinas rectas en toda la shell: no es una opción.
-    config.shell.cornerRadiusScale = 0.0F;
   }
 
 } // namespace okaru::bar

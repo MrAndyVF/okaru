@@ -170,8 +170,7 @@ namespace {
   }
 
   // Resolves the bar a panel should attach to / position relative to.
-  // `shell.panel_anchor_bar` wins when set; otherwise `barName` is the opening
-  // source bar. A named bar that does not exist fails loudly (nullopt).
+  // `barName` is the opening source bar. A named bar that does not exist fails loudly (nullopt).
   // Active bar instances are authoritative because temporary IPC state lives
   // there. Without an active instance, retain the configured bar so a panel can
   // use its floating or center-screen placement.
@@ -185,8 +184,7 @@ namespace {
     }
 
     const auto& bars = configService->config().bars;
-    const std::string_view panelAnchorBar = configService->config().shell.panelAnchorBar;
-    const std::string_view effectiveName = !panelAnchorBar.empty() ? panelAnchorBar : barName;
+    const std::string_view effectiveName = barName;
 
     const WaylandOutput* wlOutput = nullptr;
     if (platform != nullptr && output != nullptr) {
@@ -217,7 +215,7 @@ namespace {
         }
         return resolved;
       }
-      kLog.error("panel: bar \"{}\" not found (source bar or shell.panel_anchor_bar)", effectiveName);
+      kLog.error("panel: bar \"{}\" not found (source bar)", effectiveName);
       return std::nullopt;
     }
 
