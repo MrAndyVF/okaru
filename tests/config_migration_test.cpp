@@ -1139,6 +1139,11 @@ padding = 12.0
 accordion = true
 [bar.default.monitor.dp1]
 panel_overlap = -1
+[plugin_settings."me/plugin"]
+popout_placement = "floating"
+popout_open_near_click = false
+popout_position = "center"
+label_placement = "left"
 )");
     okaru::config::schema::Diagnostics diagnostics;
     const int applied = okaru::config::applyPendingConfigMigrations(sidecar, 28, diagnostics);
@@ -1165,6 +1170,12 @@ panel_overlap = -1
     expect(bar["auto_hide"].value<bool>() == true && bar.contains("start"), "bar experience keys were lost");
     const auto& group = *bar["capsule_group"][0].as_table();
     expect(!group.contains("padding") && group["accordion"].value<bool>() == true, "capsule group look kept");
+    const auto& plugin = *sidecar["plugin_settings"]["me/plugin"].as_table();
+    expect(
+        !plugin.contains("popout_placement") && !plugin.contains("popout_open_near_click"),
+        "plugin panel placement kept"
+    );
+    expect(plugin.contains("popout_position") && plugin.contains("label_placement"), "other plugin settings were lost");
   }
 
   void checkNativeUpdatesMigration() {

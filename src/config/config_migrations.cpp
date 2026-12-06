@@ -12,6 +12,7 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 namespace okaru::config {
   namespace {
@@ -1121,6 +1122,28 @@ namespace okaru::config {
         for (auto& [name, node] : *widgets) {
           if (auto* widget = node.as_table(); widget != nullptr) {
             widget->erase("detached_panel");
+          }
+        }
+      }
+      // Paneles de plugins: <entry>_placement y <entry>_open_near_click. Solo con valores de esas
+      // opciones, para no tocar un ajuste propio de un plugin que termine igual.
+      if (auto* plugins = root["plugin_settings"].as_table(); plugins != nullptr) {
+        for (auto& [pluginId, pluginNode] : *plugins) {
+          auto* settings = pluginNode.as_table();
+          if (settings == nullptr) {
+            continue;
+          }
+          std::vector<std::string> drop;
+          for (const auto& [key, value] : *settings) {
+            const std::string_view k = key.str();
+            const auto placement = value.value<std::string_view>();
+            if ((k.ends_with("_placement") && (placement == "attached" || placement == "floating"))
+                || (k.ends_with("_open_near_click") && value.is_boolean())) {
+              drop.emplace_back(k);
+            }
+          }
+          for (const auto& key : drop) {
+            settings->erase(key);
           }
         }
       }
