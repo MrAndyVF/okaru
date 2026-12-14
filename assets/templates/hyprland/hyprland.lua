@@ -38,6 +38,13 @@ local function apply_theme()
             },
         },
     })
+
+    -- Color de la pantalla al iniciar sesión hasta que la shell pinta el fondo: el tono medio del fondo desenfocado,
+    -- que la shell escribe en hypr/oka/fondo.lua al cambiar de fondo.
+    local ok, fondo = pcall(require, "oka.fondo")
+    if ok and type(fondo) == "table" and fondo.background_color then
+        hl.config({ misc = { background_color = fondo.background_color } })
+    end
 end
 
 return {
