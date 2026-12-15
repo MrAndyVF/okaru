@@ -13,6 +13,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
@@ -135,6 +136,12 @@ private:
   void runQueuedWallpaper(WallpaperInstance& instance);
   void updateRendererState(WallpaperInstance& instance);
   void releaseInstanceTextures(WallpaperInstance& inst);
+  // OKARU: cuadro de paso de la sesión (okaru_session_frame), calculado en otro hilo por ruta.
+  struct SessionFrameJob;
+  void requestSessionFrame(const std::string& path, bool primary);
+  void onSessionFrameReady(const std::shared_ptr<SessionFrameJob>& job);
+  void resumeStartupWaits();
+  void releaseStartupTexture(WallpaperInstance& instance);
 
   WaylandConnection* m_wayland = nullptr;
   ConfigService* m_config = nullptr;
@@ -162,4 +169,10 @@ private:
   // otra o caduque, para que el wallpaper-set siguiente empiece su transición sin esperar.
   std::vector<SharedTextureCache::Lease> m_preloadLeases;
   Timer m_preloadExpiry;
+  // OKARU: trabajos del cuadro de paso por ruta; el primer fondo de cada pantalla espera el suyo hasta
+  // m_startupWait (si tarda más, entra sin él).
+  std::unordered_map<std::string, std::shared_ptr<SessionFrameJob>> m_sessionFrames;
+  std::string m_primaryFramePath;
+  Timer m_startupWait;
+  bool m_startupWaitExpired = false;
 };

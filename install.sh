@@ -326,6 +326,8 @@ package_list() {
   if [[ $COMPOSITOR == niri ]]; then packages+=("${NIRI_PACKAGES[@]}"); else packages+=("${HYPR_PACKAGES[@]}"); fi
   $WANT_PHONE && packages+=("${PHONE_PACKAGES[@]}")
   $WANT_GREETER && packages+=(greetd okaru-greeter accountsservice)
+  # Con Plymouth, sus temas de OKARU: el greeter nace del primer cuadro del tema (sin saltos al arrancar).
+  $WANT_GREETER && pacman -Q plymouth >/dev/null 2>&1 && packages+=(okaru-plymouth)
   printf '%s\n' "${packages[@]}"
 }
 
@@ -566,6 +568,16 @@ greeter() {
   [[ $SWITCH_DM == keep ]] && { t "greetd queda instalado pero sin activar" "greetd is installed but not enabled"; echo; return 0; }
   [[ -n $SWITCH_DM ]] && sudo systemctl disable "$SWITCH_DM"
   sudo systemctl enable greetd.service
+  plymouth_theme
+}
+
+# Tema de Plymouth de OKARU: okaru-bgrt si el firmware muestra su logo (ACPI BGRT), si no el estándar. -R reconstruye
+# el initramfs para que el tema esté desde el primer cuadro.
+plymouth_theme() {
+  pacman -Q okaru-plymouth >/dev/null 2>&1 || return 0
+  local tema=okaru
+  [[ $(cat /sys/firmware/acpi/bgrt/status 2>/dev/null) == 1 ]] && tema=okaru-bgrt
+  sudo plymouth-set-default-theme -R "$tema"
 }
 
 finish() {

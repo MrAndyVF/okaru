@@ -2,6 +2,7 @@
 
 #include "compositors/compositor_detect.h"
 #include "config/config_service.h"
+#include "core/deferred_call.h"
 #include "core/files/directory_scanner.h"
 #include "core/log.h"
 #include "core/process/process.h"
@@ -12,7 +13,9 @@
 #include "render/backend/render_backend.h"
 #include "render/core/render_styles.h"
 #include "render/core/shared_texture_cache.h"
+#include "render/core/texture_manager.h"
 #include "render/render_context.h"
+#include "shell/wallpaper/okaru_session_frame.h"
 #include "shell/wallpaper/wallpaper_geometry.h"
 #include "shell/wallpaper/wallpaper_instance.h"
 #include "shell/wallpaper/wallpaper_paths.h"
@@ -27,16 +30,23 @@
 #include "wayland/wayland_seat.h"
 
 #include <algorithm>
-#include <cstdio>
 #include <chrono>
 #include <cmath>
+#include <cstdio>
 #include <filesystem>
 #include <nlohmann/json.hpp>
 #include <optional>
 #include <string_view>
 #include <system_error>
+#include <thread>
 #include <utility>
 #include <vector>
+
+struct Wallpaper::SessionFrameJob {
+  std::string path;
+  std::optional<LoadedImageFile> image;
+  bool ready = false;
+};
 
 using Random::randomFloat;
 
@@ -385,6 +395,11 @@ bool Wallpaper::initialize(
   resetAutomationState();
   m_wallpaperEnabled = true;
   m_lastWallpaperConfig = m_config->config().wallpaper;
+  // El primer fondo espera su cuadro desenfocado a lo sumo esto; después entra sin él.
+  m_startupWait.start(std::chrono::milliseconds(700), [this] {
+    m_startupWaitExpired = true;
+    resumeStartupWaits();
+  });
   applyStartupAutomation(
       std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count()
   );
@@ -1357,6 +1372,7 @@ void Wallpaper::createInstance(const WaylandOutput& output) {
 }
 
 void Wallpaper::releaseInstanceTextures(WallpaperInstance& inst) {
+  releaseStartupTexture(inst);
   inst.currentImage.reset();
   inst.nextImage.reset();
   cancelLoading(inst);
@@ -1407,6 +1423,10 @@ void Wallpaper::loadWallpaper(WallpaperInstance& instance, const std::string& pa
   if (path == instance.loadingPath) {
     return;
   }
+  const bool primary = !m_instances.empty() && m_instances.front().get() == &instance;
+  if (primary || instance.currentPath.empty()) {
+    requestSessionFrame(path, primary);
+  }
   SharedTextureCache::Lease image;
   if (m_textureCache != nullptr) {
     image = m_textureCache->acquire(
@@ -1452,6 +1472,35 @@ void Wallpaper::beginWallpaperChange(
     WallpaperInstance& instance, const std::string& path, WallpaperSourceKind kind, SharedTextureCache::Lease image,
     const Color& color
 ) {
+  if (instance.currentPath.empty() && kind == WallpaperSourceKind::Image && !instance.startupTexture.valid()) {
+    // OKARU: el primer fondo nace del mismo cuadro desenfocado que dejaron el greeter y fb0, y funde al nítido.
+    if (const auto it = m_sessionFrames.find(path); it != m_sessionFrames.end()) {
+      const SessionFrameJob& job = *it->second;
+      if (!job.ready && !m_startupWaitExpired) {
+        instance.loadingImage = std::move(image); // onSessionFrameReady lo retoma
+        instance.loadingPath = path;
+        return;
+      }
+      if (job.image.has_value() && m_renderContext != nullptr) {
+        instance.startupTexture = m_renderContext->textureManager().loadFromRgba(
+            job.image->rgba.data(), job.image->width, job.image->height, false
+        );
+      }
+    }
+    if (instance.startupTexture.valid()) {
+      instance.currentSourceKind = WallpaperSourceKind::Image;
+      instance.currentImage.reset();
+      instance.nextSourceKind = kind;
+      instance.nextImage = std::move(image);
+      instance.nextColor = color;
+      instance.pendingPath = path;
+      instance.activeTransition = WallpaperTransition::Fade;
+      instance.transitionParams = TransitionParams{};
+      startTransitionAnimation(instance, 0.0F, WallpaperTransitionDirection::Forward);
+      return;
+    }
+  }
+
   if (instance.currentPath.empty()) {
     const auto& wpConfig = m_config->config().wallpaper;
     if (wpConfig.transitionOnStartup && !wpConfig.transitions.empty()) {
@@ -1581,6 +1630,7 @@ void Wallpaper::finishTransition(WallpaperInstance& instance) {
 
   if (displayedWallpaperChanged) {
     promotePendingWallpaper(instance);
+    releaseStartupTexture(instance);
   } else {
     discardPendingWallpaper(instance);
   }
@@ -1644,7 +1694,9 @@ void Wallpaper::updateRendererState(WallpaperInstance& instance) {
         }
     );
   }
-  const TextureHandle currentTexture = instance.currentImage.texture();
+  const TextureHandle currentTexture = instance.currentImage.empty() && instance.startupTexture.valid()
+      ? instance.startupTexture
+      : instance.currentImage.texture();
   const TextureHandle nextTexture = instance.nextImage.texture();
   if (instance.surface != nullptr) {
     const auto coversOpaquely =
@@ -1678,4 +1730,62 @@ void Wallpaper::updateRendererState(WallpaperInstance& instance) {
   } else {
     wallpaperNode->setSpan(WallpaperSpanParams{});
   }
+}
+
+// ── OKARU: cuadro de paso de la sesión ────────────────────────────────────────
+
+void Wallpaper::requestSessionFrame(const std::string& path, bool primary) {
+  if (primary) {
+    m_primaryFramePath = path;
+  }
+  if (const auto it = m_sessionFrames.find(path); it != m_sessionFrames.end()) {
+    if (primary && it->second->ready) {
+      onSessionFrameReady(it->second);
+    }
+    return;
+  }
+  auto job = std::make_shared<SessionFrameJob>();
+  job->path = path;
+  m_sessionFrames[path] = job;
+  // Decodificar y desenfocar lleva decenas de ms: fuera del hilo principal. El callback solo corre dentro del bucle
+  // principal, que termina antes de destruir el servicio de fondos.
+  std::thread([this, job] {
+    auto image = okaru::session_frame::blurredVeiled(job->path);
+    DeferredCall::callLater([this, job, image = std::move(image)]() mutable {
+      job->image = std::move(image);
+      job->ready = true;
+      onSessionFrameReady(job);
+    });
+  }).detach();
+}
+
+void Wallpaper::onSessionFrameReady(const std::shared_ptr<SessionFrameJob>& job) {
+  if (job->image.has_value() && job->path == m_primaryFramePath) {
+    if (!okaru::session_frame::writeFramebuffer(*job->image)) {
+      kLog.debug("session frame: /dev/fb0 not written");
+    }
+    okaru::session_frame::writeHyprBackground(okaru::session_frame::averageColor(*job->image));
+  }
+  resumeStartupWaits();
+  // Ya no hace falta guardar los cuadros de rutas que nadie espera al arrancar.
+  std::erase_if(m_sessionFrames, [this](const auto& entry) {
+    return entry.second->ready && std::ranges::none_of(m_instances, [&entry](const auto& inst) {
+             return inst->currentPath.empty() && inst->loadingPath == entry.first;
+           });
+  });
+}
+
+void Wallpaper::resumeStartupWaits() {
+  for (auto& inst : m_instances) {
+    if (inst->currentPath.empty() && !inst->loadingImage.empty()) {
+      onImageChanged(*inst);
+    }
+  }
+}
+
+void Wallpaper::releaseStartupTexture(WallpaperInstance& instance) {
+  if (instance.startupTexture.valid() && m_renderContext != nullptr) {
+    m_renderContext->textureManager().unload(instance.startupTexture);
+  }
+  instance.startupTexture = {};
 }

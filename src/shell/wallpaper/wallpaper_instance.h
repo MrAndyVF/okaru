@@ -43,6 +43,9 @@ struct WallpaperInstance {
   Color nextColor = rgba(0.0F, 0.0F, 0.0F, 1.0F);
   SharedTextureCache::Lease currentImage;
   SharedTextureCache::Lease nextImage;
+  // OKARU: primer cuadro al arrancar (el fondo desenfocado con el velo, ver okaru_session_frame); la primera
+  // transición funde de él al fondo nítido y luego se libera.
+  TextureHandle startupTexture;
   // Image still decoding; it starts the change to loadingPath once its texture is uploaded.
   SharedTextureCache::Lease loadingImage;
   std::string loadingPath;
