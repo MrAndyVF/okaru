@@ -10,6 +10,37 @@ Cada versión tiene una sección en inglés y otra en español, separadas por ti
 (comportamiento, empaquetado o funcionamiento interno). Los grupos vacíos se omiten. El flujo de publicación
 copia la sección de la versión etiquetada en su release de GitHub, y Ajustes → Inicio enlaza a él.
 
+## [1.4.4] - 2026-12-14
+
+### English
+
+#### Features
+- **Seamless boot, login and logout**: the screen no longer shows the frozen Plymouth splash between the greeter
+  and the desktop. On login the greeter's content leaves and its blurred wallpaper stays; that frame is copied to
+  `/dev/fb0`, which the kernel shows until Hyprland takes the screen. Hyprland's background colour
+  (`misc.background_color`) is the average tone of that frame (the shell writes it to `hypr/oka/fondo.lua` and the
+  colour template applies it), and the first wallpaper fades from the blurred frame to the sharp one. On logout the
+  shell has already left its blurred wallpaper in `/dev/fb0` and the greeter enters over it without fading from
+  black.
+- **OKARU Plymouth themes** (new `okaru-plymouth` package): `okaru-bgrt` (the firmware logo, the OKARU logo below
+  and its own block spinner) and `okaru` (standard, for machines without a firmware logo). After boot the greeter
+  starts from the first frame of the active theme, with the logos in the same place. The installer adds the package
+  when Plymouth is present and picks `okaru-bgrt` if the firmware shows its logo, `okaru` otherwise.
+
+### Español
+
+#### Novedades
+- **Arranque, inicio y cierre de sesión sin cortes**: ya no se ve la imagen congelada de Plymouth entre el greeter y
+  el escritorio. Al iniciar sesión el contenido del greeter se va y queda su fondo desenfocado; ese cuadro se copia
+  a `/dev/fb0`, que es lo que el kernel muestra hasta que Hyprland toma la pantalla. El color de fondo de Hyprland
+  (`misc.background_color`) es el tono medio de ese cuadro (la shell lo escribe en `hypr/oka/fondo.lua` y la
+  plantilla de colores lo aplica), y el primer fondo funde del cuadro desenfocado al nítido. Al cerrar sesión la
+  shell ya dejó su fondo desenfocado en `/dev/fb0` y el greeter entra sobre él sin fundir desde negro.
+- **Temas de Plymouth de OKARU** (paquete nuevo `okaru-plymouth`): `okaru-bgrt` (el logo del firmware, el logo de
+  OKARU abajo y su propio giro de bloques) y `okaru` (estándar, para equipos sin logo del firmware). Tras el
+  arranque el greeter nace del primer cuadro del tema activo, con los logos en el mismo lugar. El instalador agrega
+  el paquete si hay Plymouth y elige `okaru-bgrt` si el firmware muestra su logo, si no `okaru`.
+
 ## [1.4.3] - 2026-12-05
 
 ### English
