@@ -10,6 +10,20 @@ Cada versión tiene una sección en inglés y otra en español, separadas por ti
 (comportamiento, empaquetado o funcionamiento interno). Los grupos vacíos se omiten. El flujo de publicación
 copia la sección de la versión etiquetada en su release de GitHub, y Ajustes → Inicio enlaza a él.
 
+## [1.4.5] - 2026-12-20
+
+### English
+
+#### Fixes
+- **Animation preview** (Settings → Windows → Animations): the block did not move when clicked, and later jumped to
+  the end when something else redrew the window. It now plays the style's curve as soon as you click it.
+
+### Español
+
+#### Correcciones
+- **Vista previa de animaciones** (Ajustes → Ventanas → Animaciones): el bloque no se movía al hacer clic y luego
+  saltaba al final cuando otra cosa redibujaba la ventana. Ahora recorre la curva del estilo apenas se hace clic.
+
 ## [1.4.4] - 2026-12-14
 
 ### English
