@@ -119,6 +119,8 @@ void OkaruMotionPreview::run(double elapsedMs) {
       },
       this
   );
+  // Sin esto la superficie no pide cuadros y la animación solo avanza cuando otra cosa redibuja.
+  markPaintDirty();
 }
 
 void OkaruMotionPreview::applyPalette() {
