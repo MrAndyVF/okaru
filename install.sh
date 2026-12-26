@@ -58,9 +58,7 @@ t() { if $ES; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
 # Paleta OKARU
 readonly C_PRIMARY="#7095C8" C_MUTED="#9AA4B2" C_OK="#7FA8C4" C_ERR="#D9707A" C_TEXT="#E6E9EF"
 
-readonly OPT_HYPR="Hyprland ($(t "con" "with") uwsm)"
 readonly OPT_NIRI="Niri"
-readonly OPT_GREETER="OKARU Greeter ($(t "pantalla de inicio de sesión" "login screen"))"
 
 STAMP=$(date +%Y%m%d-%H%M%S)
 LOG="${XDG_CACHE_HOME:-$HOME/.cache}/okaru/install-$STAMP.log"
@@ -182,18 +180,31 @@ run_step() {
 
 # --- Pantallas ------------------------------------------------------------------------------------------
 
+# Textos que dependen del idioma elegido, incluidos los propios de gum, que solo trae inglés: se cambia su
+# encabezado y, en español, se oculta su ayuda de teclas.
+language_texts() {
+  OPT_HYPR="Hyprland ($(t "con" "with") uwsm)"
+  OPT_GREETER="OKARU Greeter ($(t "pantalla de inicio de sesión" "login screen"))"
+  export GUM_CHOOSE_HEADER
+  GUM_CHOOSE_HEADER=$(t "↑/↓ para moverte, Enter para confirmar" "↑/↓ to move, Enter to confirm")
+  if $ES; then export GUM_CHOOSE_SHOW_HELP=false GUM_CONFIRM_SHOW_HELP=false GUM_INPUT_SHOW_HELP=false; fi
+}
+
 # Idioma del instalador y del sistema; en español, también el país (formato de fechas, números y moneda).
 choose_language() {
   banner
   title "Idioma / Language"
   local picked
-  picked=$("$GUM" choose --cursor.foreground "$C_PRIMARY" --selected.foreground "$C_PRIMARY" "Español" "English") || exit 0
+  picked=$("$GUM" choose --cursor.foreground "$C_PRIMARY" --selected.foreground "$C_PRIMARY" \
+    --header "↑/↓ + Enter" --no-show-help "Español" "English") || exit 0
   if [[ $picked == English ]]; then
     ES=false
     SYSTEM_LOCALE="en_US.UTF-8"
+    language_texts
     return 0
   fi
   ES=true
+  language_texts
   title "País"
   note "Define el idioma y el formato de fechas, números y moneda del sistema."
   local entry countries=()
