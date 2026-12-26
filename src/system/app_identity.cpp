@@ -21,6 +21,13 @@ namespace app_identity {
       Id,
     };
 
+    // OKARU: los atajos abren foot con su propio app-id para tener reglas de ventana aparte; siguen siendo foot.
+    std::string_view canonicalAppId(std::string_view appLower) {
+      static constexpr auto kFootIds =
+          std::to_array<std::string_view>({"foot-floating", "foot-tiling", "okaru-fastfetch"});
+      return std::ranges::contains(kFootIds, appLower) ? std::string_view("foot") : appLower;
+    }
+
     std::string identityKey(std::string_view value) {
       std::string key;
       key.reserve(value.size());
@@ -263,7 +270,10 @@ namespace app_identity {
       std::string_view valueLower, std::string_view idLower, std::string_view startupWmClassLower,
       std::string_view nameLower
   ) {
-    return matchStrength(valueLower, idLower, startupWmClassLower, nameLower) != MatchStrength::None;
+    return matchStrength(
+               canonicalAppId(valueLower), canonicalAppId(idLower), canonicalAppId(startupWmClassLower), nameLower
+           )
+        != MatchStrength::None;
   }
 
   bool desktopEntryMatchesLower(const DesktopEntry& entry, std::string_view valueLower) {
@@ -279,7 +289,7 @@ namespace app_identity {
       return std::nullopt;
     }
 
-    const std::string appLower = StringUtils::toLower(appKey);
+    const std::string appLower(canonicalAppId(StringUtils::toLower(appKey)));
     if (auto matched = findBestRankedMatch(appLower, priorityEntries)) {
       return matched;
     }

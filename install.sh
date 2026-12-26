@@ -15,8 +15,9 @@ readonly KEY_FPR="1043639C3CDC77859031AAADBDE4201B61FDE527"
 readonly DEFAULTS_ROOT="/usr/share/okaru/defaults"
 readonly COMMON_PACKAGES=(foot xdg-desktop-portal-gtk noto-fonts ttf-liberation 7zip ttf-jetbrains-mono-nerd fastfetch starship
   firefox localsend gpu-screen-recorder slurp # localsend viene de Chaotic-AUR; los dos últimos, para el widget Captura
-  # Neovim (LazyVim): buscador, git, analizadores de sintaxis (se compilan con gcc) y servidores de Mason (npm, unzip).
-  neovim lazygit tree-sitter-cli ripgrep fd gcc nodejs npm unzip
+  # base-devel: compilar del AUR y plugins de Hyprland. El resto, Neovim (LazyVim): buscador, git, analizadores de
+  # sintaxis (se compilan con gcc) y servidores de Mason (npm, unzip).
+  base-devel neovim lazygit tree-sitter-cli ripgrep fd gcc nodejs npm unzip
   btop capitaine-cursors gtk-update-icon-cache yay) # gtk-update-icon-cache lo usa papirus-folders
 # Las dependencias opcionales de la shell y de sus apps, para tener la experiencia completa. Fuera a propósito:
 # snapd (solo está en el AUR) y paru (hace lo mismo que yay).
@@ -415,6 +416,19 @@ services() {
   sudo systemctl enable NetworkManager.service
 }
 
+# Cabeceras de la versión de Hyprland recién instalada: sin ellas hyprpm no compila plugins. Sale con error aunque
+# vaya bien (no hay plugins que actualizar ni Hyprland abierto), así que se mira si quedaron. Sin ellas OKARU
+# funciona igual: se avisa y la instalación sigue.
+hyprpm_headers() {
+  local version
+  version=$(pacman -Q hyprland | cut -d' ' -f2)
+  yes | hyprpm update || true
+  if ! sudo grep -qsF "Version: ${version%-*}" "/var/cache/hyprpm/$USER/headersRoot/share/pkgconfig/hyprland.pc"; then
+    : >"$TMP/hyprpm-pendiente" # corre en segundo plano: main se entera por este archivo
+    t "hyprpm no pudo preparar las cabeceras de Hyprland $version" "hyprpm could not prepare the headers for Hyprland $version"; echo
+  fi
+}
+
 # yay consulta VAUR en vez del AUR. Si ya apunta a otro sitio que no sea el AUR, se respeta.
 vaur() {
   local conf="${XDG_CONFIG_HOME:-$HOME/.config}/yay/config.json" url=""
@@ -603,7 +617,13 @@ terminal() {
   # LazyVim descarga plugins y servidores de lenguaje la primera vez que se abre nvim.
   place "$DEFAULTS_ROOT/nvim" "$config/nvim"
   # Un foot.ini propio sin «font=» usa «monospace», que system_font ya apunta a JetBrainsMono.
+  local own_fastfetch=false
+  [[ -e $config/fastfetch && $CONFIG_ACTION != replace ]] && own_fastfetch=true
   place "$DEFAULTS_ROOT/fastfetch" "$config/fastfetch"
+  # El logo se centra con el texto, que depende de los discos y monitores de este equipo. Uno propio no se toca.
+  if ! $own_fastfetch; then
+    sed -i -E "s/(\"padding\": \{ \"top\": )[0-9]+/\1$(okaru-fastfetch --top)/" "$config/fastfetch/config.jsonc"
+  fi
   place "$DEFAULTS_ROOT/starship.toml" "$config/starship.toml"
   starship_init "$(getent passwd "$USER" | cut -d: -f7)" "$config" "${ZDOTDIR:-$HOME}" "$HOME"
 }
@@ -709,6 +729,10 @@ main() {
   title "$(t Instalación Installation)"
   run_step "$(t Paquetes Packages)" install_packages
   run_step "$(t "Servicios: Bluetooth, impresión, energía y red" "Services: Bluetooth, printing, power and network")" services
+  if [[ $COMPOSITOR == hyprland ]]; then
+    run_step "$(t "Cabeceras de Hyprland para plugins (hyprpm)" "Hyprland headers for plugins (hyprpm)")" hyprpm_headers
+    [[ -e $TMP/hyprpm-pendiente ]] && note "$(t "  No se pudieron preparar: dentro de Hyprland, ejecuta «hyprpm update»." "  They could not be prepared: inside Hyprland, run «hyprpm update».")"
+  fi
   run_step "$(t "AUR verificado (VAUR) en yay" "Verified AUR (VAUR) in yay")" vaur
   run_step "$(t "Idioma del sistema" "System language") ($SYSTEM_LOCALE)" system_locale
   run_step "$(t "Configuración de OKARU y de $(compositor_name)" "OKARU and $(compositor_name) configuration")" factory_config
