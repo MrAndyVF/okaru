@@ -10,6 +10,73 @@ Cada versión tiene una sección en inglés y otra en español, separadas por ti
 (comportamiento, empaquetado o funcionamiento interno). Los grupos vacíos se omiten. El flujo de publicación
 copia la sección de la versión etiquetada en su release de GitHub, y Ajustes → Inicio enlaza a él.
 
+## [1.4.6] - 2026-12-26
+
+### English
+
+#### Features
+- **Complete clean install**: the installer adds everything OKARU's apps use (phone, Bluetooth, printing, network
+  shares, previews), plus LibreOffice, btop and the Capitaine cursors, and turns on the services they need. Only the
+  greeter is still asked about. Firefox is set as the default browser if there is none.
+- **Papirus icons** in the palette's color, from the official PapirusDevelopmentTeam repositories.
+- **yay uses [VAUR](https://vaur.butterfly.so)**, which analyses AUR packages before publishing them. If yay already
+  points to another address, it is kept.
+- **hyprpm ready to use**: the installer adds it and prepares the headers of the installed Hyprland version.
+- **New default keybindings** (Hyprland and Niri): Super+T floating terminal, Super+B browser, Super+M, Ctrl+Alt+M and
+  Ctrl+Alt+Del btop, Super+Alt+F fastfetch.
+- **OKARU icon** redrawn, with the gradient of the active palette.
+
+#### Fixes
+- **GTK and Qt theme**: on a clean install apps did not take the palette. `adw-gtk-theme` was missing, Qt apps did not
+  follow the GTK theme and the GTK 3 template failed if the GTK 4 file did not exist yet.
+- **Templates**: btop and cava take the palette even without a previous config, and community templates are downloaded
+  when the network connects if there was none at startup.
+- **Terminals opened from keybindings** show foot's icon and are grouped with it in the dock, taskbar, workspaces and
+  window switcher.
+- **fastfetch**: the logo is centered with the text whatever the number of disks and monitors.
+- **Default dock**: LocalSend shows its icon.
+- **Installer language**: every text follows the language you choose.
+
+#### Changes
+- Default bar: updates to the left of the clock and notifications next to the weather. Bold system font, and foot with
+  the palette and blur.
+- The comments in the default config files are written in the language chosen in the installer.
+- `okaru-update` speaks Spanish or English, following the session language.
+- Default config: 8 options the shell no longer has were removed; they only produced warnings.
+
+### Español
+
+#### Novedades
+- **Instalación limpia completa**: el instalador agrega todo lo que usan las apps de OKARU (teléfono, Bluetooth,
+  impresión, carpetas de red, vistas previas), además de LibreOffice, btop y los cursores Capitaine, y activa los
+  servicios que necesitan. Solo se sigue preguntando por el greeter. Firefox queda como navegador predeterminado si no
+  hay otro.
+- **Iconos Papirus** con el color de la paleta, desde los repositorios oficiales de PapirusDevelopmentTeam.
+- **yay usa [VAUR](https://vaur.butterfly.so)**, que analiza los paquetes del AUR antes de publicarlos. Si yay ya apunta
+  a otra dirección, se respeta.
+- **hyprpm listo para usar**: el instalador lo agrega y prepara las cabeceras de la versión de Hyprland instalada.
+- **Atajos de fábrica nuevos** (Hyprland y Niri): Super+T terminal flotante, Super+B navegador, Super+M, Ctrl+Alt+M y
+  Ctrl+Alt+Supr btop, Super+Alt+F fastfetch.
+- **Icono de OKARU** redibujado, con el degradado de la paleta activa.
+
+#### Correcciones
+- **Tema GTK y Qt**: en una instalación limpia las apps no tomaban la paleta. Faltaba `adw-gtk-theme`, las apps Qt no
+  seguían el tema GTK y la plantilla de GTK 3 fallaba si el archivo de GTK 4 aún no existía.
+- **Plantillas**: btop y cava toman la paleta aunque no tengan configuración previa, y las de la comunidad se descargan
+  al conectar la red si no había al arrancar.
+- **Las terminales abiertas con atajos** muestran el icono de foot y se agrupan con él en el dock, la barra de tareas,
+  los espacios y el selector de ventanas.
+- **fastfetch**: el logo queda centrado con el texto sin importar cuántos discos y monitores haya.
+- **Dock de fábrica**: LocalSend muestra su icono.
+- **Idioma del instalador**: todos los textos siguen el idioma elegido.
+
+#### Cambios
+- Barra de fábrica: actualizaciones a la izquierda del reloj y notificaciones junto al clima. Fuente del sistema en
+  negrita, y foot con la paleta y blur.
+- Los comentarios de los archivos de configuración de fábrica salen en el idioma elegido en el instalador.
+- `okaru-update` habla español o inglés, según el idioma de la sesión.
+- Configuración de fábrica: fuera 8 opciones que la shell ya no tiene; solo producían avisos.
+
 ## [1.4.5] - 2026-12-20
 
 ### English
