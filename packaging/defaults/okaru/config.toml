@@ -35,7 +35,6 @@ quality = "ultra"
 resolution = "1920x1080"
 
 [widget.tray]
-detached_panel = true
 drawer = true
 drawer_columns = 5
 match_adjacent_spacing = true
@@ -99,17 +98,8 @@ settings_window_translucent = true
     [shell.greeter_sync]
     auto_sync = true
 
-    [shell.launcher]
-    default_view = "all"
-    sort_by_usage = false
-
     [shell.panel]
-    control_center_placement = "floating"
-    open_near_click_control_center = true
-    session_placement = "floating"
-    session_position = "center"
     transparency_mode = "soft"
-    wallpaper_placement = "floating"
 
     [shell.screenshot]
     confirm_region = true
