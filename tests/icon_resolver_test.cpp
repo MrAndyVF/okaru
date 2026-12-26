@@ -460,6 +460,19 @@ int main() {
        )
       && ok;
 
+  // OKARU: la ruta fijada para un nombre gana sobre el tema, y sin archivo vuelve al tema.
+  const std::string themed = resolver.resolve("regular-only", 32);
+  const fs::path overridden = root / "override.svg";
+  std::ofstream(overridden) << "<svg/>";
+  ok = expect(IconResolver::setOverride("regular-only", overridden.string()), "a new override should report a change")
+      && ok;
+  ok = expect(!IconResolver::setOverride("regular-only", overridden.string()), "the same override is not a change")
+      && ok;
+  ok = expect(resolver.resolve("regular-only", 32) == overridden.string(), "an override must win over the theme") && ok;
+  fs::remove(overridden, ec);
+  IconResolver::invalidateThemeContent();
+  ok = expect(resolver.resolve("regular-only", 32) == themed, "a missing override must fall back to the theme") && ok;
+
   fs::remove_all(root, ec);
   return ok ? 0 : 1;
 }

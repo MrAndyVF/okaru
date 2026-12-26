@@ -67,6 +67,7 @@ namespace {
     bool initialized = false;
     std::uint64_t generation = 1;
     IconThemePlan plan;
+    std::unordered_map<std::string, std::string> overrides;
   };
 
   IconThemeState& iconThemeState() {
@@ -604,6 +605,25 @@ void IconResolver::invalidateThemeContent() {
   ++state.generation;
 }
 
+bool IconResolver::setOverride(const std::string& iconName, const std::string& path) {
+  auto& state = iconThemeState();
+  std::scoped_lock lock(state.mutex);
+  auto& current = state.overrides[iconName];
+  if (current == path) {
+    return false;
+  }
+  current = path;
+  ++state.generation; // vacía la caché de cada IconResolver
+  return true;
+}
+
+std::string IconResolver::overrideFor(const std::string& iconName) {
+  auto& state = iconThemeState();
+  std::scoped_lock lock(state.mutex);
+  const auto it = state.overrides.find(iconName);
+  return it != state.overrides.end() && pathExists(it->second) ? it->second : std::string{};
+}
+
 IconThemeWatchPaths IconResolver::themeWatchPaths() {
   auto& state = iconThemeState();
   std::scoped_lock lock(state.mutex);
@@ -785,6 +805,10 @@ std::string IconResolver::findIcon(const std::string& name, int targetSize) cons
   // Absolute path — use directly
   if (!name.empty() && name[0] == '/') {
     return pathExists(name) ? name : std::string{};
+  }
+
+  if (std::string path = overrideFor(name); !path.empty()) {
+    return path;
   }
 
   if (targetSize <= 0) {

@@ -41,6 +41,33 @@ namespace lockscreen {
       return std::format("#{:02x}{:02x}{:02x}", ch(c.r), ch(c.g), ch(c.b));
     }
 
+    // Copia de assets/<stem>.svg con las paradas del degradado cambiadas; una ruta por par de colores, así las
+    // cachés de texturas (por ruta) no muestran la anterior.
+    std::string recoloredSvgPath(std::string_view stem, const Color& from, const Color& to) {
+      std::ifstream in(paths::assetPath(std::format("{}.svg", stem)));
+      std::stringstream buffer;
+      buffer << in.rdbuf();
+      std::string svg = buffer.str();
+      if (svg.empty()) {
+        return {};
+      }
+      const std::string fromHex = hexOf(from);
+      const std::string toHex = hexOf(to);
+      const auto recolor = [&svg](std::string_view stop, const std::string& hex) {
+        if (const auto at = svg.find(stop); at != std::string::npos) {
+          svg.replace(at + stop.size() - 8, 7, hex); // stop-color="#rrggbb": el color son los 7 antes de la comilla
+        }
+      };
+      recolor("stop-color=\"#7095c8\"", fromHex);
+      recolor("stop-color=\"#c89570\"", toHex);
+      const char* runtime = std::getenv("XDG_RUNTIME_DIR");
+      const std::filesystem::path dir = runtime != nullptr && runtime[0] != '\0' ? std::filesystem::path(runtime)
+                                                                                 : std::filesystem::temp_directory_path();
+      const auto path = dir / std::format("{}-{}-{}.svg", stem, fromHex.substr(1), toHex.substr(1));
+      std::ofstream(path, std::ios::trunc) << svg;
+      return path.string();
+    }
+
     Label* addLabel(Node& root, std::int32_t zIndex) {
       Label* out = nullptr;
       auto label = ui::label({.out = &out, .fontFamily = std::string(kFont), .maxLines = 1});
@@ -59,30 +86,9 @@ namespace lockscreen {
 
   } // namespace
 
-  std::string okaruLogoPath(const Color& from, const Color& to) {
-    std::ifstream in(paths::assetPath("okaru-logo.svg"));
-    std::stringstream buffer;
-    buffer << in.rdbuf();
-    std::string svg = buffer.str();
-    if (svg.empty()) {
-      return {};
-    }
-    const std::string fromHex = hexOf(from);
-    const std::string toHex = hexOf(to);
-    const auto recolor = [&svg](std::string_view stop, const std::string& hex) {
-      if (const auto at = svg.find(stop); at != std::string::npos) {
-        svg.replace(at + stop.size() - 8, 7, hex); // stop-color="#rrggbb": el color son los 7 antes de la comilla
-      }
-    };
-    recolor("stop-color=\"#7095c8\"", fromHex);
-    recolor("stop-color=\"#c89570\"", toHex);
-    const char* runtime = std::getenv("XDG_RUNTIME_DIR");
-    const std::filesystem::path dir = runtime != nullptr && runtime[0] != '\0' ? std::filesystem::path(runtime)
-                                                                               : std::filesystem::temp_directory_path();
-    const auto path = dir / std::format("okaru-logo-{}-{}.svg", fromHex.substr(1), toHex.substr(1));
-    std::ofstream(path, std::ios::trunc) << svg;
-    return path.string();
-  }
+  std::string okaruLogoPath(const Color& from, const Color& to) { return recoloredSvgPath("okaru-logo", from, to); }
+
+  std::string okaruIconPath(const Color& from, const Color& to) { return recoloredSvgPath("okaru", from, to); }
 
   Color readableOnDark(const Color& color) {
     const auto luminance = [](const Color& c) {

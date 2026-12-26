@@ -33,6 +33,9 @@ namespace lockscreen {
   // para el velo oscuro) y Ajustes → Inicio (primario → terciario del tema).
   [[nodiscard]] std::string okaruLogoPath(const Color& from, const Color& to);
 
+  // Lo mismo con el icono de la app (assets/okaru.svg): el que se ve en el dock, el lanzador y la barra.
+  [[nodiscard]] std::string okaruIconPath(const Color& from, const Color& to);
+
   // El color con la luminosidad subida hasta leerse sobre un fondo oscuro, sin perder el tono ni la saturación.
   [[nodiscard]] Color readableOnDark(const Color& color);
 

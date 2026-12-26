@@ -1001,6 +1001,12 @@
       "tooltip-replay": "Replay activo",
       "window": "Ventana"
     },
+    "config-comments": {
+      "hypr-background": "Generado por OKARU: tono medio del fondo desenfocado, visible al iniciar sesión hasta que la shell lo pinta. Lo aplica hypr/okaru.lua (plantilla de colores).",
+      "niri-includes": "OKARU: pantallas y workspaces que administra Ajustes.",
+      "niri-outputs": "OKARU: lo administra Ajustes → Pantallas. Los cambios a mano se pierden al guardar desde ahí.",
+      "niri-workspaces": "OKARU: lo administra Ajustes → Workspaces. Niri los crea en este orden."
+    },
     "audio": {
       "outputs": "Salidas",
       "inputs": "Entradas",

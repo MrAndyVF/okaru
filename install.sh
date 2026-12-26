@@ -15,8 +15,19 @@ readonly KEY_FPR="1043639C3CDC77859031AAADBDE4201B61FDE527"
 readonly DEFAULTS_ROOT="/usr/share/okaru/defaults"
 readonly COMMON_PACKAGES=(foot xdg-desktop-portal-gtk noto-fonts ttf-liberation 7zip ttf-jetbrains-mono-nerd fastfetch starship
   firefox localsend gpu-screen-recorder slurp # localsend viene de Chaotic-AUR; los dos últimos, para el widget Captura
-  # Neovim (LazyVim): buscador, git, analizadores de sintaxis (se compilan con gcc) y servidores de Mason (npm, unzip).
-  neovim lazygit tree-sitter-cli ripgrep fd gcc nodejs npm unzip)
+  # base-devel: compilar del AUR y plugins de Hyprland. El resto, Neovim (LazyVim): buscador, git, analizadores de
+  # sintaxis (se compilan con gcc) y servidores de Mason (npm, unzip).
+  base-devel neovim lazygit tree-sitter-cli ripgrep fd gcc nodejs npm unzip
+  # adw-gtk-theme: sin él, las apps GTK3 (y las Qt, que lo siguen) no toman la paleta.
+  adw-gtk-theme btop capitaine-cursors gtk-update-icon-cache yay) # gtk-update-icon-cache lo usa papirus-folders
+# Las dependencias opcionales de la shell y de sus apps, para tener la experiencia completa. Fuera a propósito:
+# snapd (solo está en el AUR) y paru (hace lo mismo que yay).
+readonly FULL_PACKAGES=(
+  networkmanager upower ddcutil bluez bluez-utils power-profiles-daemon      # shell
+  pacman-contrib flatpak                                                     # Actualizaciones
+  kdeconnect sshfs android-tools                                             # Teléfono
+  gvfs gvfs-mtp gvfs-smb gvfs-nfs gvfs-wsdd ffmpegthumbnailer libreoffice-fresh # Files
+  yt-dlp cups)                                                               # Valandy y PDF
 # Chaotic-AUR (https://aur.chaotic.cx): llave y paquetes de su llavero y lista de espejos.
 readonly CHAOTIC_KEY="3056513887B78AEB"
 readonly CHAOTIC_CDN="https://cdn-mirror.chaotic.cx/chaotic-aur"
@@ -24,9 +35,15 @@ readonly CHAOTIC_CDN="https://cdn-mirror.chaotic.cx/chaotic-aur"
 readonly ES_LOCALES=("es_ES:España" "es_MX:México" "es_CO:Colombia" "es_AR:Argentina" "es_CL:Chile" "es_PE:Perú"
   "es_VE:Venezuela" "es_EC:Ecuador" "es_US:Estados Unidos")
 # Lo básico de cada compositor: sesión, portal de capturas/compartir pantalla y, en Niri, apps X11.
-readonly HYPR_PACKAGES=(hyprland uwsm xdg-desktop-portal-hyprland)
+readonly HYPR_PACKAGES=(hyprland hyprpm uwsm xdg-desktop-portal-hyprland)
 readonly NIRI_PACKAGES=(niri xdg-desktop-portal-gnome xwayland-satellite)
-readonly PHONE_PACKAGES=(kdeconnect sshfs)
+# Papirus sale de los repos oficiales de PapirusDevelopmentTeam. El programa papirus-folders se ejecuta, así que va
+# fijado a una versión y a su suma de verificación.
+readonly PAPIRUS_URL="https://github.com/PapirusDevelopmentTeam"
+readonly PAPIRUS_FOLDERS_VERSION="1.14.0"
+readonly PAPIRUS_FOLDERS_SHA256="b30a6848a00690302accffc050549218b0b114d3178b28bd3a16891817821b06"
+# VAUR: el AUR con los paquetes analizados antes de publicarse (https://vaur.butterfly.so).
+readonly VAUR_URL="https://vaur.butterfly.so"
 # gum (la interfaz) se descarga a una carpeta temporal y se verifica; no queda instalado.
 readonly GUM_VERSION="2.0.2"
 readonly GUM_SHA256="d842e06d93dbed90af48cb8dd10698db6f22e331fc40346bb37bbc753109edc2"
@@ -41,18 +58,13 @@ t() { if $ES; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
 # Paleta OKARU
 readonly C_PRIMARY="#7095C8" C_MUTED="#9AA4B2" C_OK="#7FA8C4" C_ERR="#D9707A" C_TEXT="#E6E9EF"
 
-readonly OPT_HYPR="Hyprland ($(t "con" "with") uwsm)"
 readonly OPT_NIRI="Niri"
-readonly OPT_GREETER="OKARU Greeter ($(t "pantalla de inicio de sesión" "login screen"))"
-readonly OPT_PHONE="$(t "Teléfono con KDE Connect" "Phone with KDE Connect")"
-readonly OPT_EXTRA="$(t "Dependencias opcionales (grabación, VPN, actualizaciones…)" "Optional dependencies (recording, VPN, updates…)")"
 
 STAMP=$(date +%Y%m%d-%H%M%S)
 LOG="${XDG_CACHE_HOME:-$HOME/.cache}/okaru/install-$STAMP.log"
 TMP="" GUM="" KEEPALIVE=""
-WANT_GREETER=false WANT_PHONE=false WANT_OPTIONAL=false SWITCH_DM="" CONFIG_ACTION=keep
+WANT_GREETER=false SWITCH_DM="" CONFIG_ACTION=keep
 COMPOSITOR=hyprland
-EXTRA=()
 
 plain_die() { printf '\e[31;1merror:\e[0m %s\n' "$*" >&2; exit 1; }
 
@@ -168,18 +180,31 @@ run_step() {
 
 # --- Pantallas ------------------------------------------------------------------------------------------
 
+# Textos que dependen del idioma elegido, incluidos los propios de gum, que solo trae inglés: se cambia su
+# encabezado y, en español, se oculta su ayuda de teclas.
+language_texts() {
+  OPT_HYPR="Hyprland ($(t "con" "with") uwsm)"
+  OPT_GREETER="OKARU Greeter ($(t "pantalla de inicio de sesión" "login screen"))"
+  export GUM_CHOOSE_HEADER
+  GUM_CHOOSE_HEADER=$(t "↑/↓ para moverte, Enter para confirmar" "↑/↓ to move, Enter to confirm")
+  if $ES; then export GUM_CHOOSE_SHOW_HELP=false GUM_CONFIRM_SHOW_HELP=false GUM_INPUT_SHOW_HELP=false; fi
+}
+
 # Idioma del instalador y del sistema; en español, también el país (formato de fechas, números y moneda).
 choose_language() {
   banner
   title "Idioma / Language"
   local picked
-  picked=$("$GUM" choose --cursor.foreground "$C_PRIMARY" --selected.foreground "$C_PRIMARY" "Español" "English") || exit 0
+  picked=$("$GUM" choose --cursor.foreground "$C_PRIMARY" --selected.foreground "$C_PRIMARY" \
+    --header "↑/↓ + Enter" --no-show-help "Español" "English") || exit 0
   if [[ $picked == English ]]; then
     ES=false
     SYSTEM_LOCALE="en_US.UTF-8"
+    language_texts
     return 0
   fi
   ES=true
+  language_texts
   title "País"
   note "Define el idioma y el formato de fechas, números y moneda del sistema."
   local entry countries=()
@@ -202,7 +227,10 @@ welcome() {
     "$GUM" style --foreground "$C_TEXT" \
       "  • OKARU Shell: barra, panel de control, lanzador, notificaciones y ajustes" \
       "  • Hyprland (con uwsm) o Niri, foot como terminal y okaru-files como gestor de archivos" \
-      "  • Firefox, LocalSend y el repositorio Chaotic-AUR" \
+      "  • Firefox, LibreOffice, LocalSend, btop y el repositorio Chaotic-AUR" \
+      "  • Iconos Papirus con el color de la paleta y cursores Capitaine" \
+      "  • Teléfono, Bluetooth, impresión, red y todo lo que usan las apps de OKARU" \
+      "  • yay con VAUR: paquetes del AUR analizados antes de publicarse" \
       "  • Tema, barra, reglas de ventana (Steam, Heroic, Faugus…) y atajos de OKARU" \
       "  • foot, Neovim (LazyVim), fastfetch y starship con el estilo de OKARU" \
       "  • El idioma que elegiste para todo el sistema ($SYSTEM_LOCALE)" \
@@ -211,7 +239,10 @@ welcome() {
     "$GUM" style --foreground "$C_TEXT" \
       "  • OKARU Shell: bar, control center, launcher, notifications and settings" \
       "  • Hyprland (with uwsm) or Niri, foot as terminal and okaru-files as file manager" \
-      "  • Firefox, LocalSend and the Chaotic-AUR repository" \
+      "  • Firefox, LibreOffice, LocalSend, btop and the Chaotic-AUR repository" \
+      "  • Papirus icons in the palette's color and Capitaine cursors" \
+      "  • Phone, Bluetooth, printing, network and everything OKARU's apps use" \
+      "  • yay with VAUR: AUR packages analysed before they are published" \
       "  • OKARU's theme, bar, window rules (Steam, Heroic, Faugus…) and shortcuts" \
       "  • foot, Neovim (LazyVim), fastfetch and starship in OKARU's style" \
       "  • The language you picked for the whole system ($SYSTEM_LOCALE)" \
@@ -241,11 +272,8 @@ choose_components() {
   note "$(t "Espacio marca o desmarca, Enter confirma." "Space toggles, Enter confirms.")"
   local picked
   picked=$("$GUM" choose --no-limit --cursor.foreground "$C_PRIMARY" --selected.foreground "$C_PRIMARY" \
-    --selected "$OPT_GREETER" --selected "$OPT_PHONE" \
-    "$OPT_GREETER" "$OPT_PHONE" "$OPT_EXTRA") || exit 0
+    --selected "$OPT_GREETER" "$OPT_GREETER") || exit 0
   [[ $picked == *"$OPT_GREETER"* ]] && WANT_GREETER=true
-  [[ $picked == *"$OPT_PHONE"* ]] && WANT_PHONE=true
-  [[ $picked == *"$OPT_EXTRA"* ]] && WANT_OPTIONAL=true
   return 0
 }
 
@@ -310,21 +338,17 @@ system_locale() {
   sudo localectl set-locale "LANG=$SYSTEM_LOCALE"
 }
 
-optional_packages() {
-  # Opcionales de okaru que existen en los repos oficiales (las de AUR o de paquetes propios no pasan el filtro).
-  LC_ALL=C pacman -Si okaru 2>/dev/null | awk '
-    /^Optional Deps/ { on = 1; sub(/^Optional Deps *: */, "") }
-    on && /^[A-Z][A-Za-z ]* *: / && !/^Optional Deps/ { exit }
-    on { sub(/^ +/, ""); split($0, parts, ":"); if (parts[1] != "None") print parts[1] }
-  ' | while read -r name; do
-    pacman -Si "$name" >/dev/null 2>&1 && printf '%s\n' "$name"
-  done
-}
-
 package_list() {
-  local packages=("${COMMON_PACKAGES[@]}" okaru)
+  local packages=("${COMMON_PACKAGES[@]}" okaru) pkg
+  for pkg in "${FULL_PACKAGES[@]}"; do
+    # Lo que choca con algo que ya está: pacman --noconfirm cancelaría toda la instalación.
+    case $pkg in
+      libreoffice-fresh) pacman -Q libreoffice-still >/dev/null 2>&1 && continue ;;
+      power-profiles-daemon) pacman -Qq tlp >/dev/null 2>&1 || pacman -Qq tuned >/dev/null 2>&1 && continue ;;
+    esac
+    packages+=("$pkg")
+  done
   if [[ $COMPOSITOR == niri ]]; then packages+=("${NIRI_PACKAGES[@]}"); else packages+=("${HYPR_PACKAGES[@]}"); fi
-  $WANT_PHONE && packages+=("${PHONE_PACKAGES[@]}")
   $WANT_GREETER && packages+=(greetd okaru-greeter accountsservice)
   # Con Plymouth, sus temas de OKARU: el greeter nace del primer cuadro del tema (sin saltos al arrancar).
   $WANT_GREETER && pacman -Q plymouth >/dev/null 2>&1 && packages+=(okaru-plymouth)
@@ -335,16 +359,12 @@ review() {
   title "$(t "Revisión de paquetes" "Package review")"
   local pkg
   while read -r pkg; do
-    if pacman -Q "$pkg" >/dev/null 2>&1; then
+    if pacman -T "$pkg" >/dev/null; then
       printf '  %s %-30s %s\n' "$("$GUM" style --foreground "$C_OK" ✓)" "$pkg" "$(note "$(t "ya instalado" "already installed")")"
     else
       printf '  %s %-30s %s\n' "$("$GUM" style --foreground "$C_PRIMARY" +)" "$pkg" "$(note "$(t "se instalará" "will be installed")")"
     fi
   done < <(package_list)
-  if $WANT_OPTIONAL; then
-    mapfile -t EXTRA < <(optional_packages)
-    ((${#EXTRA[@]})) && note "" "  $(t Opcionales Optional): ${EXTRA[*]}"
-  fi
   note "" "  $(t "También se actualiza el sistema (pacman -Syu), como pide Arch al instalar paquetes." "The system is also updated (pacman -Syu), as Arch requires when installing packages.")"
 
   if $WANT_GREETER; then
@@ -383,11 +403,90 @@ review() {
 
 install_packages() {
   local packages
-  mapfile -t packages < <(package_list)
+  # Solo lo que falta (pacman -T): un equivalente ya instalado, como yay-bin, cuenta y no choca con el nuevo.
+  mapfile -t packages < <(package_list | xargs pacman -T)
   sudo pacman -Syu --needed --noconfirm "${packages[@]}"
-  if ((${#EXTRA[@]})); then
-    sudo pacman -S --needed --noconfirm --asdeps "${EXTRA[@]}"
+}
+
+# Servicios de lo instalado, que en Arch vienen apagados.
+services() {
+  sudo systemctl enable bluetooth.service cups.socket
+  sudo systemctl start bluetooth.service cups.socket || true # si no arrancan ahora, lo harán al reiniciar
+  local unit
+  pacman -Q power-profiles-daemon >/dev/null 2>&1 && sudo systemctl enable power-profiles-daemon.service
+  # NetworkManager solo si nadie más maneja la red: dos gestores a la vez dejan el equipo sin conexión.
+  for unit in systemd-networkd iwd connman dhcpcd wicd; do
+    if systemctl is-enabled --quiet "$unit.service" 2>/dev/null || systemctl is-active --quiet "$unit.service"; then
+      t "la red la maneja $unit: NetworkManager queda instalado sin activar" "$unit manages the network: NetworkManager is installed but not enabled"; echo
+      return 0
+    fi
+  done
+  if systemctl list-unit-files --state=enabled --no-legend 'dhcpcd@*' 'netctl*' 'wpa_supplicant@*' | grep -q .; then
+    t "la red ya tiene gestor: NetworkManager queda instalado sin activar" "the network already has a manager: NetworkManager is installed but not enabled"; echo
+    return 0
   fi
+  sudo systemctl enable NetworkManager.service
+}
+
+# Cabeceras de la versión de Hyprland recién instalada: sin ellas hyprpm no compila plugins. Sale con error aunque
+# vaya bien (no hay plugins que actualizar ni Hyprland abierto), así que se mira si quedaron. Sin ellas OKARU
+# funciona igual: se avisa y la instalación sigue.
+hyprpm_headers() {
+  local version
+  version=$(pacman -Q hyprland | cut -d' ' -f2)
+  # hyprpm termina con «sudo -k»: borraría el permiso y el resto del instalador esperaría una contraseña que no se ve.
+  mkdir -p "$TMP/hyprpm"
+  printf '#!/bin/sh\n[ "$1" = -k ] && exit 0\nexec %s "$@"\n' "$(command -v sudo)" >"$TMP/hyprpm/sudo"
+  chmod +x "$TMP/hyprpm/sudo"
+  yes | PATH="$TMP/hyprpm:$PATH" hyprpm update || true
+  if ! grep -qsF "Version: ${version%-*}" "/var/cache/hyprpm/$USER/headersRoot/share/pkgconfig/hyprland.pc"; then
+    : >"$TMP/hyprpm-pendiente" # corre en segundo plano: main se entera por este archivo
+    t "hyprpm no pudo preparar las cabeceras de Hyprland $version" "hyprpm could not prepare the headers for Hyprland $version"; echo
+  fi
+}
+
+# yay consulta VAUR en vez del AUR. Si ya apunta a otro sitio que no sea el AUR, se respeta.
+vaur() {
+  local conf="${XDG_CONFIG_HOME:-$HOME/.config}/yay/config.json" url=""
+  [[ -e $conf ]] && url=$(sed -n 's/.*"aururl": *"\([^"]*\)".*/\1/p' "$conf")
+  case $url in
+    "" | https://aur.archlinux.org | https://aur.archlinux.org/) ;;
+    *) t "yay ya usa $url" "yay already uses $url"; echo; return 0 ;;
+  esac
+  # -Pg solo muestra la configuración: con --save la guarda sin tocar ningún paquete.
+  yay -Pg --aururl "$VAUR_URL" --aurrpcurl "$VAUR_URL/rpc" --save
+}
+
+# Papirus en la carpeta del usuario: ahí la plantilla «papirus-icons» puede recolorear las carpetas sin root.
+# Los que ya estén no se tocan.
+icons() {
+  local dir="${XDG_DATA_HOME:-$HOME/.local/share}/icons" tag theme
+  if ! command -v papirus-folders >/dev/null; then
+    curl -fsSL "$PAPIRUS_URL/papirus-folders/raw/v$PAPIRUS_FOLDERS_VERSION/papirus-folders" -o "$TMP/papirus-folders"
+    echo "$PAPIRUS_FOLDERS_SHA256  $TMP/papirus-folders" | sha256sum -c --status || {
+      t "papirus-folders no coincide con su suma de verificación." "papirus-folders does not match its checksum."; echo
+      return 1
+    }
+    sudo install -Dm755 "$TMP/papirus-folders" /usr/local/bin/papirus-folders
+  fi
+  if [[ ! -d $dir/Papirus || ! -d $dir/Papirus-Dark || ! -d $dir/Papirus-Light ]]; then
+    # Última versión publicada: releases/latest redirige a …/tag/<versión>.
+    tag=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$PAPIRUS_URL/papirus-icon-theme/releases/latest")
+    tag=${tag##*/}
+    curl -fsSL "$PAPIRUS_URL/papirus-icon-theme/archive/refs/tags/$tag.tar.gz" -o "$TMP/papirus.tar.gz"
+    mkdir -p "$TMP/papirus" "$dir"
+    tar -xzf "$TMP/papirus.tar.gz" -C "$TMP/papirus" --strip-components=1
+    for theme in Papirus Papirus-Dark Papirus-Light; do
+      [[ -e $dir/$theme ]] && continue
+      cp -r "$TMP/papirus/$theme" "$dir/"
+      gtk-update-icon-cache -q "$dir/$theme" || true
+    done
+  fi
+  [[ $CONFIG_ACTION == keep ]] && return 0
+  # La plantilla cambia entre Papirus-Light y Papirus-Dark con el modo de la shell (de fábrica, claro).
+  gsettings set org.gnome.desktop.interface icon-theme Papirus-Light || true
+  gsettings set org.gnome.desktop.interface cursor-theme capitaine-cursors || true
+  gsettings set org.gnome.desktop.interface cursor-size 24 || true
 }
 
 # Destinos de la configuración de fábrica; los que ya existen se conservan o se reemplazan según CONFIG_ACTION.
@@ -411,6 +510,15 @@ place() {
   fi
   mkdir -p "$(dirname "$2")"
   cp -rv "$1" "$2"
+  localize "$2"
+}
+
+# Los comentarios de fábrica vienen en los dos idiomas, marcados --[es] y --[en] (o // y #): deja solo el elegido.
+localize() {
+  local keep=en drop=es
+  $ES && keep=es drop=en
+  find "$1" -type f -exec sed -i -E \
+    "/^[[:space:]]*(--|\/\/|#)\[$drop\]/d; s/^([[:space:]]*(--|\/\/|#))\[$keep\]/\1/" {} +
 }
 
 # Compositor y shell: reglas, atajos, barra, tema y paneles de OKARU.
@@ -422,8 +530,6 @@ factory_config() {
   # Los cambios hechos desde Ajustes ganan sobre config.toml: al reemplazar, también se apartan.
   local settings="${XDG_STATE_HOME:-$HOME/.local/state}/okaru/settings.toml"
   [[ $CONFIG_ACTION == replace && -e $settings ]] && backup "$settings"
-  # Sin KDE Connect, el widget del teléfono solo mostraría que falta (solo toca la línea de fábrica, no una propia).
-  $WANT_PHONE || sed -i 's/^end = \[ "tray", "cat", "phone", /end = [ "tray", "cat", /' "$okaru"
   # En Niri, la plantilla de Hyprland avisaría que falta hyprland.conf: se cambia por la de Niri.
   [[ $COMPOSITOR == niri ]] && sed -i 's/"hyprland", "hyprtoolkit", /"niri", /' "$okaru"
   [[ $CONFIG_ACTION == keep ]] && app_rules
@@ -444,16 +550,17 @@ app_rules() {
     awk '/^window-rule \{/ { block = ""; inside = 1; match_app = 0 }
       inside { block = block $0 "\n"; if (index($0, "dev\\\\.okaru")) match_app = 1 }
       inside && /^\}/ { if (match_app) printf "%s\n", block; inside = 0 }' "$factory/config.kdl" >"$dir/okaru/apps.kdl"
-    printf '\n// Reglas de ventana de las apps de OKARU (las agregó el instalador).\ninclude optional=true "okaru/apps.kdl"\n' >>"$dir/config.kdl"
+    printf '\n// %s\ninclude optional=true "okaru/apps.kdl"\n' \
+      "$(t "Reglas de ventana de las apps de OKARU (las agregó el instalador)." "Window rules for OKARU's apps (added by the installer).")" >>"$dir/config.kdl"
   else
     [[ -e $dir/hyprland.lua ]] || return 0 # el aviso lo da main (este paso corre en segundo plano)
     {
-      echo '-- Reglas de ventana de las apps de OKARU (las agregó el instalador).'
+      echo "-- $(t "Reglas de ventana de las apps de OKARU (las agregó el instalador)." "Window rules for OKARU's apps (added by the installer).")"
       grep -F 'dev\\.okaru' "$factory/oka/windowrules.lua"
       # Una flotante enfocada (Archivos) se dibuja encima de una maximizada (Valandy).
       sed -n '/^hl.on("window.active"/,/^end)/p' "$factory/oka/windowrules.lua"
     } >"$dir/okaru-apps.lua"
-    printf '\n-- Apps de OKARU\npcall(require, "okaru-apps")\n' >>"$dir/hyprland.lua"
+    printf '\n-- OKARU\npcall(require, "okaru-apps")\n' >>"$dir/hyprland.lua"
   fi
 }
 
@@ -466,6 +573,10 @@ default_apps() {
     # shellcheck disable=SC2046 # un tipo por palabra
     xdg-mime default "$app" $(grep "=$app\$" "$list" | cut -d= -f1)
   done
+  # Firefox por defecto, salvo que ya haya otro navegador elegido.
+  if ! grep -qs '^x-scheme-handler/https=' "$mimeapps"; then
+    xdg-mime default firefox.desktop x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
+  fi
   # Selector de archivos del sistema: el de okaru-files. La copia de usuario reemplaza entera a la del paquete,
   # así que parte de esa (o de lo mínimo) y solo cambia FileChooser.
   local portals="${XDG_CONFIG_HOME:-$HOME/.config}/xdg-desktop-portal/$COMPOSITOR-portals.conf"
@@ -491,6 +602,10 @@ default_apps() {
     grep -qs '^export VISUAL=' "$env" || echo 'export VISUAL=nvim' >>"$env"
     # Firefox y las apps GTK3 usan el selector del portal (okaru-files) solo con esta variable.
     grep -qs '^export GTK_USE_PORTAL=' "$env" || echo 'export GTK_USE_PORTAL=1' >>"$env"
+    local var
+    [[ $CONFIG_ACTION == keep ]] || for var in QT_QPA_PLATFORMTHEME=gtk3 XCURSOR_THEME=capitaine-cursors XCURSOR_SIZE=24 HYPRCURSOR_THEME=capitaine-cursors HYPRCURSOR_SIZE=24; do
+      grep -qs "^export ${var%%=*}=" "$env" || echo "export $var" >>"$env"
+    done
   fi
   systemctl --user daemon-reload
   systemctl --user enable okaru.service
@@ -505,18 +620,26 @@ system_font() {
     cp -v "$DEFAULTS_ROOT/fontconfig/50-okaru-font.conf" "$fc"
   fi
   fc-cache -f >/dev/null 2>&1 || true
-  gsettings set org.gnome.desktop.interface font-name 'JetBrainsMono Nerd Font 11' || true
-  gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font Mono 11' || true
+  gsettings set org.gnome.desktop.interface font-name 'JetBrainsMono Nerd Font Bold 11' || true
+  gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font Mono Bold 11' || true
 }
 
 # foot, Neovim (LazyVim), fastfetch y starship con el estilo de OKARU.
 terminal() {
   local config="${XDG_CONFIG_HOME:-$HOME/.config}"
   place "$DEFAULTS_ROOT/foot/foot.ini" "$config/foot/foot.ini"
+  # Los colores los escribe la shell al arrancar; hasta entonces foot daría error si su «include» no existe.
+  [[ -e $config/foot/themes/okaru ]] || install -Dm644 /dev/null "$config/foot/themes/okaru"
   # LazyVim descarga plugins y servidores de lenguaje la primera vez que se abre nvim.
   place "$DEFAULTS_ROOT/nvim" "$config/nvim"
   # Un foot.ini propio sin «font=» usa «monospace», que system_font ya apunta a JetBrainsMono.
+  local own_fastfetch=false
+  [[ -e $config/fastfetch && $CONFIG_ACTION != replace ]] && own_fastfetch=true
   place "$DEFAULTS_ROOT/fastfetch" "$config/fastfetch"
+  # El logo se centra con el texto, que depende de los discos y monitores de este equipo. Uno propio no se toca.
+  if ! $own_fastfetch; then
+    sed -i -E "s/(\"padding\": \{ \"top\": )[0-9]+/\1$(okaru-fastfetch --top)/" "$config/fastfetch/config.jsonc"
+  fi
   place "$DEFAULTS_ROOT/starship.toml" "$config/starship.toml"
   starship_init "$(getent passwd "$USER" | cut -d: -f7)" "$config" "${ZDOTDIR:-$HOME}" "$HOME"
 }
@@ -547,7 +670,8 @@ starship_init() {
   esac
   grep -qs 'starship init' "$rc" && return 0
   mkdir -p "$(dirname "$rc")"
-  printf '\n# OKARU: prompt con starship (al final, para cargarse después de la config de CachyOS)\n%s\n' "$line" >>"$rc"
+  printf '\n# %s\n%s\n' \
+    "$(t "OKARU: prompt con starship (al final, para cargarse después de la config de CachyOS)" "OKARU: starship prompt (at the end, so it loads after CachyOS's config)")" "$line" >>"$rc"
   t "starship agregado a $rc" "starship added to $rc"; echo
 }
 
@@ -596,6 +720,9 @@ finish() {
     "$(t "El idioma del sistema ($SYSTEM_LOCALE) se aplica al volver a entrar." "The system language ($SYSTEM_LOCALE) applies on your next login.")" "" \
     "$(t "Super + Espacio   lanzador" "Super + Space     launcher")" \
     "Super + Enter     terminal (foot)" \
+    "$(t "Super + T         terminal flotante" "Super + T         floating terminal")" \
+    "$(t "Super + B         navegador" "Super + B         web browser")" \
+    "Super + M         btop" \
     "$(t "Super + E         archivos (okaru-files)" "Super + E         files (okaru-files)")" \
     "$(t "Super + ,         ajustes de OKARU" "Super + ,         OKARU settings")" "" \
     "$custom"
@@ -617,6 +744,12 @@ main() {
   review
   title "$(t Instalación Installation)"
   run_step "$(t Paquetes Packages)" install_packages
+  run_step "$(t "Servicios: Bluetooth, impresión, energía y red" "Services: Bluetooth, printing, power and network")" services
+  if [[ $COMPOSITOR == hyprland ]]; then
+    run_step "$(t "Cabeceras de Hyprland para plugins (hyprpm)" "Hyprland headers for plugins (hyprpm)")" hyprpm_headers
+    [[ -e $TMP/hyprpm-pendiente ]] && note "$(t "  No se pudieron preparar: dentro de Hyprland, ejecuta «hyprpm update»." "  They could not be prepared: inside Hyprland, run «hyprpm update».")"
+  fi
+  run_step "$(t "AUR verificado (VAUR) en yay" "Verified AUR (VAUR) in yay")" vaur
   run_step "$(t "Idioma del sistema" "System language") ($SYSTEM_LOCALE)" system_locale
   run_step "$(t "Configuración de OKARU y de $(compositor_name)" "OKARU and $(compositor_name) configuration")" factory_config
   [[ $CONFIG_ACTION == keep ]] && ok "$(t "Se conserva tu configuración; la de fábrica queda en $DEFAULTS_ROOT" "Your configuration is kept; the factory one stays in $DEFAULTS_ROOT")"
@@ -624,6 +757,7 @@ main() {
     ! grep -rqsF 'dev\\.okaru' "$(config_target)" && note "$(t "  Tu hyprland.conf no se tocó: copia las reglas de las apps de $DEFAULTS_ROOT/hypr/oka/windowrules.lua" "  Your hyprland.conf was not touched: copy the app rules from $DEFAULTS_ROOT/hypr/oka/windowrules.lua")"
   run_step "$(t "Apps por defecto y servicio de la shell" "Default apps and shell service")" default_apps
   run_step "$(t "Fuente del sistema (JetBrainsMono Nerd Font)" "System font (JetBrainsMono Nerd Font)")" system_font
+  run_step "$(t "Iconos Papirus y cursores Capitaine" "Papirus icons and Capitaine cursors")" icons
   run_step "$(t "Terminal: foot, Neovim, fastfetch y starship" "Terminal: foot, Neovim, fastfetch and starship")" terminal
   if $WANT_GREETER; then run_step "$(t "OKARU Greeter con greetd" "OKARU Greeter with greetd")" greeter; fi
   finish

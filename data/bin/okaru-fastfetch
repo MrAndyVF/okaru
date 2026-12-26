@@ -1,0 +1,20 @@
+#!/bin/bash
+# Fastfetch en una ventana flotante del tamaño justo de su salida (como «About» de Omarchy).
+# okaru-fastfetch --top: solo imprime el margen superior del logo para este equipo (lo usa install.sh).
+
+# El texto crece con cada disco y cada monitor; el logo (26 líneas) se centra con él: 1 y 1 → 2 líneas; 4 y 2 → 4.
+disks=$(fastfetch -c none -s disk --logo none --pipe true 2>/dev/null | grep -c .)
+screens=$(cat /sys/class/drm/*/status 2>/dev/null | grep -cx connected)
+top=$(((disks + (screens > 0 ? screens : 1) + 2) / 2))
+[[ $1 == --top ]] && { echo "$top"; exit; }
+
+# Un logo propio conserva su margen.
+args=()
+grep -qs 'fastfetch/okaru.txt' "${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/config.jsonc" && args=(--logo-padding-top "$top")
+
+# Se mide una pasada previa: filas y columnas visibles (sin códigos de color; wc -L cuenta el ancho doble de 郁).
+out=$(fastfetch --pipe false "${args[@]}" 2>/dev/null)
+cols=$(sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' <<<"$out" | wc -L)
+rows=$(wc -l <<<"$out")
+exec foot --app-id okaru-fastfetch --window-size-chars="$((cols + 1))x$((rows + 1))" \
+  bash -c 'out=$(fastfetch --pipe false "$@"); printf "\e[?25l%s" "$out"; read -rsn1' _ "${args[@]}"

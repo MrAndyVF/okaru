@@ -1,4 +1,5 @@
-# OKARU: prompt de starship con 郁 como símbolo.
+#[es] OKARU: prompt de starship con 郁 como símbolo.
+#[en] OKARU: starship prompt with 郁 as its symbol.
 add_newline = true
 
 [username]

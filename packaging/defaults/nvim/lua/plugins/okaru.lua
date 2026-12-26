@@ -1,4 +1,5 @@
--- OKARU: tema de la paleta activa, bordes cuadrados, animaciones suaves y el 郁 en la portada.
+--[es] OKARU: tema de la paleta activa, bordes cuadrados, animaciones suaves y el 郁 en la portada.
+--[en] OKARU: active palette theme, square borders, smooth animations and 郁 on the start screen.
 local border = "single"
 
 return {
@@ -39,7 +40,8 @@ return {
            O K A R U            ]],
         },
       },
-      -- Curvas con salida suave, como las animaciones de la shell.
+      --[es] Curvas con salida suave, como las animaciones de la shell.
+      --[en] Curves that ease out, like the shell's animations.
       animate = { easing = "outCubic", fps = 120 },
       scroll = { animate = { duration = { step = 10, total = 180 }, easing = "outCubic" } },
       indent = { animate = { easing = "outCubic", duration = { step = 15, total = 300 } } },
@@ -60,6 +62,7 @@ return {
     },
   },
 
-  -- Bash: los scripts de OKARU y del sistema (LazyVim no trae su servidor de serie).
+  --[es] Bash: los scripts de OKARU y del sistema (LazyVim no trae su servidor de serie).
+  --[en] Bash: OKARU and system scripts (LazyVim does not ship its server by default).
   { "neovim/nvim-lspconfig", opts = { servers = { bashls = {} } } },
 }

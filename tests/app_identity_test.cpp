@@ -350,6 +350,21 @@ int main() {
   TEST_CHECK(resolvedSteamGame.id == "terraria");
   TEST_CHECK(resolvedSteamGame.startupWmClass == "steam_app_105600");
 
+  // Las terminales de los atajos son foot, aunque haya más entradas de foot, y se agrupan en una sola app.
+  const auto footEntries = std::array<DesktopEntry, 3>{
+      issueEntry("foot-server", "Foot Server", "foot"),
+      issueEntry("footclient", "Foot Client", "foot"),
+      issueEntry("foot", "Foot", "foot"),
+  };
+  const auto footApps = app_identity::resolveRunningApps(
+      std::array<std::string, 3>{"foot-floating", "foot-tiling", "okaru-fastfetch"}, footEntries
+  );
+  TEST_CHECK(footApps.size() == 1);
+  TEST_CHECK(footApps[0].entry.id == "foot");
+  TEST_CHECK(app_identity::matchesLower("foot-floating", "foot-tiling", {}, {}));
+  TEST_CHECK(app_identity::matchesLower("foot-floating", "foot", {}, {}));
+  TEST_CHECK(!app_identity::matchesLower("foot-server", "foot-tiling", {}, {}));
+
   testAppImageOriginDetection();
 
   return 0;

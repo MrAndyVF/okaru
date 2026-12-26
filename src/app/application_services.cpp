@@ -45,6 +45,7 @@
 #include "pipewire/wireplumber_mixer.h"
 #include "render/animation/motion_service.h"
 #include "render/backend/render_backend.h"
+#include "render/core/color.h"
 #include "render/core/texture_manager.h"
 #include "scripting/plugin_ipc.h"
 #include "scripting/plugin_runtime_context.h"
@@ -52,6 +53,7 @@
 #include "shell/clipboard/clipboard_panel.h"
 #include "shell/greeter/greeter_appearance_sync.h"
 #include "shell/launcher/okaru_launcher_panel.h"
+#include "shell/lockscreen/okaru_lock_view.h"
 #include "shell/panel/plugin_panel.h"
 #include "shell/polkit/polkit_panel.h"
 #include "shell/session/session_ipc.h"
@@ -64,6 +66,7 @@
 #include "system/brightness_service.h"
 #include "system/distro_info.h"
 #include "system/easyeffects_service.h"
+#include "system/icon_resolver.h"
 #include "system/keyboard_backlight_service.h"
 #include "system/okaru_updates.h"
 #include "system/system_monitor_service.h"
@@ -721,6 +724,15 @@ void Application::initStyleThemeAndWayland() {
     // OKARU: las apps propias (okaru-calc, …) siguen el tema leyendo este archivo.
     const bool lightMode = m_themeService.isLightMode();
     okaru::theme::writeAppsPalette({.tokens = lightMode ? generated.light : generated.dark, .light = lightMode});
+    // OKARU: el icono de la app lleva el degradado primario → terciario de la paleta.
+    const auto& tokens = lightMode ? generated.light : generated.dark;
+    if (const auto from = tokens.find("primary"), to = tokens.find("tertiary");
+        from != tokens.end() && to != tokens.end()) {
+      const std::string icon = lockscreen::okaruIconPath(rgbHex(from->second), rgbHex(to->second));
+      if (!icon.empty() && IconResolver::setOverride("okaru", icon)) {
+        DeferredCall::callLater([this] { onIconThemeChanged(); });
+      }
+    }
     m_templateApplyService.apply(generated, mode, /*force=*/false, /*paletteChanged=*/colorsChanged);
     if (previousMode.has_value() && *previousMode != resolvedMode) {
       m_hookManager.fire(
@@ -1285,22 +1297,28 @@ void Application::initSystemBusServices() {
     }
 
     if (m_networkService != nullptr) {
-      m_networkService->setChangeCallback(
-          [this, shouldRefreshControlCenter](const NetworkState& state, NetworkChangeOrigin origin) {
-            // NetworkManager leaving or returning is not a radio toggle.
-            if (m_networkService->available()) {
-              onNetworkStateChangedForEvents(state, origin);
-            }
-            m_externalIpService.onNetworkChanged();
-            if (m_vpnAutoConnect != nullptr) {
-              m_vpnAutoConnect->onNetworkChanged();
-            }
-            m_bar.refresh();
-            if (shouldRefreshControlCenter()) {
-              m_panelManager.refresh();
-            }
-          }
-      );
+      m_networkService->setChangeCallback([this, shouldRefreshControlCenter,
+                                           wasConnected = m_networkService->state().connected](
+                                              const NetworkState& state, NetworkChangeOrigin origin
+                                          ) mutable {
+        // OKARU: sin red al arrancar, las plantillas de la comunidad no se descargaron: se piden al conectar.
+        if (state.connected && !wasConnected) {
+          m_communityTemplateService.sync(m_configService.config().theme.templates);
+        }
+        wasConnected = state.connected;
+        // NetworkManager leaving or returning is not a radio toggle.
+        if (m_networkService->available()) {
+          onNetworkStateChangedForEvents(state, origin);
+        }
+        m_externalIpService.onNetworkChanged();
+        if (m_vpnAutoConnect != nullptr) {
+          m_vpnAutoConnect->onNetworkChanged();
+        }
+        m_bar.refresh();
+        if (shouldRefreshControlCenter()) {
+          m_panelManager.refresh();
+        }
+      });
       if (m_networkService->hasStateSnapshot()) {
         m_prevWirelessEnabledForEvents = m_networkService->state().wirelessEnabled;
       }

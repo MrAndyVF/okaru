@@ -3,9 +3,10 @@ set -euo pipefail
 
 config_file="${XDG_CONFIG_HOME:-$HOME/.config}/cava/config"
 
+# Without a config, start one with just the theme (cava uses its defaults for the rest).
 if [ ! -f "$config_file" ]; then
-    echo "Error: cava config file not found at $config_file" >&2
-    exit 1
+    command -v cava >/dev/null || exit 0
+    : >"$config_file"
 fi
 
 write_if_changed() {

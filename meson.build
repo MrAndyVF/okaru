@@ -1377,7 +1377,8 @@ install_data('data/libexec/shim/sudo',
 )
 
 # OKARU: actualizador de pacman/AUR, Flatpak y Snap (lo usan el widget y el panel de Actualizaciones; sirve suelto en la terminal).
-install_data('data/bin/okaru-update',
+# okaru-fastfetch: fastfetch en una ventana flotante del tamaño de su salida (Super+Alt+F).
+install_data('data/bin/okaru-update', 'data/bin/okaru-fastfetch',
   install_dir: get_option('bindir'),
   install_mode: 'rwxr-xr-x',
 )
@@ -1744,6 +1745,11 @@ if build_tests
     args: ['tests/template_undo_signal_test.sh', meson.current_source_dir() / 'assets/templates'],
     workdir: meson.current_source_dir(),
   )
+  test('template_first_apply',
+    bash_program,
+    args: ['tests/template_first_apply_test.sh', meson.current_source_dir() / 'assets/templates'],
+    workdir: meson.current_source_dir(),
+  )
   test('font_sync_foot',
     bash_program,
     args: ['tests/font_sync_foot_test.sh', meson.current_source_dir() / 'assets/scripts/font-sync.sh'],
@@ -1762,7 +1768,7 @@ if build_tests
   test('install_place',
     bash_program,
     args: ['tests/install_place_test.sh', meson.current_source_dir() / 'install.sh',
-      meson.current_source_dir() / 'packaging/defaults/okaru/config.toml'],
+      meson.current_source_dir() / 'packaging/defaults'],
     workdir: meson.current_source_dir(),
   )
   test('install_app_rules',

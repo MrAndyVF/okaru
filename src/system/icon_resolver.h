@@ -49,6 +49,11 @@ public:
   std::string resolveStatusVector(const std::string& iconName, int targetSize);
   void invalidateMissingCache();
 
+  // OKARU: ruta que gana sobre el tema de iconos para `iconName` (el icono de OKARU con los colores de la paleta).
+  // Devuelve si cambió; quien muestra iconos debe refrescarse, como con un cambio de tema.
+  static bool setOverride(const std::string& iconName, const std::string& path);
+  static std::string overrideFor(const std::string& iconName);
+
   static bool checkThemeChanged();
   static bool checkThemePlanChanged();
   static void invalidateThemeContent();
