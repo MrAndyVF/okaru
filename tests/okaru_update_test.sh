@@ -55,4 +55,8 @@ set +e; run >/dev/null; code=$?; set -e
 [[ $code == 3 ]] || fail "código de salida $code, se esperaba 3"
 grep -q '^snap ' "$calls" || grep -q 'snap refresh' "$calls" || fail "snap no corrió tras fallar yay"
 
+# Mensajes según el idioma de la sesión; sin español, inglés.
+grep -q '^Uso: ' <<<"$(LC_ALL=es_CO.UTF-8 run --help 2>/dev/null)" || fail "ayuda en español"
+grep -q '^Usage: ' <<<"$(LC_ALL=C run --help)" || fail "ayuda en inglés"
+
 echo "okaru-update: OK"

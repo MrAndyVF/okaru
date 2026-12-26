@@ -3,8 +3,11 @@
 # Cada paso corre aunque falle el anterior; el código de salida es el del último paso que falló.
 set -uo pipefail
 
+# Mensajes en español o en inglés, según el idioma de la sesión.
+t() { if [[ ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} == es* ]]; then printf '%s\n' "$1"; else printf '%s\n' "$2"; fi; }
+
 usage() {
-  cat <<'EOF'
+  t "$(cat <<'EOF'
 Uso: okaru-update [opciones]
 
   (sin opciones)        actualiza pacman/AUR, Flatpak y Snap
@@ -17,6 +20,20 @@ Uso: okaru-update [opciones]
       --no-snap         no tocar Snap
   -h, --help            esta ayuda
 EOF
+)" "$(cat <<'EOF'
+Usage: okaru-update [options]
+
+  (no options)          updates pacman/AUR, Flatpak and Snap
+  -c, --check           lists what is pending per channel, without updating (exits 2 if there is nothing)
+  -y, --noconfirm       no questions: pkexec for root and --noconfirm (background mode)
+      --ignore A,B      packages, Flatpak apps or snaps that are not updated
+      --aur-helper H    yay, paru or pacman (default: yay, then paru, otherwise pacman)
+      --no-aur          pacman only, even if there is an AUR helper
+      --no-flatpak      leave Flatpak alone
+      --no-snap         leave Snap alone
+  -h, --help            this help
+EOF
+)"
 }
 
 check=false yes=false ignore="" helper="" flatpak=true snap=true
@@ -32,7 +49,7 @@ while (($#)); do
     --no-flatpak) flatpak=false ;;
     --no-snap) snap=false ;;
     -h | --help) usage; exit 0 ;;
-    *) printf 'okaru-update: opción desconocida: %s\n' "$1" >&2; usage >&2; exit 64 ;;
+    *) t "okaru-update: opción desconocida: $1" "okaru-update: unknown option: $1" >&2; usage >&2; exit 64 ;;
   esac
   shift
 done
@@ -44,7 +61,7 @@ skip_ignored() { awk -v ignore="$ignore" 'BEGIN { n = split(ignore, a, ","); for
 if [[ -z $helper ]]; then
   if has yay; then helper=yay; elif has paru; then helper=paru; else helper=pacman; fi
 fi
-[[ $helper != pacman ]] && ! has "$helper" && { printf 'okaru-update: no se encontró %s\n' "$helper" >&2; exit 69; }
+[[ $helper != pacman ]] && ! has "$helper" && { t "okaru-update: no se encontró $helper" "okaru-update: $helper not found" >&2; exit 69; }
 has flatpak || flatpak=false
 has snap || snap=false
 root=sudo
@@ -68,7 +85,7 @@ if $check; then
   [[ $helper != pacman ]] && list "AUR ($helper)" "$(LC_ALL=C "$helper" -Qua 2>/dev/null | skip_ignored)"
   $flatpak && list Flatpak "$(flatpak_pending)"
   $snap && list Snap "$(snap_pending)"
-  ((found)) || { echo "okaru-update: todo al día"; exit 2; }
+  ((found)) || { t "okaru-update: todo al día" "okaru-update: everything is up to date"; exit 2; }
   exit 0
 fi
 
@@ -105,7 +122,7 @@ if $flatpak; then
     run flatpak update -y --noninteractive
   else
     mapfile -t refs < <(flatpak_pending)
-    if ((${#refs[@]})); then run flatpak update -y --noninteractive "${refs[@]}"; else echo "Nada que actualizar."; fi
+    if ((${#refs[@]})); then run flatpak update -y --noninteractive "${refs[@]}"; else t "Nada que actualizar." "Nothing to update."; fi
   fi
 fi
 
@@ -115,7 +132,7 @@ if $snap; then
     run "$root" snap refresh
   else
     mapfile -t snaps < <(snap_pending)
-    if ((${#snaps[@]})); then run "$root" snap refresh "${snaps[@]}"; else echo "Nada que actualizar."; fi
+    if ((${#snaps[@]})); then run "$root" snap refresh "${snaps[@]}"; else t "Nada que actualizar." "Nothing to update."; fi
   fi
 fi
 
