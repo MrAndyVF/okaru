@@ -422,8 +422,12 @@ services() {
 hyprpm_headers() {
   local version
   version=$(pacman -Q hyprland | cut -d' ' -f2)
-  yes | hyprpm update || true
-  if ! sudo grep -qsF "Version: ${version%-*}" "/var/cache/hyprpm/$USER/headersRoot/share/pkgconfig/hyprland.pc"; then
+  # hyprpm termina con «sudo -k»: borraría el permiso y el resto del instalador esperaría una contraseña que no se ve.
+  mkdir -p "$TMP/hyprpm"
+  printf '#!/bin/sh\n[ "$1" = -k ] && exit 0\nexec %s "$@"\n' "$(command -v sudo)" >"$TMP/hyprpm/sudo"
+  chmod +x "$TMP/hyprpm/sudo"
+  yes | PATH="$TMP/hyprpm:$PATH" hyprpm update || true
+  if ! grep -qsF "Version: ${version%-*}" "/var/cache/hyprpm/$USER/headersRoot/share/pkgconfig/hyprland.pc"; then
     : >"$TMP/hyprpm-pendiente" # corre en segundo plano: main se entera por este archivo
     t "hyprpm no pudo preparar las cabeceras de Hyprland $version" "hyprpm could not prepare the headers for Hyprland $version"; echo
   fi
