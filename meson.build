@@ -1745,6 +1745,11 @@ if build_tests
     args: ['tests/template_undo_signal_test.sh', meson.current_source_dir() / 'assets/templates'],
     workdir: meson.current_source_dir(),
   )
+  test('template_first_apply',
+    bash_program,
+    args: ['tests/template_first_apply_test.sh', meson.current_source_dir() / 'assets/templates'],
+    workdir: meson.current_source_dir(),
+  )
   test('font_sync_foot',
     bash_program,
     args: ['tests/font_sync_foot_test.sh', meson.current_source_dir() / 'assets/scripts/font-sync.sh'],

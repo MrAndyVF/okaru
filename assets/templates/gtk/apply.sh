@@ -26,10 +26,8 @@ theme_exists() {
 ensure_gtk_css_import() {
     local gtk_css="$1" colors_file="$2" label="$3"
 
-    if [ ! -f "$colors_file" ]; then
-        echo "Error: $label okaru.css not found at $colors_file" >&2
-        return 1
-    fi
+    # The other GTK template may be disabled or not rendered yet (gtk3 runs before gtk4 the first time).
+    [ -f "$colors_file" ] || return 0
 
     if [ -e "$gtk_css" ] || [ -L "$gtk_css" ]; then
         local content
@@ -96,24 +94,9 @@ main() {
 
     mkdir -p "$config_dir/gtk-3.0" "$config_dir/gtk-4.0"
 
-    local gtk3_ok=true gtk4_ok=true
-    if ! ensure_gtk_css_import \
-            "$config_dir/gtk-3.0/gtk.css" "$config_dir/gtk-3.0/okaru.css" "GTK3"; then
-        gtk3_ok=false
-    fi
-    if ! ensure_gtk_css_import \
-            "$config_dir/gtk-4.0/gtk.css" "$config_dir/gtk-4.0/okaru.css" "GTK4"; then
-        gtk4_ok=false
-    fi
-
-    [ "$gtk3_ok" = "true" ] && echo "GTK3 colors applied successfully"
-    [ "$gtk4_ok" = "true" ] && echo "GTK4 colors applied successfully"
-
-    if [ "$gtk3_ok" = "true" ] && [ "$gtk4_ok" = "true" ]; then
-        sync_gtk_theme "$mode"
-    else
-        exit 1
-    fi
+    ensure_gtk_css_import "$config_dir/gtk-3.0/gtk.css" "$config_dir/gtk-3.0/okaru.css" "GTK3"
+    ensure_gtk_css_import "$config_dir/gtk-4.0/gtk.css" "$config_dir/gtk-4.0/okaru.css" "GTK4"
+    sync_gtk_theme "$mode"
 }
 
 main "$@"

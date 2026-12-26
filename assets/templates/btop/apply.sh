@@ -3,9 +3,10 @@ set -euo pipefail
 
 config_file="${XDG_CONFIG_HOME:-$HOME/.config}/btop/btop.conf"
 
+# btop only writes its config on first exit: without one, start it with just the theme (btop fills in the rest).
 if [ ! -f "$config_file" ]; then
-    echo "Warning: btop config file not found at $config_file" >&2
-    exit 0
+    command -v btop >/dev/null || exit 0
+    : >"$config_file"
 fi
 
 write_if_changed() {

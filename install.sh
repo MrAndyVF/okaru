@@ -18,7 +18,8 @@ readonly COMMON_PACKAGES=(foot xdg-desktop-portal-gtk noto-fonts ttf-liberation 
   # base-devel: compilar del AUR y plugins de Hyprland. El resto, Neovim (LazyVim): buscador, git, analizadores de
   # sintaxis (se compilan con gcc) y servidores de Mason (npm, unzip).
   base-devel neovim lazygit tree-sitter-cli ripgrep fd gcc nodejs npm unzip
-  btop capitaine-cursors gtk-update-icon-cache yay) # gtk-update-icon-cache lo usa papirus-folders
+  # adw-gtk-theme: sin él, las apps GTK3 (y las Qt, que lo siguen) no toman la paleta.
+  adw-gtk-theme btop capitaine-cursors gtk-update-icon-cache yay) # gtk-update-icon-cache lo usa papirus-folders
 # Las dependencias opcionales de la shell y de sus apps, para tener la experiencia completa. Fuera a propósito:
 # snapd (solo está en el AUR) y paru (hace lo mismo que yay).
 readonly FULL_PACKAGES=(
@@ -591,7 +592,7 @@ default_apps() {
     # Firefox y las apps GTK3 usan el selector del portal (okaru-files) solo con esta variable.
     grep -qs '^export GTK_USE_PORTAL=' "$env" || echo 'export GTK_USE_PORTAL=1' >>"$env"
     local var
-    [[ $CONFIG_ACTION == keep ]] || for var in XCURSOR_THEME=capitaine-cursors XCURSOR_SIZE=24 HYPRCURSOR_THEME=capitaine-cursors HYPRCURSOR_SIZE=24; do
+    [[ $CONFIG_ACTION == keep ]] || for var in QT_QPA_PLATFORMTHEME=gtk3 XCURSOR_THEME=capitaine-cursors XCURSOR_SIZE=24 HYPRCURSOR_THEME=capitaine-cursors HYPRCURSOR_SIZE=24; do
       grep -qs "^export ${var%%=*}=" "$env" || echo "export $var" >>"$env"
     done
   fi

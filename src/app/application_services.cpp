@@ -1297,22 +1297,28 @@ void Application::initSystemBusServices() {
     }
 
     if (m_networkService != nullptr) {
-      m_networkService->setChangeCallback(
-          [this, shouldRefreshControlCenter](const NetworkState& state, NetworkChangeOrigin origin) {
-            // NetworkManager leaving or returning is not a radio toggle.
-            if (m_networkService->available()) {
-              onNetworkStateChangedForEvents(state, origin);
-            }
-            m_externalIpService.onNetworkChanged();
-            if (m_vpnAutoConnect != nullptr) {
-              m_vpnAutoConnect->onNetworkChanged();
-            }
-            m_bar.refresh();
-            if (shouldRefreshControlCenter()) {
-              m_panelManager.refresh();
-            }
-          }
-      );
+      m_networkService->setChangeCallback([this, shouldRefreshControlCenter,
+                                           wasConnected = m_networkService->state().connected](
+                                              const NetworkState& state, NetworkChangeOrigin origin
+                                          ) mutable {
+        // OKARU: sin red al arrancar, las plantillas de la comunidad no se descargaron: se piden al conectar.
+        if (state.connected && !wasConnected) {
+          m_communityTemplateService.sync(m_configService.config().theme.templates);
+        }
+        wasConnected = state.connected;
+        // NetworkManager leaving or returning is not a radio toggle.
+        if (m_networkService->available()) {
+          onNetworkStateChangedForEvents(state, origin);
+        }
+        m_externalIpService.onNetworkChanged();
+        if (m_vpnAutoConnect != nullptr) {
+          m_vpnAutoConnect->onNetworkChanged();
+        }
+        m_bar.refresh();
+        if (shouldRefreshControlCenter()) {
+          m_panelManager.refresh();
+        }
+      });
       if (m_networkService->hasStateSnapshot()) {
         m_prevWirelessEnabledForEvents = m_networkService->state().wirelessEnabled;
       }

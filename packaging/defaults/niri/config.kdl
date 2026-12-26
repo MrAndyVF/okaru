@@ -51,6 +51,9 @@ environment {
     //[es] Firefox y las apps GTK3 usan el selector del portal (okaru-files) solo con esta variable.
     //[en] Firefox and GTK3 apps only use the portal file chooser (okaru-files) with this variable.
     GTK_USE_PORTAL "1"
+    //[es] Las apps Qt toman los colores y los iconos del tema GTK, que sigue la paleta.
+    //[en] Qt apps take their colors and icons from the GTK theme, which follows the palette.
+    QT_QPA_PLATFORMTHEME "gtk3"
 }
 
 hotkey-overlay {
