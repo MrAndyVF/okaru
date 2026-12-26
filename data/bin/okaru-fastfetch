@@ -1,0 +1,8 @@
+#!/bin/bash
+# Fastfetch en una ventana flotante del tamaño justo de su salida (como «About» de Omarchy).
+# Se mide una pasada previa: filas y columnas visibles (sin códigos de color; wc -L cuenta el ancho doble de 郁).
+out=$(fastfetch --pipe false 2>/dev/null)
+cols=$(sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' <<<"$out" | wc -L)
+rows=$(wc -l <<<"$out")
+exec foot --app-id okaru-fastfetch --window-size-chars="$((cols + 1))x$((rows + 1))" \
+  bash -c 'out=$(fastfetch --pipe false); printf "\e[?25l%s" "$out"; read -rsn1'

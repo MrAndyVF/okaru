@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Logo temporal de OKARU: glifo 郁 de Noto Sans CJK (SIL OFL 1.1) convertido a trazo. Se reemplazará. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 1093 1093">
-  <path fill="#ffffff" transform="translate(58.4 926.9) scale(1 -1)" d="M431 308V224H230V308ZM431 389H230V468H431ZM244 845C235 806 225 768 213 731H47V644H180C139 547 85 463 17 402C34 383 63 340 73 320C98 344 121 370 143 399V-73H230V144H431V31C431 18 427 15 414 14C402 14 359 14 315 15C326 -7 339 -44 342 -67C409 -67 452 -66 481 -52C511 -38 520 -14 520 29V552H236C251 582 264 612 276 644H563V731H306C316 762 324 794 332 827ZM600 786V-84H690V697H840C811 618 773 513 736 434C829 349 855 275 855 215C856 179 849 153 829 141C818 133 803 130 788 130C770 129 745 129 718 131C733 105 741 66 742 41C771 40 802 40 826 43C852 46 875 53 893 66C929 90 945 138 945 204C944 274 923 354 827 446C872 535 921 651 959 747L893 789L879 786Z"/>
+<!-- Icono de OKARU: 郁 dibujado sobre una rejilla de 32 con trazos de 3 unidades enteras, para que a 32 y 64 px los
+     bordes caigan justo en los píxeles. La shell cambia las paradas del degradado por los colores de la paleta. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="okaru" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7095c8"/>
+      <stop offset="1" stop-color="#c89570"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#okaru)">
+    <path d="M1 5H18V8H1z"/>
+    <path d="M8 1H11.4L4.6 18.5L2.6 20L0.6 17.4z"/>
+    <path fill-rule="evenodd" d="M5 12H17V29Q17 31 15 31H12V28H14V26H8V31H5zM8 15V17H14V15zM8 20V23H14V20z"/>
+    <path d="M20 3H31V6L27.4 14Q31 17 31 21.5Q31 26 27 26H25V23H26.6Q28 23 28 21.4Q28 18 24.2 15L28 6H23V31H20z"/>
+  </g>
 </svg>

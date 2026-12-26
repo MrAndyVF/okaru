@@ -15,6 +15,7 @@ fail() {
 work_dir=$(mktemp -d)
 trap 'rm -rf "$work_dir"' EXIT
 
+t() { printf '%s' "$2"; }
 eval "$(sed -n '/^app_rules() {/,/^}/p' "$installer")"
 config_target() { echo "$work_dir/$COMPOSITOR"; }
 defaults_dir() { echo "$defaults/$([[ $COMPOSITOR == niri ]] && echo niri || echo hypr)"; }

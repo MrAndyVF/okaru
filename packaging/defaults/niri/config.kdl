@@ -1,6 +1,9 @@
-// OKARU (郁) — configuración de fábrica de Niri. install.sh la copia a ~/.config/niri/config.kdl.
-// La shell arranca sola con la sesión (niri-session → graphical-session.target → okaru.service).
-// Referencia de opciones: https://yalter.github.io/niri/Configuration:-Introduction
+//[es] OKARU (郁) — configuración de fábrica de Niri. install.sh la copia a ~/.config/niri/config.kdl.
+//[en] OKARU (郁) — Niri factory configuration. install.sh copies it to ~/.config/niri/config.kdl.
+//[es] La shell arranca sola con la sesión (niri-session → graphical-session.target → okaru.service).
+//[en] The shell starts with the session (niri-session → graphical-session.target → okaru.service).
+//[es] Referencia de opciones: https://yalter.github.io/niri/Configuration:-Introduction
+//[en] Option reference: https://yalter.github.io/niri/Configuration:-Introduction
 
 input {
     keyboard {
@@ -33,6 +36,11 @@ layout {
     }
 }
 
+cursor {
+    xcursor-theme "capitaine-cursors"
+    xcursor-size 24
+}
+
 prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
@@ -40,7 +48,8 @@ environment {
     TERMINAL "foot"
     EDITOR "nvim"
     VISUAL "nvim"
-    // Firefox y las apps GTK3 usan el selector del portal (okaru-files) solo con esta variable.
+    //[es] Firefox y las apps GTK3 usan el selector del portal (okaru-files) solo con esta variable.
+    //[en] Firefox and GTK3 apps only use the portal file chooser (okaru-files) with this variable.
     GTK_USE_PORTAL "1"
 }
 
@@ -48,7 +57,8 @@ hotkey-overlay {
     skip-at-startup
 }
 
-// Esquinas rectas, como la shell.
+//[es] Esquinas rectas, como la shell.
+//[en] Square corners, like the shell.
 window-rule {
     geometry-corner-radius 0
     clip-to-geometry true
@@ -61,7 +71,8 @@ window-rule {
     default-window-height { fixed 920; }
 }
 
-// Apps de OKARU
+//[es] Apps de OKARU
+//[en] OKARU apps
 window-rule {
     match app-id="^dev\\.okaru\\.Calculator$"
     open-floating true
@@ -123,7 +134,8 @@ window-rule {
     open-maximized true
 }
 
-// Ventanas un poco translúcidas, como en Hyprland; el lector PDF opaco.
+//[es] Ventanas un poco translúcidas, como en Hyprland; el lector PDF opaco.
+//[en] Slightly translucent windows, like in Hyprland; the PDF reader stays opaque.
 window-rule {
     opacity 0.95
 }
@@ -131,6 +143,27 @@ window-rule {
 window-rule {
     match app-id="^dev\\.okaru\\.Pdf$"
     opacity 1.0
+}
+
+//[es] Terminal flotante (Super+T y btop)
+//[en] Floating terminal (Super+T and btop)
+window-rule {
+    match app-id="^foot-floating$"
+    open-floating true
+    default-column-width { fixed 1550; }
+    default-window-height { fixed 950; }
+}
+
+//[es] Fastfetch (Super+Alt+F): del tamaño de su contenido, que fija foot
+//[en] Fastfetch (Super+Alt+F): sized to its content, set by foot
+window-rule {
+    match app-id="^okaru-fastfetch$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="^(foot-floating|foot-tiling|okaru-fastfetch)$"
+    opacity 0.85
 }
 
 // LocalSend
@@ -141,7 +174,8 @@ window-rule {
     default-window-height { fixed 800; }
 }
 
-// Selector de archivos del portal y selectores que la app abre por su cuenta (p. ej. Epic Games Launcher)
+//[es] Selector de archivos del portal y selectores que la app abre por su cuenta (p. ej. Epic Games Launcher)
+//[en] Portal file chooser and choosers an app opens itself (e.g. Epic Games Launcher)
 window-rule {
     match app-id="^xdg-desktop-portal(-gtk|-gnome)?$"
     match title="^(Open File|Open Files|Open Folder|Select File|Select Folder|Save File|Save As|Abrir archivo|Abrir carpeta|Seleccionar archivo|Seleccionar carpeta|Guardar como)$"
@@ -155,7 +189,8 @@ window-rule {
     open-floating true
 }
 
-// Steam: los popups flotan (como mucho 1000×850), la ventana principal va en columna a todo lo ancho
+//[es] Steam: los popups flotan (como mucho 1000×850), la ventana principal va en columna a todo lo ancho
+//[en] Steam: popups float (at most 1000×850), the main window is a full-width column
 window-rule {
     match app-id="^steam$"
     exclude title="^Steam$"
@@ -180,19 +215,22 @@ window-rule {
     open-focused false
 }
 
-// Juegos de Steam en pantalla completa
+//[es] Juegos de Steam en pantalla completa
+//[en] Steam games in fullscreen
 window-rule {
     match app-id="^steam_app_"
     open-fullscreen true
 }
 
-// Launchers de juegos a todo lo ancho (Heroic, Faugus, Prism y Epic Games Launcher nativo)
+//[es] Launchers de juegos a todo lo ancho (Heroic, Faugus, Prism y Epic Games Launcher nativo)
+//[en] Full-width game launchers (Heroic, Faugus, Prism and native Epic Games Launcher)
 window-rule {
     match app-id="^(heroic|io\\.github\\.Faugus\\.faugus-launcher|org\\.prismlauncher\\.PrismLauncher|EpicGamesLauncher)$"
     default-column-width { proportion 1.0; }
 }
 
-// Utilidades del sistema flotantes
+//[es] Utilidades del sistema flotantes
+//[en] Floating system utilities
 window-rule {
     match app-id="^(pavucontrol|blueman-manager|nm-connection-editor|org\\.gnome\\.FileRoller|org\\.gnome\\.DiskUtility|com\\.github\\.wwmm\\.easyeffects|org\\.kde\\.kdeconnect\\.app|nwg-look|qt[56]ct|goverlay|org\\.cachyos\\.(KernelManager|scx-manager|hello|cachyos-pi)|cachyos-pi|nvidia-settings|btrfs-assistant|io\\.missioncenter\\.MissionCenter)$"
     open-floating true
@@ -200,14 +238,16 @@ window-rule {
     default-window-height { fixed 720; }
 }
 
-// Fondo difuminado de OKARU en la vista general.
+//[es] Fondo difuminado de OKARU en la vista general.
+//[en] OKARU's blurred backdrop in the overview.
 layer-rule {
     match namespace="^okaru-backdrop"
     place-within-backdrop true
 }
 
 debug {
-    // Acciones de notificaciones y activar ventanas desde OKARU.
+    //[es] Acciones de notificaciones y activar ventanas desde OKARU.
+    //[en] Notification actions and activating windows from OKARU.
     honor-xdg-activation-with-invalid-serial
 }
 
@@ -215,7 +255,13 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Apps
-    Mod+Return hotkey-overlay-title="Terminal" { spawn "foot"; }
+    Mod+Return hotkey-overlay-title="Terminal" { spawn "foot" "--app-id" "foot-tiling"; }
+    Mod+T hotkey-overlay-title="Floating terminal" { spawn "foot" "--app-id" "foot-floating"; }
+    Mod+B hotkey-overlay-title="Web browser" { spawn "sh" "-c" "gtk-launch \"$(xdg-settings get default-web-browser)\""; }
+    Mod+Alt+F hotkey-overlay-title="Fastfetch" { spawn "okaru-fastfetch"; }
+    Mod+M hotkey-overlay-title="btop++" { spawn "foot" "--app-id" "foot-floating" "btop"; }
+    Ctrl+Alt+M { spawn "foot" "--app-id" "foot-floating" "btop"; }
+    Ctrl+Alt+Delete { spawn "foot" "--app-id" "foot-floating" "btop"; }
     Mod+E hotkey-overlay-title="Files" { spawn "okaru-files"; }
 
     // OKARU
@@ -232,12 +278,14 @@ binds {
     Mod+Alt+I hotkey-overlay-title="Caffeine" { spawn "okaru" "msg" "caffeine-toggle"; }
     Alt+Tab hotkey-overlay-title="Window switcher" { spawn "okaru" "msg" "window-switcher" "hold"; }
 
-    // Session
+    //[es] Sesión
+    //[en] Session
     Mod+Alt+L hotkey-overlay-title="Lock" { spawn "okaru" "msg" "session" "lock"; }
     Mod+Shift+E { quit; }
     Mod+Shift+P { power-off-monitors; }
 
-    // Audio, media and brightness
+    //[es] Audio, multimedia y brillo
+    //[en] Audio, media and brightness
     XF86AudioRaiseVolume allow-when-locked=true { spawn "okaru" "msg" "volume-up" "5"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "okaru" "msg" "volume-down" "5"; }
     XF86AudioMute allow-when-locked=true { spawn "okaru" "msg" "volume-mute"; }
@@ -249,12 +297,14 @@ binds {
     XF86MonBrightnessUp allow-when-locked=true { spawn "okaru" "msg" "brightness-up"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "okaru" "msg" "brightness-down"; }
 
-    // Screenshots
+    //[es] Capturas
+    //[en] Screenshots
     Print { spawn "okaru" "msg" "screenshot-region" "--annotate"; }
     Ctrl+Print { spawn "okaru" "msg" "screenshot-fullscreen"; }
     Alt+Print { spawn "okaru" "msg" "screenshot-window"; }
 
-    // Windows
+    //[es] Ventanas
+    //[en] Windows
     Mod+Q repeat=false { close-window; }
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
@@ -262,7 +312,8 @@ binds {
     Mod+O repeat=false { toggle-overview; }
     Mod+W { toggle-column-tabbed-display; }
 
-    // Focus and move (arrows or H/J/K/L)
+    //[es] Foco y mover (flechas o H/J/K/L)
+    //[en] Focus and move (arrows or H/J/K/L)
     Mod+Left  { focus-column-left; }
     Mod+Down  { focus-window-or-workspace-down; }
     Mod+Up    { focus-window-or-workspace-up; }
@@ -280,12 +331,14 @@ binds {
     Mod+Shift+K     { move-window-up-or-to-workspace-up; }
     Mod+Shift+L     { move-column-right; }
 
-    // Columns
+    //[es] Columnas
+    //[en] Columns
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
     Mod+C { center-column; }
 
-    // Size
+    //[es] Tamaño
+    //[en] Size
     Mod+R { switch-preset-column-width; }
     Mod+Shift+R { reset-window-height; }
     Mod+Minus { set-column-width "-10%"; }
@@ -293,7 +346,8 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
 
-    // Monitors
+    //[es] Monitores
+    //[en] Monitors
     Mod+Ctrl+Left  { focus-monitor-left; }
     Mod+Ctrl+Right { focus-monitor-right; }
     Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
@@ -322,6 +376,7 @@ binds {
     Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
 }
 
-// OKARU: pantallas y workspaces que administra Ajustes.
+//[es] OKARU: pantallas y workspaces que administra Ajustes.
+//[en] OKARU: displays and workspaces managed by Settings.
 include optional=true "okaru/outputs.kdl"
 include optional=true "okaru/workspaces.kdl"

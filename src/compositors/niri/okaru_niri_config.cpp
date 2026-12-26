@@ -2,6 +2,7 @@
 
 #include "compositors/niri/niri_runtime.h"
 #include "core/process/process.h"
+#include "i18n/i18n.h"
 
 #include <algorithm>
 #include <array>
@@ -181,7 +182,7 @@ namespace okaru::niri {
     if (!text.empty() && !text.ends_with('\n')) {
       text.push_back('\n');
     }
-    text += "\n// OKARU: pantallas y workspaces que administra Ajustes.\n";
+    text += std::format("\n// {}\n", i18n::tr("okaru.config-comments.niri-includes"));
     text += std::format("include optional=true \"{}\"\n", kOutputsInclude);
     text += std::format("include optional=true \"{}\"\n", kWorkspacesInclude);
     return text;
@@ -208,10 +209,11 @@ namespace okaru::niri {
     }
     // Archivos vacíos para que Niri no avise en cada recarga de que faltan.
     for (const auto& [path, what] :
-         {std::pair{outputsPath(), "Pantallas"}, std::pair{workspacesPath(), "Workspaces"}}) {
+         {std::pair{outputsPath(), "okaru.config-comments.niri-outputs"},
+          std::pair{workspacesPath(), "okaru.config-comments.niri-workspaces"}}) {
       if (!fs::exists(path, ec)) {
         fs::create_directories(path.parent_path(), ec);
-        std::ofstream(path) << std::format("// OKARU: lo administra Ajustes → {}.\n", what);
+        std::ofstream(path) << std::format("// {}\n", i18n::tr(what));
       }
     }
     // Se valida el archivo final junto al original: los include relativos se resuelven igual.
@@ -335,8 +337,7 @@ namespace okaru::niri {
   std::string serializeOutputs(
       const std::vector<OutputRule>& rules, std::string_view primary, const std::vector<OutputInfo>& infos
   ) {
-    std::string out =
-        "// OKARU: lo administra Ajustes → Pantallas. Los cambios a mano se pierden al guardar desde ahí.\n";
+    std::string out = std::format("// {}\n", i18n::tr("okaru.config-comments.niri-outputs"));
     for (const auto& rule : rules) {
       const auto info = std::ranges::find(infos, rule.output, &OutputInfo::name);
       const bool byIdentity = info != infos.end() && !info->identity.empty();
@@ -479,7 +480,7 @@ namespace okaru::niri {
   }
 
   std::string serializeWorkspaces(const std::vector<NamedWorkspace>& workspaces) {
-    std::string out = "// OKARU: lo administra Ajustes → Workspaces. Niri los crea en este orden.\n";
+    std::string out = std::format("// {}\n", i18n::tr("okaru.config-comments.niri-workspaces"));
     for (const auto& ws : workspaces) {
       if (ws.output.empty()) {
         out += std::format("\nworkspace {}\n", kdlString(ws.name));

@@ -1,5 +1,7 @@
--- Tus atajos propios. OKARU nunca reescribe este archivo.
--- Va después de oka.binds, así que puede sobrescribir cualquier atajo de fábrica:
+--[es] Tus atajos propios. OKARU nunca reescribe este archivo.
+--[en] Your own shortcuts. OKARU never rewrites this file.
+--[es] Va después de oka.binds, así que puede sobrescribir cualquier atajo de fábrica:
+--[en] It loads after oka.binds, so it can override any factory shortcut:
 --
 --   hl.unbind("SUPER + B")
 --   hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"))

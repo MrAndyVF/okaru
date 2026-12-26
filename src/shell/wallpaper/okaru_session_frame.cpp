@@ -1,6 +1,7 @@
 #include "shell/wallpaper/okaru_session_frame.h"
 
 #include "compositors/hyprland/okaru_hypr_options.h"
+#include "i18n/i18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -151,10 +152,9 @@ namespace okaru::session_frame {
   std::string hyprBackgroundLua(const Color& color) {
     const auto ch = [](float v) { return static_cast<int>(std::lround(std::clamp(v, 0.0F, 1.0F) * 255.0F)); };
     return std::format(
-        "-- Generado por OKARU: tono medio del fondo desenfocado, el color de la pantalla hasta que la shell pinta el\n"
-        "-- fondo al iniciar sesión. Lo aplica hypr/okaru.lua (plantilla de colores).\n"
+        "-- {}\n"
         "return {{ background_color = \"rgb({:02x}{:02x}{:02x})\" }}\n",
-        ch(color.r), ch(color.g), ch(color.b)
+        i18n::tr("okaru.config-comments.hypr-background"), ch(color.r), ch(color.g), ch(color.b)
     );
   }
 

@@ -2,6 +2,7 @@
 
 #include "core/files/resource_paths.h"
 #include "system/desktop_entry.h"
+#include "system/icon_resolver.h"
 #include "util/string_utils.h"
 
 namespace internal_apps {
@@ -50,10 +51,11 @@ namespace internal_apps {
   }
 
   [[nodiscard]] AppMetadata metadataFromDefinition(const InternalAppDefinition& app) {
-    return AppMetadata{
-        .displayName = std::string(app.displayName),
-        .iconPath = paths::assetPath(app.iconAssetPath).string(),
-    };
+    std::string iconPath = IconResolver::overrideFor("okaru");
+    if (iconPath.empty()) {
+      iconPath = paths::assetPath(app.iconAssetPath).string();
+    }
+    return AppMetadata{.displayName = std::string(app.displayName), .iconPath = std::move(iconPath)};
   }
 
   std::optional<AppMetadata> metadataForAppId(std::string_view appId) {

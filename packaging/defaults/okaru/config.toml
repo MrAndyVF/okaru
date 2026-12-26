@@ -1,13 +1,16 @@
-# OKARU — configuración de fábrica (la deja el instalador). Referencia de opciones: okaru config export full
-# Los cambios hechos desde Ajustes van a ~/.local/state/okaru/settings.toml y tienen prioridad sobre este archivo.
+#[es] OKARU — configuración de fábrica (la deja el instalador). Referencia de opciones: okaru config export full
+#[en] OKARU — factory configuration (left by the installer). Option reference: okaru config export full
+#[es] Los cambios hechos desde Ajustes van a ~/.local/state/okaru/settings.toml y tienen prioridad sobre este archivo.
+#[en] Changes made in Settings go to ~/.local/state/okaru/settings.toml and take priority over this file.
 
 [bar.default]
 background_opacity = 0.7
 start = [ "workspaces", "media" ]
-center = [ "clock", "weather" ]
+center = [ "updates", "clock", "weather", "notifications" ]
 end = [ "tray", "cat", "phone", "input_volume", "capture", "control-center" ]
 
-    # Scroll sobre las zonas vacías de la barra cambia de espacio de trabajo
+    #[es] Scroll sobre las zonas vacías de la barra cambia de espacio de trabajo
+    #[en] Scrolling over the bar's empty areas switches workspace
     [bar.default.dead_zone.actions]
     scroll_up = "workspace-switch prev"
     scroll_down = "workspace-switch next"

@@ -20,10 +20,12 @@ require("lazy").setup({
     { import = "plugins" },
   },
   defaults = { lazy = false, version = false },
-  -- okaru no existe hasta el primer arranque de la shell: mientras tanto, habamax.
+  --[es] okaru no existe hasta el primer arranque de la shell: mientras tanto, habamax.
+  --[en] okaru does not exist until the shell first starts: habamax until then.
   install = { colorscheme = { "okaru", "habamax" } },
   checker = { enabled = true, notify = false },
-  -- Ningún plugin de LazyVim necesita luarocks.
+  --[es] Ningún plugin de LazyVim necesita luarocks.
+  --[en] No LazyVim plugin needs luarocks.
   rocks = { enabled = false },
   ui = { border = "single", backdrop = 100 },
   performance = {
