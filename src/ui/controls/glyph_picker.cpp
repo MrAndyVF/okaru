@@ -85,14 +85,14 @@ public:
     auto* glyph = static_cast<Glyph*>(flex->userData());
 
     if (selected) {
-      flex->setFill(colorSpecFromRole(ColorRole::Primary));
+      flex->setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
       if (glyph != nullptr) {
-        glyph->setColor(colorSpecFromRole(ColorRole::OnPrimary));
+        glyph->setColor(colorSpecFromRole(ColorRole::OnPrimaryContainer));
       }
     } else if (hovered) {
-      flex->setFill(colorSpecFromRole(ColorRole::Hover));
+      flex->setFill(colorSpecFromRole(ColorRole::SurfaceContainerHighest));
       if (glyph != nullptr) {
-        glyph->setColor(colorSpecFromRole(ColorRole::OnHover));
+        glyph->setColor(colorSpecFromRole(ColorRole::OnSurface));
       }
     } else {
       flex->clearFill();

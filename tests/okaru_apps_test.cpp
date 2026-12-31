@@ -2,6 +2,10 @@
 #include "system/okaru_apps.h"
 
 #include <cassert>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <random>
 #include <string>
 
 using namespace okaru::apps;
@@ -37,5 +41,21 @@ int main() {
   assert(hidden.find("NoDisplay=false") == std::string::npos);
   assert(hidden.find("NoDisplay=x") != std::string::npos);
   assert(hideInText(hidden, false) == "[Desktop Entry]\nName=App\n\n[Desktop Action new]\nNoDisplay=x\n");
+
+  // Ida y vuelta: el id va sin extensión, el archivo la lleva, y una entrada sin ella no cuenta.
+  const auto dir =
+      std::filesystem::temp_directory_path() / ("okaru-apps-test-" + std::to_string(std::random_device{}()));
+  std::filesystem::create_directories(dir);
+  for (const char* name : {"XDG_CONFIG_HOME", "XDG_CONFIG_DIRS", "XDG_DATA_HOME", "XDG_DATA_DIRS"}) {
+    setenv(name, dir.c_str(), 1);
+  }
+  assert(!setDefault({"image/png"}, "dev.okaru.Viewer").has_value());
+  assert(loadDefaults().get("image/png") == "dev.okaru.Viewer");
+  std::string saved;
+  std::getline(std::ifstream(dir / "mimeapps.list") >> std::ws, saved, '\0');
+  assert(saved == "[Default Applications]\nimage/png=dev.okaru.Viewer.desktop\n");
+  std::ofstream(dir / "mimeapps.list") << "[Default Applications]\nimage/png=roto\n";
+  assert(loadDefaults().get("image/png").empty());
+  std::filesystem::remove_all(dir);
   return 0;
 }

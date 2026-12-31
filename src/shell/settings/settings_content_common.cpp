@@ -3,6 +3,7 @@
 #include "config/config_service.h"
 #include "config/config_types.h"
 #include "i18n/i18n.h"
+#include "render/scene/rect_node.h"
 #include "shell/settings/settings_content.h"
 #include "ui/builders.h"
 #include "ui/controls/scroll_view.h"
@@ -10,6 +11,7 @@
 #include "ui/style.h"
 #include "util/string_utils.h"
 
+#include <algorithm>
 #include <cmath>
 #include <format>
 #include <unordered_set>
@@ -18,9 +20,57 @@
 namespace settings {
 
   namespace {
-    // Cards sit on the Surface window background and hold controls that fill SurfaceContainer at full
-    // opacity, so a full-strength card fill would match them. Mixing the theme's own elevated tone
-    // partway toward Surface keeps the palette hue and still reads distinct from those controls.
+    // Filas de un grupo: una línea fina entre cada dos filas visibles. Las líneas se colocan al maquetar, así una
+    // fila que se oculta (filtros) se lleva la suya. Los recuadros con relleno propio no llevan línea.
+    class SettingsRows final : public Flex {
+    public:
+      Node* addChild(std::unique_ptr<Node> child) override {
+        auto* row = dynamic_cast<Flex*>(child.get());
+        Node* raw = Flex::addChild(std::move(child));
+        if (row != nullptr && row->paddingLeft() <= 0.0F) {
+          auto line = std::make_unique<RectNode>();
+          line->setParticipatesInLayout(false);
+          line->setHitTestVisible(false);
+          m_lines.emplace_back(raw, static_cast<RectNode*>(Flex::addChild(std::move(line))));
+        }
+        return raw;
+      }
+
+      std::unique_ptr<Node> removeChild(Node* child) override {
+        const auto it = std::ranges::find(m_lines, child, &std::pair<Node*, RectNode*>::first);
+        if (it != m_lines.end()) {
+          RectNode* line = it->second;
+          m_lines.erase(it);
+          (void)Flex::removeChild(line);
+        }
+        return Flex::removeChild(child);
+      }
+
+    protected:
+      void doLayout(Renderer& renderer) override {
+        Flex::doLayout(renderer);
+        placeLines();
+      }
+      void doArrange(Renderer& renderer, const LayoutRect& rect) override {
+        Flex::doArrange(renderer, rect);
+        placeLines();
+      }
+
+    private:
+      void placeLines() {
+        const Color color = colorForRole(ColorRole::OutlineVariant);
+        bool first = true;
+        for (const auto& [row, line] : m_lines) {
+          const bool shown = row->visible() && row->participatesInLayout();
+          line->setStyle(RoundedRectStyle{.fill = color, .border = color});
+          line->setPosition(0.0F, std::round(row->y() - gap() * 0.5F));
+          line->setFrameSize(shown && !first ? width() : 0.0F, Style::hairlineWidth);
+          first = first && !shown;
+        }
+      }
+
+      std::vector<std::pair<Node*, RectNode*>> m_lines;
+    };
   } // namespace
 
   bool settingEntryHasEffectiveOverride(const SettingEntry& entry, const ConfigService& configService) {
@@ -46,27 +96,48 @@ namespace settings {
     });
   }
 
-  Flex* addSettingsCard(Flex& parent, std::string_view title, float scale) {
-    Flex* bodyRaw = nullptr;
-    auto card = ui::column(
-        {
-            .align = FlexAlign::Stretch,
-            .gap = Style::spaceSm * scale,
-            .configure =
-                [scale](Flex& container) {
-                  container.setPadding(Style::spaceSm * scale, Style::spaceMd * scale);
-                  container.setCardStyle(scale, kCardFillOpacity);
-                },
-        },
-        makeLabel(title, Style::fontSizeTitle * scale, colorSpecFromRole(ColorRole::OnSurface), FontWeight::Bold),
-        ui::column({
-            .out = &bodyRaw,
-            .align = FlexAlign::Stretch,
-            .gap = Style::spaceSm * scale,
-        })
+  std::unique_ptr<Flex> makeGroupTitle(std::string_view title, float scale) {
+    return ui::row(
+        {.align = FlexAlign::Center, .gap = Style::spaceSm * scale},
+        ui::box({
+            .fill = colorSpecFromRole(ColorRole::Primary),
+            .width = Style::accentMarkWidth * scale,
+            .height = Style::fontSizeTitle * scale,
+        }),
+        makeLabel(title, Style::fontSizeTitle * scale, colorSpecFromRole(ColorRole::OnSurface), FontWeight::Bold)
     );
-    parent.addChild(std::move(card));
-    return bodyRaw;
+  }
+
+  Flex* addSettingsCard(Flex& parent, std::string_view title, float scale) {
+    auto rows = std::make_unique<SettingsRows>();
+    rows->setDirection(FlexDirection::Vertical);
+    rows->setAlign(FlexAlign::Stretch);
+    rows->setGap(Style::spaceLg * scale);
+    Flex* rowsRaw = rows.get();
+    parent.addChild(
+        ui::column(
+            {
+                .align = FlexAlign::Stretch,
+                .gap = Style::spaceMd * scale,
+                .configure = [scale](
+                                 Flex& group
+                             ) { group.setPadding(Style::spaceMd * scale, 0.0F, Style::spaceLg * scale, 0.0F); },
+            },
+            makeGroupTitle(title, scale), ui::separator({.thickness = Style::hairlineWidth}), std::move(rows)
+        )
+    );
+    return rowsRaw;
+  }
+
+  std::unique_ptr<Flex> makePageHeading(std::string_view title, std::string_view hint, float scale) {
+    auto heading = ui::column(
+        {.align = FlexAlign::Start, .gap = Style::spaceXs * scale},
+        makeLabel(title, Style::fontSizeDisplay * scale, colorSpecFromRole(ColorRole::OnSurface), FontWeight::Bold)
+    );
+    if (!hint.empty()) {
+      heading->addChild(makeLabel(hint, Style::fontSizeBody * scale, colorSpecFromRole(ColorRole::OnSurfaceVariant)));
+    }
+    return heading;
   }
 
   void updateSettingsStatusBanner(Flex& banner, Label& message, std::string_view text, bool error) {

@@ -195,6 +195,7 @@ private:
   double m_lastPointerX = 0.0;
   double m_lastPointerY = 0.0;
   bool m_hasPointerPosition = false;
+  bool m_skipGrabMotion = false; // OKARU
   wl_surface* m_lastKeyboardSurface = nullptr;
 
   // Touch

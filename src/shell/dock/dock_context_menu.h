@@ -44,6 +44,8 @@ namespace shell::dock {
     std::function<void(std::size_t windowIndex, bool minimized)> setWindowMinimized;
     std::function<void(const DesktopAction&)> launchAction;
     std::function<void(bool pinned)> setEntryPinned;
+    std::function<void()> launchNew;           // OKARU: otra ventana de una app abierta
+    std::function<void(int signal)> signalApp; // OKARU: terminar o matar el proceso; vacío si no se conoce
     std::function<void()> closeMenu;
   };
 

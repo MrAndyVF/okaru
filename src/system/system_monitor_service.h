@@ -7,6 +7,7 @@
 #include <chrono>
 #include <condition_variable>
 #include <cstdint>
+#include <filesystem>
 #include <memory>
 #include <mutex>
 #include <optional>
@@ -84,6 +85,9 @@ public:
   void releaseCpuTemp();
   void retainCpuCores();
   void releaseCpuCores();
+  // OKARU: hay una GPU de la que se podrán leer datos, aunque todavía no haya ninguna muestra.
+  [[nodiscard]] bool hasGpu() const;
+  [[nodiscard]] static bool hasReadableGpu(const std::filesystem::path& drmRoot = "/sys/class/drm");
   void retainGpuTemp();
   void releaseGpuTemp();
   void retainGpuUsage();
@@ -167,6 +171,7 @@ private:
   [[nodiscard]] static std::optional<std::array<double, 3>> readLoadAvg();
 
   [[nodiscard]] SystemConfig::MonitorConfig pollConfig() const;
+  void wakeSampler();
 
   std::atomic<bool> m_running{false};
   std::atomic<int> m_cpuTempRefs{0};

@@ -37,6 +37,9 @@ namespace okaru::niri {
   [[nodiscard]] std::filesystem::path outputsPath();
   [[nodiscard]] std::filesystem::path workspacesPath();
 
+  // Escribe al lado, valida con Niri y reemplaza de forma atómica: Niri nunca lee un archivo a medias ni uno inválido.
+  [[nodiscard]] std::optional<std::string> writeValidated(const std::filesystem::path& path, const std::string& text);
+
   // ¿El config.kdl ya carga los dos archivos de OKARU?
   [[nodiscard]] bool hasOkaruIncludes(std::string_view configText);
   // Texto de config.kdl con las dos líneas include añadidas al final.

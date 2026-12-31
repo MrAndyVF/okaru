@@ -679,12 +679,15 @@ struct DockConfig {
   std::int32_t marginEdge = 0;         // distance from the nearest screen edge (floats the dock when > 0)
   bool shadow = true;                  // use the global shell shadow
   bool showRunning = true;             // also show running apps not in pinned list
+  bool showRecents = true;             // OKARU: últimas apps cerradas que no están fijadas
+  bool showTrash = true;               // OKARU: papelera al final del dock
   bool autoHide = false;               // slide out when not hovered (overlay mode)
   bool smartAutoHide = false;          // hide while the active workspace has windows; show when it is empty
   std::string layer = "top";           // top | overlay
 
   [[nodiscard]] constexpr bool isAutoHideEnabled() const noexcept { return autoHide || smartAutoHide; }
   bool reserveSpace = true;         // reserve compositor exclusive zone; applies with or without auto_hide
+  bool desktopLayout = true;        // OKARU: con dock, ventanas flotantes que no lo tapan (layout "Escritorio")
   float activeScale = 1.0F;         // focused app icon scale
   float inactiveScale = 0.85F;      // non-focused app icon scale
   bool magnification = true;        // magnify icons near the pointer (macOS-style)

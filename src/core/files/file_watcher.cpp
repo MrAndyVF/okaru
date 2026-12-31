@@ -32,7 +32,8 @@ FileWatcher::watch(const std::filesystem::path& filePath, Callback callback, Wat
     wd = it->second;
     m_dirWdRefCount[wd]++;
   } else {
-    auto maybe_wd = inotify.watch(dir.c_str(), IN_MODIFY | IN_CLOSE_WRITE | IN_CREATE | IN_MOVED_TO);
+    auto maybe_wd =
+        inotify.watch(dir.c_str(), IN_MODIFY | IN_CLOSE_WRITE | IN_CREATE | IN_MOVED_TO | IN_MOVED_FROM | IN_DELETE);
     if (!maybe_wd.has_value()) {
       kLog.warn("failed to watch directory '{}'", dir);
       return 0;
@@ -73,8 +74,7 @@ void FileWatcher::dispatch() {
       std::string_view name(event->name);
       for (auto& [id, entry] : m_watches) {
         if (entry.dirWd == event->wd
-            && entry.filename == name
-            && eventMatchesTrigger(entry.trigger, event->mask)
+            && (entry.filename.empty() || (entry.filename == name && eventMatchesTrigger(entry.trigger, event->mask)))
             && !std::ranges::contains(triggered, id))
           triggered.push_back(id);
       }

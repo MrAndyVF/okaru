@@ -1,6 +1,7 @@
 #include "compositors/hyprland/okaru_hypr_layouts.h"
 
 #include "compositors/hyprland/hyprland_runtime.h"
+#include "compositors/hyprland/okaru_hypr_desktop.h"
 #include "compositors/hyprland/okaru_hypr_options.h"
 
 #include <algorithm>
@@ -8,6 +9,7 @@
 #include <format>
 #include <regex>
 #include <sstream>
+#include <vector>
 
 namespace okaru::hypr {
   namespace {
@@ -31,27 +33,38 @@ namespace okaru::hypr {
       return response;
     }
 
-    std::string globalLayout(compositors::hyprland::HyprlandRuntime& runtime) {
-      const auto json = runtime.requestJson("j/getoption general:layout");
-      return json && json->contains("str") && (*json)["str"].is_string() ? (*json)["str"].get<std::string>()
-                                                                          : std::string{};
-    }
-
   } // namespace
 
-  bool isKnownLayout(std::string_view layout) { return std::ranges::find(kLayouts, layout) != kLayouts.end(); }
-
-  std::optional<std::string> resolveLayout(std::string_view current, std::string_view target) {
+  std::optional<std::string> resolveLayout(std::string_view current, std::string_view target, bool desktopAvailable) {
+    std::vector<std::string_view> cycle(kLayouts.begin(), kLayouts.end());
+    if (desktopAvailable) {
+      cycle.push_back(kDesktopLayout);
+    }
     if (target != "next" && target != "prev") {
-      return isKnownLayout(target) ? std::optional<std::string>(target) : std::nullopt;
+      const std::string_view name = target == "desktop" ? kDesktopLayout : target;
+      return std::ranges::contains(cycle, name) ? std::optional<std::string>(name) : std::nullopt;
     }
-    const auto it = std::ranges::find(kLayouts, current);
-    if (it == kLayouts.end()) { // un layout de Lua u otro desconocido entra al ciclo por un extremo
-      return std::string(target == "next" ? kLayouts.front() : kLayouts.back());
+    const auto it = std::ranges::find(cycle, current);
+    if (it == cycle.end()) { // un layout de Lua u otro desconocido entra al ciclo por un extremo
+      return std::string(target == "next" ? cycle.front() : cycle.back());
     }
-    const auto index = static_cast<std::size_t>(it - kLayouts.begin());
-    const std::size_t n = kLayouts.size();
-    return std::string(kLayouts[target == "next" ? (index + 1) % n : (index + n - 1) % n]);
+    const auto index = static_cast<std::size_t>(it - cycle.begin());
+    const std::size_t n = cycle.size();
+    return std::string(cycle[target == "next" ? (index + 1) % n : (index + n - 1) % n]);
+  }
+
+  std::string layoutNameKey(std::string_view layout) {
+    return "okaru.hypr-layout." + std::string(layout == kDesktopLayout ? "desktop" : layout);
+  }
+
+  std::string liveLayoutRule(std::string_view workspace, std::string_view layout) {
+    return ruleFor(std::format("r[{0}-{0}]", workspace), layout);
+  }
+
+  std::string generalLayout(compositors::hyprland::HyprlandRuntime& runtime) {
+    const auto json = runtime.requestJson("j/getoption general:layout");
+    return json && json->contains("str") && (*json)["str"].is_string() ? (*json)["str"].get<std::string>()
+                                                                       : std::string{};
   }
 
   std::string serializeLayoutsBlock(const WorkspaceLayouts& layouts) {
@@ -132,18 +145,23 @@ namespace okaru::hypr {
     if (layout == "monocle") {
       return "square";
     }
+    if (layout == kDesktopLayout) {
+      return "app-window";
+    }
     return "layout-grid";
   }
 
-  LayoutResult
-  setLayout(compositors::hyprland::HyprlandRuntime& runtime, std::string_view target, bool perWorkspace) {
+  LayoutResult setLayout(
+      compositors::hyprland::HyprlandRuntime& runtime, std::string_view target, bool perWorkspace,
+      const DesktopMode& desktop
+  ) {
     const auto ws = runtime.requestJson("j/activeworkspace");
     if (!ws || !ws->contains("id") || !(*ws)["id"].is_number_integer()) {
       return {.error = "Hyprland did not respond"};
     }
     const auto id = (*ws)["id"].get<long long>();
     const std::string current = ws->value("tiledLayout", std::string{});
-    const auto layout = resolveLayout(current, target);
+    const auto layout = resolveLayout(current, target, desktop.available);
     if (!layout) {
       return {.error = std::format("unknown layout: {}", target)};
     }
@@ -158,24 +176,27 @@ namespace okaru::hypr {
         return {.error = "special workspaces use the global layout"};
       }
       const std::string key = std::to_string(id);
-      if (const auto err = evalLua(runtime, ruleFor(key, *layout))) {
+      if (const auto err =
+              evalLua(runtime, liveLayoutRule(key, *layout) + "\nif okaru_desktop then okaru_desktop() end")) {
         return {.error = *err};
       }
-      // Si coincide con el general, el workspace ya lo sigue: la línea sobra.
-      if (*layout == globalLayout(runtime)) {
+      // Si coincide con el predeterminado, el workspace ya lo sigue: la línea sobra.
+      if (*layout == (desktop.byDefault ? std::string(kDesktopLayout) : generalLayout(runtime))) {
         layouts.erase(key);
       } else {
         layouts[key] = *layout;
       }
       next = replaceLayoutsBlock(text, layouts);
+    } else if (*layout == kDesktopLayout) {
+      next = replaceLayoutsBlock(text, {}); // dock.desktop_layout lo aplica a todos
     } else {
-      const std::string oldGlobal = globalLayout(runtime);
+      const std::string oldGlobal = generalLayout(runtime);
       if (const auto err = applyOption(runtime, "general:layout", *layout)) {
         return {.error = *err};
       }
       // Hasta que Hyprland relea el archivo, las reglas de antes siguen vivas: se igualan ya.
       for (const auto& [workspace, _] : layouts) {
-        (void)evalLua(runtime, ruleFor(workspace, *layout));
+        (void)evalLua(runtime, liveLayoutRule(workspace, *layout));
       }
       // Mismo criterio que Ajustes → Ventanas: el override guarda el valor de antes y se quita al volver a él.
       OptionValues bases;
@@ -192,12 +213,13 @@ namespace okaru::hypr {
       next = replaceLayoutsBlock(replaceOptionsBlock(text, values, bases), {});
     }
 
+    const bool byDefault = perWorkspace ? desktop.byDefault : *layout == kDesktopLayout;
     if (next != text) {
       if (const auto err = writeFileAtomic(path, next)) {
-        return {.layout = *layout, .error = *err};
+        return {.layout = *layout, .error = *err, .desktopByDefault = byDefault};
       }
     }
-    return {.layout = *layout};
+    return {.layout = *layout, .desktopByDefault = byDefault};
   }
 
 } // namespace okaru::hypr

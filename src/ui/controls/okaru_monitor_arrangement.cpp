@@ -20,7 +20,6 @@ namespace {
 
   constexpr float kPadding = 24.0F;    // margen alrededor de los monitores, en px de UI
   constexpr float kSnapPixels = 14.0F; // distancia de imán en pantalla
-  constexpr float kMonitorRadius = 8.0F;
 
   RoundedRectStyle rectStyle(const Color& fill, const Color& border, float borderWidth, float radius) {
     return RoundedRectStyle{
@@ -211,7 +210,7 @@ void OkaruMonitorArrangement::applyPalette() {
     const float alpha = m.disabled ? 0.35F : 1.0F;
     const Color fill = selected ? colorForRole(ColorRole::Primary, alpha) : colorForRole(ColorRole::SurfaceContainerHigh, alpha);
     const Color border = selected ? colorForRole(ColorRole::Primary) : colorForRole(ColorRole::OnSurfaceVariant, alpha);
-    m_visuals[i].rect->setStyle(rectStyle(fill, border, Style::borderWidth * 2.0F, kMonitorRadius * m_uiScale));
+    m_visuals[i].rect->setStyle(rectStyle(fill, border, Style::borderWidth * 2.0F, Style::scaledRadiusMd(m_uiScale)));
     const Color text = selected ? colorForRole(ColorRole::OnPrimary) : colorForRole(ColorRole::OnSurface, alpha);
     m_visuals[i].name->setColor(text);
     m_visuals[i].detail->setColor(text);

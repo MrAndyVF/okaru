@@ -62,7 +62,7 @@ private:
   Flex* m_root = nullptr;
   Flex* m_usageCard = nullptr;
   Flex* m_detailBar = nullptr;
-  Label* m_disabledLabel = nullptr;
+  Flex* m_disabledState = nullptr;
   Label* m_detailTitle = nullptr;
   Button* m_detailBackButton = nullptr;
   Segmented* m_rangePicker = nullptr;

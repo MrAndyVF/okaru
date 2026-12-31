@@ -90,10 +90,11 @@ namespace okaru::apps {
     const wl_data_device_listener kDeviceListener = {
         .data_offer = [](void* data, wl_data_device*, wl_data_offer* offer) { self(data)->onOffer(offer); },
         .enter =
-            [](void* data, wl_data_device*, std::uint32_t serial, wl_surface*, wl_fixed_t x, wl_fixed_t y,
+            [](void* data, wl_data_device*, std::uint32_t serial, wl_surface* surface, wl_fixed_t x, wl_fixed_t y,
                wl_data_offer* offer) {
               self(data)->onEnter(
-                  serial, offer, static_cast<float>(wl_fixed_to_double(x)), static_cast<float>(wl_fixed_to_double(y))
+                  serial, surface, offer, static_cast<float>(wl_fixed_to_double(x)),
+                  static_cast<float>(wl_fixed_to_double(y))
               );
             },
         .leave = [](void* data, wl_data_device*) { self(data)->onLeave(); },
@@ -204,13 +205,14 @@ namespace okaru::apps {
     }
   }
 
-  void FileDrop::onEnter(unsigned serial, wl_data_offer* offer, float x, float y) {
+  void FileDrop::onEnter(unsigned serial, wl_surface* surface, wl_data_offer* offer, float x, float y) {
     onLeave();
+    m_surface = surface;
     m_dragOffer = offer;
     if (offer == nullptr) {
       return;
     }
-    const bool accepted = m_uriOffers.contains(offer);
+    const bool accepted = m_uriOffers.contains(offer) && (!m_accept || m_accept(surface));
     wl_data_offer_accept(offer, serial, accepted ? kUriList : nullptr);
     if (m_version >= 3) {
       // Copiar o mover: lo decide la app al soltar (mismo disco, teclas); para el compositor basta aceptar.
@@ -218,7 +220,9 @@ namespace okaru::apps {
           accepted ? WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY | WL_DATA_DEVICE_MANAGER_DND_ACTION_MOVE : 0;
       wl_data_offer_set_actions(offer, actions, accepted ? WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY : 0);
     }
-    onMotionAt(x, y);
+    if (accepted) {
+      onMotionAt(x, y);
+    }
   }
 
   void FileDrop::onMotionAt(float x, float y) {
@@ -362,6 +366,7 @@ namespace okaru::apps {
     if (offer == nullptr) {
       return;
     }
+    DropFn claimed = m_onClaim ? m_onClaim() : DropFn{};
     std::vector<std::string> paths;
     const bool own = m_source != nullptr;
     int fds[2];
@@ -385,12 +390,13 @@ namespace okaru::apps {
       }
       dropOffer(offer);
       // En un hilo: el origen puede tardar (okaru-archive extrae antes de responder) y la ventana no se congela.
-      std::thread([this, alive = std::weak_ptr<int>(m_alive), fd = fds[0], x = m_lastX, y = m_lastY] {
+      std::thread([this, alive = std::weak_ptr<int>(m_alive), fd = fds[0], x = m_lastX, y = m_lastY,
+                   claimed = std::move(claimed)] {
         std::vector<std::string> read = parseUriList(readAll(fd));
         ::close(fd);
-        DeferredCall::callLater([this, alive, read = std::move(read), x, y] mutable {
+        DeferredCall::callLater([this, alive, read = std::move(read), x, y, claimed] mutable {
           if (!alive.expired()) {
-            deliver(std::move(read), x, y, false);
+            deliver(std::move(read), x, y, false, claimed);
           }
         });
       }).detach();
@@ -402,18 +408,20 @@ namespace okaru::apps {
     }
     // Fuera del despacho de Wayland: abrir puede reconstruir la escena o abrir diálogos.
     DeferredCall::callLater([this, alive = std::weak_ptr<int>(m_alive), paths = std::move(paths), x = m_lastX,
-                             y = m_lastY, own] mutable {
+                             y = m_lastY, own, claimed = std::move(claimed)] mutable {
       if (!alive.expired()) {
-        deliver(std::move(paths), x, y, own);
+        deliver(std::move(paths), x, y, own, claimed);
       }
     });
   }
 
-  void FileDrop::deliver(std::vector<std::string> paths, float x, float y, bool own) {
+  void FileDrop::deliver(std::vector<std::string> paths, float x, float y, bool own, const DropFn& claimed) {
     if (paths.empty()) {
       return;
     }
-    if (m_onDropAt) {
+    if (claimed) {
+      claimed(std::move(paths));
+    } else if (m_onDropAt) {
       // Las propias van como URI (no rutas): así sirven también las de gvfs (smb://, sftp://…).
       m_onDropAt(std::move(paths), x, y, own);
     } else if (m_onDrop) {

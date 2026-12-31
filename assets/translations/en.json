@@ -291,7 +291,7 @@
       "delete-title": "Delete clipboard item?"
     },
     "empty": {
-      "history-message": "No entries in the clipboard history.",
+      "history-message": "Copy some text or an image and it will show up here.",
       "history-title": "Clipboard history is empty",
       "no-matches-message": "No entries match the current filter.",
       "no-matches-title": "No matching entries"
@@ -330,6 +330,9 @@
     }
   },
   "control-center": {
+    "clear-confirm": "Clear all?",
+    "forget-confirm": "Forget?",
+    "open-settings": "Open Settings",
     "audio": {
       "application-volumes": "Application Volumes",
       "choose-effects-profile": "Choose a profile",
@@ -349,6 +352,7 @@
       "unavailable-title": "Audio unavailable"
     },
     "bluetooth": {
+      "off-hint": "Turn it on above to see your devices.",
       "accept": "Accept",
       "address": "Address",
       "auto-reconnect": "Auto-reconnect",
@@ -465,6 +469,8 @@
       "untitled": "Untitled notification"
     },
     "power": {
+      "empty-body": "This device has no battery, power profiles or battery-powered accessories.",
+      "empty-title": "Nothing to manage",
       "battery": "Battery",
       "charging": {
         "configured": "Configured: {limits}",
@@ -492,6 +498,7 @@
       "unknown-device": "Unknown device"
     },
     "screen-time": {
+      "disabled-title": "Screen time is off",
       "back": "Back",
       "disabled": "Screen time tracking is off. Enable it in Settings to record per-app usage.",
       "empty": "No app usage recorded yet. Focus a window to start tracking.",
@@ -499,7 +506,7 @@
       "hour-12": "12 PM",
       "hour-18": "6 PM",
       "hour-6": "6 AM",
-      "most-used": "MOST USED",
+      "most-used": "Most used",
       "range": {
         "14-days": "14 days",
         "3-days": "3 days",
@@ -786,8 +793,17 @@
   },
   "dock": {
     "actions": {
+      "new-window": "New Window",
+      "terminate": "Terminate Process",
+      "kill": "Kill Process",
       "close": "Close",
       "close-all": "Close All"
+    },
+    "trash": {
+      "title": "Trash",
+      "open": "Open",
+      "failed": "Could not move to the trash",
+      "empty": "Empty Trash…"
     },
     "launcher": "Launcher"
   },
@@ -1069,6 +1085,7 @@
       "stop": "Stop",
       "tab-capture": "Capture",
       "tab-record": "Recording",
+      "title": "Capture and record",
       "tooltip": "Capture",
       "tooltip-paused": "Paused · {time}",
       "tooltip-recording": "Recording · {time}",
@@ -1096,12 +1113,18 @@
       "reset": "Reset",
       "reset-confirm": "Reset layout?",
       "done": "Done",
-      "add": "Add",
       "add-title": "Add card",
       "back": "Back",
       "all-added": "All cards are already added.",
       "empty": "No cards. Press the pencil to add some.",
-      "size": "Size (S, M, L)",
+      "group-cards": "Information and controls",
+      "group-shortcuts": "Shortcuts: turn on or off with one click",
+      "edit-hint": "Select a card to move it, resize it or remove it. You can also drag it.",
+      "move-back": "Move back",
+      "move-forward": "Move forward",
+      "size-small": "Small",
+      "size-medium": "Medium",
+      "size-large": "Large",
       "remove": "Remove",
       "unavailable": "Unavailable",
       "disconnected": "Disconnected",
@@ -1150,8 +1173,7 @@
         "too-large": "Image too large",
         "too-large-body": "The image is {size} MB; the maximum is 6 MB.",
         "error": "Could not change the profile picture"
-      },
-      "drag": "Drag to move"
+      }
     },
     "network": {
       "open-vpn-manager": "Manage VPN",
@@ -1159,6 +1181,7 @@
       "vpn-connected": "Connected: {name}"
     },
     "ports": {
+      "stop-confirm": "Stop?",
       "title": "Network & ports",
       "listening": "Listening ports",
       "unknown-process": "Unknown process",
@@ -1235,8 +1258,9 @@
       "dwindle": "Dwindle",
       "master": "Master",
       "monocle": "Monocle",
-      "scope-workspace": "this workspace",
-      "scope-global": "whole system",
+      "desktop": "Desktop",
+      "scope-workspace": "only here",
+      "scope-global": "everywhere",
       "hint": "Left click: next · Right click: previous"
     },
     "updates": {
@@ -3310,6 +3334,10 @@
         "position": {
           "description": "Which screen edge the dock sits on"
         },
+        "desktop-layout": {
+          "label": "Desktop windows",
+          "description": "While the dock is on, windows float and stack like on a classic desktop, without covering the dock or the bar. You can still switch each workspace to a tiling layout"
+        },
         "reserve-space": {
           "description": "Push windows away from the dock edge"
         },
@@ -3323,6 +3351,14 @@
         "show-instance-count": {
           "description": "Show a badge with the number of open instances",
           "label": "Show Instance Count"
+        },
+        "show-recents": {
+          "description": "Keep the last apps you closed next to the separator",
+          "label": "Recent Apps"
+        },
+        "show-trash": {
+          "description": "Show the trash at the end of the dock",
+          "label": "Trash"
         },
         "show-running": {
           "description": "Show running applications that are not pinned",
@@ -5555,7 +5591,7 @@
           "workspaces-description": "Show workspace ID or name labels on workspaces with open windows and on the active workspace even when it is empty; other empty tags stay unlabeled"
         },
         "length": {
-          "description": "Spacer length in pixels",
+          "description": "Length in pixels",
           "label": "Length"
         },
         "match-adjacent-spacing": {
@@ -5950,6 +5986,7 @@
         "scripted": "Scripted",
         "session": "Session",
         "settings": "Settings",
+        "separator": "Separator",
         "spacer": "Spacer",
         "sysmon": "System Monitor",
         "taskbar": "Taskbar",
@@ -6079,6 +6116,46 @@
   },
   "ui": {
     "controls": {
+      "icon-button": {
+        "add": "Add",
+        "browse": "Browse…",
+        "choose-icon": "Choose icon",
+        "close": "Close",
+        "collapse": "Show less",
+        "configure": "Configure",
+        "connect": "Connect",
+        "copy": "Copy",
+        "delete": "Delete",
+        "disconnect": "Disconnect",
+        "edit-image": "Edit image",
+        "expand": "Show more",
+        "favorite": "Favorite",
+        "group": "Group",
+        "hide": "Hide",
+        "home": "Home folder",
+        "more": "More options",
+        "move-down": "Move down",
+        "move-up": "Move up",
+        "mute": "Mute",
+        "next": "Next",
+        "open": "Open",
+        "pair": "Pair",
+        "parent-folder": "Parent folder",
+        "pause": "Pause",
+        "pin": "Pin",
+        "play": "Play",
+        "player": "Choose player",
+        "previous": "Previous",
+        "refresh": "Refresh",
+        "remove": "Remove",
+        "repeat": "Repeat",
+        "routing": "Choose output",
+        "send": "Send",
+        "show": "Show",
+        "shuffle": "Shuffle",
+        "unmute": "Unmute",
+        "unpin": "Unpin"
+      },
       "search-picker": {
         "empty": "No results",
         "placeholder": "Search…"
@@ -6160,8 +6237,6 @@
     }
   },
   "window-switcher": {
-    "count": "{count} window",
-    "count-plural": "{count} windows",
     "empty": "No open windows",
     "hint": "Tab · Shift+Tab · Arrow keys · Release the shortcut modifier to switch · Esc to cancel",
     "title": "Windows"

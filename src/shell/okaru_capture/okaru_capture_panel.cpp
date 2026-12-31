@@ -72,20 +72,19 @@ void OkaruCapturePanel::create() {
   });
   auto top = ui::row({.align = FlexAlign::Center, .gap = Style::spaceSm * scale});
   top->addChild(
-      ui::segmented({
-          .options =
-              std::vector<ui::SegmentedOption>{
-                  {.label = tr("tab-capture"), .glyph = "camera", .tooltip = {}},
-                  {.label = tr("tab-record"), .glyph = "video", .tooltip = {}},
-              },
-          .selectedIndex = m_tab,
-          .scale = scale,
-          .equalSegmentWidths = true,
+      ui::glyph({
+          .glyph = "camera",
+          .glyphSize = Style::fontSizeTitle * scale,
+          .color = colorSpecFromRole(ColorRole::Primary),
+      })
+  );
+  top->addChild(
+      ui::label({
+          .text = tr("title"),
+          .fontSize = Style::fontSizeTitle * scale,
+          .fontWeight = FontWeight::Bold,
+          .color = colorSpecFromRole(ColorRole::Primary),
           .flexGrow = 1.0F,
-          .onChange = [this](std::size_t index) {
-            m_tab = index;
-            markDirty();
-          },
       })
   );
   if (!openedFromBar()) {
@@ -99,6 +98,22 @@ void OkaruCapturePanel::create() {
     );
   }
   root->addChild(std::move(top));
+  root->addChild(
+      ui::segmented({
+          .options =
+              std::vector<ui::SegmentedOption>{
+                  {.label = tr("tab-capture"), .glyph = "camera", .tooltip = {}},
+                  {.label = tr("tab-record"), .glyph = "video", .tooltip = {}},
+              },
+          .selectedIndex = m_tab,
+          .scale = scale,
+          .equalSegmentWidths = true,
+          .onChange = [this](std::size_t index) {
+            m_tab = index;
+            markDirty();
+          },
+      })
+  );
 
   root->addChild(ui::column({.out = &m_body, .align = FlexAlign::Stretch, .gap = Style::spaceSm * scale}));
   setRoot(std::move(root));

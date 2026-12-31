@@ -563,7 +563,7 @@ CommonWidgetOptions resolveCommonWidgetOptions(
     const BarConfig& bar, const WidgetConfig* widget, std::string_view widgetType, float barScale
 ) {
   CommonWidgetOptions options;
-  options.interactive = widgetType != "spacer";
+  options.interactive = widgetType != "spacer" && widgetType != "separator"; // OKARU: separator
   options.showTooltip = bar.showTooltip;
   options.contentScale = resolveWidgetContentScale(barScale, widget);
   options.fontScale = resolveWidgetFontScale(bar.fontScale, widget);

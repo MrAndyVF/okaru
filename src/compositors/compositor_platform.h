@@ -27,6 +27,7 @@ class WaylandWorkspaces;
 
 
 namespace compositors::hyprland {
+  class HyprlandRuntime;
   class HyprlandToplevelMapping;
 }
 
@@ -115,6 +116,8 @@ public:
   [[nodiscard]] std::optional<bool> hasUnminimizedToplevels(wl_output* outputFilter) const;
   void closeToplevel(zwlr_foreign_toplevel_handle_v1* handle);
   void closeToplevelInfo(const ToplevelInfo& window);
+  // OKARU: procesos dueños de esas ventanas, sin repetir ni contar la propia shell. Solo Hyprland los informa.
+  [[nodiscard]] std::vector<int> processesForWindows(const std::vector<ToplevelInfo>& windows) const;
   void focusCompositorWindow(const std::string& windowId, bool warpPointer = false) const;
 
   // Focus `output` before spawning (Hyprland) so clients follow the launch monitor.
@@ -198,6 +201,7 @@ public:
 
   [[nodiscard]] bool closeOverview() const;
 
+  [[nodiscard]] compositors::hyprland::HyprlandRuntime& hyprlandRuntime() noexcept; // OKARU
   [[nodiscard]] compositors::niri::NiriRuntime& niriRuntime() noexcept;
   [[nodiscard]] const compositors::niri::NiriRuntime& niriRuntime() const noexcept;
 

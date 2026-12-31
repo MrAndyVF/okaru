@@ -299,6 +299,7 @@ namespace settings {
           .radius = Style::scaledRadiusSm(scale),
           .visible = (row.*member).has_value(),
       });
+      clearBtnPtr->setTooltip(i18n::tr("ui.controls.icon-button.remove"));
       recorderPtr->setOnCommit([&row, member, persist, clearBtnPtr](KeyChord chord) {
         row.*member = chord;
         clearBtnPtr->setVisible(true);

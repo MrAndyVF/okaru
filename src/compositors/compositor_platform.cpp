@@ -29,6 +29,7 @@
 #include <optional>
 #include <string>
 #include <sys/types.h>
+#include <unistd.h>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -407,6 +408,10 @@ void CompositorPlatform::cleanup() {
 
 wl_display* CompositorPlatform::display() const noexcept { return m_wayland.display(); }
 
+compositors::hyprland::HyprlandRuntime& CompositorPlatform::hyprlandRuntime() noexcept {
+  return m_runtimeRegistry->hyprland();
+}
+
 compositors::niri::NiriRuntime& CompositorPlatform::niriRuntime() noexcept { return m_runtimeRegistry->niri(); }
 
 const compositors::niri::NiriRuntime& CompositorPlatform::niriRuntime() const noexcept {
@@ -712,6 +717,33 @@ void CompositorPlatform::closeToplevelInfo(const ToplevelInfo& window) {
     (void)m_workspaceMetadataBackend->closeWindowById(window.identifier);
     return;
   }
+}
+
+std::vector<int> CompositorPlatform::processesForWindows(const std::vector<ToplevelInfo>& windows) const {
+  std::vector<int> pids;
+  if (!compositors::isHyprland() || windows.empty()) {
+    return pids;
+  }
+  const auto clients = m_runtimeRegistry->hyprland().requestJson("j/clients");
+  if (!clients || !clients->is_array()) {
+    return pids;
+  }
+  for (const auto& window : windows) {
+    const auto id = compositorWindowIdForToplevelInfo(window);
+    if (!id) {
+      continue;
+    }
+    for (const auto& client : *clients) {
+      const int pid = client.value("pid", 0);
+      if (compositors::hyprland::windowIdsEqual(client.value("address", std::string()), *id)
+          && pid > 1
+          && pid != ::getpid()
+          && !std::ranges::contains(pids, pid)) {
+        pids.push_back(pid);
+      }
+    }
+  }
+  return pids;
 }
 
 bool CompositorPlatform::containsWlrToplevelHandle(zwlr_foreign_toplevel_handle_v1* handle) const {

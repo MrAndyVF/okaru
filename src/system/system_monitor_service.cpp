@@ -1054,6 +1054,10 @@ void SystemMonitorService::retainCpuCores() {
   // or, with every metric disabled, indefinitely. Bumping the generation under the wake mutex is
   // what makes the wait's predicate observe this; notifying alone would only be re-evaluated
   // against an unchanged predicate and sleep straight through to the old deadline.
+  wakeSampler();
+}
+
+void SystemMonitorService::wakeSampler() {
   {
     std::scoped_lock wakeLock{m_wakeMutex};
     m_wakeGeneration.fetch_add(1, std::memory_order_relaxed);
@@ -1069,15 +1073,27 @@ void SystemMonitorService::releaseCpuCores() {
   m_cpuCoreRefs.fetch_sub(1, std::memory_order_relaxed);
 }
 
-void SystemMonitorService::retainGpuTemp() { m_gpuTempRefs.fetch_add(1, std::memory_order_relaxed); }
+void SystemMonitorService::retainGpuTemp() {
+  if (m_gpuTempRefs.fetch_add(1, std::memory_order_relaxed) == 0) {
+    wakeSampler();
+  }
+}
 
 void SystemMonitorService::releaseGpuTemp() { m_gpuTempRefs.fetch_sub(1, std::memory_order_relaxed); }
 
-void SystemMonitorService::retainGpuUsage() { m_gpuUsageRefs.fetch_add(1, std::memory_order_relaxed); }
+void SystemMonitorService::retainGpuUsage() {
+  if (m_gpuUsageRefs.fetch_add(1, std::memory_order_relaxed) == 0) {
+    wakeSampler();
+  }
+}
 
 void SystemMonitorService::releaseGpuUsage() { m_gpuUsageRefs.fetch_sub(1, std::memory_order_relaxed); }
 
-void SystemMonitorService::retainGpuVram() { m_gpuVramRefs.fetch_add(1, std::memory_order_relaxed); }
+void SystemMonitorService::retainGpuVram() {
+  if (m_gpuVramRefs.fetch_add(1, std::memory_order_relaxed) == 0) {
+    wakeSampler();
+  }
+}
 
 void SystemMonitorService::releaseGpuVram() { m_gpuVramRefs.fetch_sub(1, std::memory_order_relaxed); }
 
@@ -1251,6 +1267,9 @@ void SystemMonitorService::samplingLoop() {
   auto nextCpu = Clock::now();
   auto nextCpuCores = Clock::now();
   auto nextGpu = Clock::now();
+  bool gpuTempWasPolled = false;
+  bool gpuUsageWasPolled = false;
+  bool gpuVramWasPolled = false;
   auto nextMemory = Clock::now();
   auto nextNetwork = Clock::now();
   auto nextDisk = Clock::now();
@@ -1283,6 +1302,15 @@ void SystemMonitorService::samplingLoop() {
     const bool pollGpuUsage = m_gpuUsageRefs.load(std::memory_order_relaxed) > 0;
     const bool pollGpuVram = m_gpuVramRefs.load(std::memory_order_relaxed) > 0;
     const bool gpuRetained = pollGpuTemp || pollGpuUsage || pollGpuVram;
+    // OKARU: quien empieza a mostrar la GPU no espera al siguiente turno para ver su primer dato.
+    if ((pollGpuTemp && !gpuTempWasPolled)
+        || (pollGpuUsage && !gpuUsageWasPolled)
+        || (pollGpuVram && !gpuVramWasPolled)) {
+      nextGpu = Clock::now();
+    }
+    gpuTempWasPolled = pollGpuTemp;
+    gpuUsageWasPolled = pollGpuUsage;
+    gpuVramWasPolled = pollGpuVram;
 
     if (!gpuEnabled) {
       releaseGpuReaders();
@@ -1623,6 +1651,24 @@ std::optional<SystemMonitorService::MemData> SystemMonitorService::readMemoryKb(
 std::optional<double> SystemMonitorService::readCpuTempCelsius(const SystemConfig::MonitorConfig& config) {
   const auto reading = readCpuTempSensor(config);
   return reading.reading.has_value() ? std::optional<double>{reading.reading->tempC} : std::nullopt;
+}
+
+bool SystemMonitorService::hasGpu() const { return pollConfig().gpuPollSeconds > 0.0F && hasReadableGpu(); }
+
+// Solo mira qué driver tiene cada tarjeta: no la despierta.
+bool SystemMonitorService::hasReadableGpu(const std::filesystem::path& drmRoot) {
+  namespace fs = std::filesystem;
+  std::error_code ec;
+  for (const auto& entry : fs::directory_iterator{drmRoot, ec}) {
+    if (!isDrmCardName(entry.path().filename().string())) {
+      continue;
+    }
+    const std::string driver = fs::read_symlink(entry.path() / "device" / "driver", ec).filename().string();
+    if (driver == "nvidia" || driver == "amdgpu" || driver == "i915" || driver == "xe") {
+      return true;
+    }
+  }
+  return false;
 }
 
 SystemMonitorService::NvidiaDisplayDeviceState SystemMonitorService::detectNvidiaPciDisplayDeviceState() {

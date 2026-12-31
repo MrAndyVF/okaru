@@ -438,15 +438,15 @@ namespace okaru::hypr {
   std::string readRulesText() { return readFile(rulesFilePath()); }
 
   std::optional<std::string> writeRulesText(
-      compositors::hyprland::HyprlandRuntime& runtime, const std::string& previous, const std::string& next
+      compositors::hyprland::HyprlandRuntime& runtime, const std::string& previous, const std::string& next,
+      const std::filesystem::path& path
   ) {
-    const auto path = rulesFilePath();
     if (auto err = writeAtomic(path, next)) {
       return err;
     }
     (void)runtime.request("reload");
     const auto errors = runtime.request("configerrors");
-    if (errors.has_value() && errors->find("windowrules.lua") != std::string::npos) {
+    if (errors.has_value() && errors->find(path.filename().string()) != std::string::npos) {
       (void)writeAtomic(path, previous);
       (void)runtime.request("reload");
       std::string message = *errors;

@@ -144,6 +144,10 @@ std::unique_ptr<Flex> PowerTab::create() {
   buildChargingCard(*content, scale);
   buildHealthCard(*content, scale);
   buildPeripheralsCard(*content, scale);
+  m_emptyState = static_cast<Flex*>(content->addChild(makeEmptyState(
+      "bolt", i18n::tr("control-center.power.empty-title"), i18n::tr("control-center.power.empty-body"), scale
+  )));
+  syncEmptyState();
 
   m_root->addChild(std::move(scroll));
 
@@ -396,6 +400,7 @@ void PowerTab::buildPeripheralsCard(Flex& root, float scale) {
 }
 
 void PowerTab::onClose() {
+  m_emptyState = nullptr;
   m_root = nullptr;
   m_statusCard = nullptr;
   m_statusGlyph = nullptr;
@@ -439,6 +444,18 @@ void PowerTab::doUpdate(Renderer& /*renderer*/) {
   syncPowerProfiles();
   syncBatteryHealth();
   rebuildPeripherals();
+  syncEmptyState();
+}
+
+// Equipo sin batería, perfiles ni periféricos: el panel lo dice en vez de quedar en blanco.
+void PowerTab::syncEmptyState() {
+  if (m_emptyState == nullptr) {
+    return;
+  }
+  const auto& siblings = m_emptyState->parent()->children();
+  m_emptyState->setVisible(std::ranges::none_of(siblings, [this](const auto& node) {
+    return node.get() != m_emptyState && node->visible();
+  }));
 }
 
 void PowerTab::rebuildChargeLimits() {

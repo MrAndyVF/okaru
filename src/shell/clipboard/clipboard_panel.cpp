@@ -443,14 +443,14 @@ namespace {
       }
 
       if (m_selected) {
-        m_background->setFill(colorSpecFromRole(ColorRole::Primary));
+        m_background->setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
       } else if (m_hovered) {
-        m_background->setFill(colorSpecFromRole(ColorRole::Hover));
+        m_background->setFill(colorSpecFromRole(ColorRole::SurfaceContainerHighest));
       } else {
         m_background->setFill(m_listItemBackground.value_or(clearColorSpec()));
       }
 
-      const auto activeRole = m_selected ? ColorRole::OnPrimary : ColorRole::OnHover;
+      const auto activeRole = m_selected ? ColorRole::OnPrimaryContainer : ColorRole::OnSurface;
       const bool active = m_selected || m_hovered;
       m_glyph->setColor(
           active ? colorSpecFromRole(activeRole)
@@ -593,16 +593,21 @@ void ClipboardPanel::create() {
       {
           .out = &m_sidebarHeaderRow,
           .align = FlexAlign::Center,
-          .justify = FlexJustify::SpaceBetween,
           .gap = Style::spaceSm * scale,
           .minHeight = Style::controlHeightSm * scale,
       },
+      ui::glyph({
+          .glyph = "clipboard",
+          .glyphSize = Style::fontSizeTitle * scale,
+          .color = colorSpecFromRole(ColorRole::Primary),
+      }),
       ui::label({
           .out = &m_sidebarTitle,
           .text = i18n::tr("clipboard.title"),
           .fontSize = Style::fontSizeTitle * scale,
           .fontWeight = FontWeight::Bold,
           .color = colorSpecFromRole(ColorRole::Primary),
+          .flexGrow = 1.0F,
       }),
       makeCompactIconButton(&m_clearHistoryButton, "trash", ButtonVariant::Ghost, scale, [this] {
         requestClearUnpinnedHistory();
@@ -694,16 +699,6 @@ void ClipboardPanel::create() {
           .scrollbarVisible = true,
           .adapter = m_listAdapter.get(),
           .flexGrow = 1.0F,
-      })
-  );
-
-  sidebar->addChild(
-      ui::label({
-          .out = &m_listEmptyLabel,
-          .fontSize = Style::fontSizeCaption * scale,
-          .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-          .visible = false,
-          .participatesInLayout = false,
       })
   );
 
@@ -959,7 +954,6 @@ void ClipboardPanel::onClose() {
   m_closeButton = nullptr;
   m_filterInput = nullptr;
   m_listGrid = nullptr;
-  m_listEmptyLabel = nullptr;
   m_filteredIndices.clear();
   m_previewCard = nullptr;
   m_previewHeaderRow = nullptr;
@@ -1089,15 +1083,6 @@ void ClipboardPanel::updateListState() {
     }
   }
 
-  if (m_listEmptyLabel != nullptr) {
-    m_listEmptyLabel->setText(
-        history.empty()             ? i18n::tr("clipboard.empty.history-title")
-            : m_filterQuery.empty() ? i18n::tr("clipboard.empty.history-title")
-                                    : i18n::tr("clipboard.empty.no-matches-title")
-    );
-    m_listEmptyLabel->setVisible(empty);
-    m_listEmptyLabel->setParticipatesInLayout(empty);
-  }
   if (m_listGrid != nullptr) {
     m_listGrid->setVisible(!empty);
     m_listGrid->setParticipatesInLayout(!empty);
@@ -1173,12 +1158,12 @@ void ClipboardPanel::rebuildPreview(Renderer& renderer, float width, float heigh
     m_previewMeta->setText("");
 
     m_previewContent->addChild(
-        ui::label({
-            .text = history.empty() ? i18n::tr("clipboard.empty.history-message")
-                                    : i18n::tr("clipboard.empty.no-matches-message"),
-            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-            .maxWidth = width,
-        })
+        control_center::makeEmptyState(
+            history.empty() ? "clipboard" : "search",
+            i18n::tr(history.empty() ? "clipboard.empty.history-title" : "clipboard.empty.no-matches-title"),
+            i18n::tr(history.empty() ? "clipboard.empty.history-message" : "clipboard.empty.no-matches-message"),
+            contentScale()
+        )
     );
     m_lastPreviewWidth = width;
     m_lastPreviewHeight = height;

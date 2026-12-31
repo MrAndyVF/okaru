@@ -58,10 +58,11 @@ namespace okaru::hypr {
   [[nodiscard]] std::filesystem::path rulesFilePath();
   [[nodiscard]] std::string readRulesText();
 
-  // Escribe el archivo, recarga Hyprland y, si reporta un error en windowrules.lua, deja el archivo
-  // como estaba y devuelve el error.
-  [[nodiscard]] std::optional<std::string>
-  writeRulesText(compositors::hyprland::HyprlandRuntime& runtime, const std::string& previous, const std::string& next);
+  // Escribe el archivo, recarga Hyprland y, si reporta un error en él, lo deja como estaba y devuelve el error.
+  [[nodiscard]] std::optional<std::string> writeRulesText(
+      compositors::hyprland::HyprlandRuntime& runtime, const std::string& previous, const std::string& next,
+      const std::filesystem::path& path = rulesFilePath()
+  );
 
   // Ventanas abiertas, para crear reglas a partir de ellas.
   struct OpenWindow {

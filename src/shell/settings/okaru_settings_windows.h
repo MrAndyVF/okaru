@@ -6,6 +6,7 @@
 #include "config/config_types.h"
 
 #include <functional>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -26,6 +27,7 @@ namespace settings {
     std::string shellAnimationStyle;
     // Distribución: alcance del cambio de layout (shell.layout_per_workspace).
     bool layoutPerWorkspace = true;
+    std::optional<bool> desktopLayout; // dock.desktop_layout; vacío sin dock, que es cuando no existe
     std::function<void(std::vector<std::pair<std::vector<std::string>, ConfigOverrideValue>>)> setShellOverrides;
   };
 

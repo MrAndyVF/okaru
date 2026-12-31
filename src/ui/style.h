@@ -22,6 +22,11 @@ namespace Style {
   inline constexpr float focusRingWidth = 2.0F;
   inline constexpr float progressMarkerWidth = 2.0F;
   inline constexpr float disabledOutlineAlpha = 0.5F;
+  // Capa de estado: un relleno de color bajo el puntero.
+  inline constexpr float hoverFillAlpha = 0.86F;
+  // Líneas finas entre filas y la marca de acento de lo activo (navegación y títulos de grupo).
+  inline constexpr float hairlineWidth = 1.0F;
+  inline constexpr float accentMarkWidth = 3.0F;
 
   inline constexpr float spaceXs = 4.0F;
   inline constexpr float spaceSm = 8.0F;
@@ -40,6 +45,7 @@ namespace Style {
   inline constexpr float fontSizeBody = 14.0F;
   inline constexpr float fontSizeTitle = 16.0F;
   inline constexpr float fontSizeHeader = 20.0F;
+  inline constexpr float fontSizeDisplay = 28.0F;
 
   inline constexpr float controlHeightSm = 32.0F;
   inline constexpr float controlHeight = 38.0F;
@@ -119,7 +125,6 @@ namespace Style {
 
   [[nodiscard]] bool popupShadowsEnabled() noexcept;
   void setPopupShadowsEnabled(bool enabled);
-
 
   [[nodiscard]] float scaledRadius(float radius, float localScale = 1.0F) noexcept;
   [[nodiscard]] float scaledRadiusSm(float localScale = 1.0F) noexcept;

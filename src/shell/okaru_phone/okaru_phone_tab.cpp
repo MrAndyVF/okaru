@@ -282,14 +282,7 @@ void OkaruPhoneTab::rebuild(const PhoneDevice* device) {
 }
 
 void OkaruPhoneTab::addEmpty(Flex& parent, const char* glyph, const std::string& title, const std::string& body) {
-  const float scale = contentScale();
-  parent.addChild(ui::column(
-      {.align = FlexAlign::Center, .gap = Style::spaceSm * scale, .paddingV = Style::spaceLg * scale},
-      ui::glyph({.glyph = glyph, .glyphSize = 48.0F * scale, .color = colorSpecFromRole(ColorRole::OnSurfaceVariant)}),
-      ui::label({.text = title, .fontSize = Style::fontSizeTitle * scale, .fontWeight = FontWeight::Bold}),
-      ui::label({.text = body, .fontSize = Style::fontSizeBody * scale,
-                 .color = colorSpecFromRole(ColorRole::OnSurfaceVariant), .textAlign = TextAlign::Center})
-  ));
+  parent.addChild(control_center::makeEmptyState(glyph, title, body, contentScale()));
 }
 
 void OkaruPhoneTab::addHero(Flex& parent, const PhoneDevice& d) {

@@ -27,7 +27,6 @@ namespace settings {
   inline constexpr float kControlWidthWide = 240.0F;
   inline constexpr float kValueSlotWidth = 36.0F;
 
-
   struct SettingsStatusBannerProps {
     std::string message;
     bool error = false;
@@ -50,7 +49,11 @@ namespace settings {
   [[nodiscard]] bool settingsSectionNeedsOfflineModeNotice(SettingsSection section);
   [[nodiscard]] std::string offlineModeNoticeMessage(SettingsSection section);
 
-  // Section card with a title; the returned column receives the rows.
+  // Título de grupo: marca de acento y nombre. Título de página: nombre grande y su frase debajo.
+  [[nodiscard]] std::unique_ptr<Flex> makeGroupTitle(std::string_view title, float scale);
+  [[nodiscard]] std::unique_ptr<Flex> makePageHeading(std::string_view title, std::string_view hint, float scale);
+
+  // Settings group with a title; the returned column receives the rows and draws a hairline between them.
   [[nodiscard]] Flex* addSettingsCard(Flex& parent, std::string_view title, float scale);
 
   [[nodiscard]] std::optional<std::size_t>

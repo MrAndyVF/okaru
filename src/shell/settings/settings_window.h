@@ -162,13 +162,15 @@ private:
   void refreshSettingsRegistry(const Config& cfg);
   void syncSelectedBarState(const Config& cfg, const std::vector<std::string>& availableBars);
   [[nodiscard]] std::unique_ptr<Flex> buildHeaderRow(float scale);
-  [[nodiscard]] std::unique_ptr<Flex> buildSearchField(float scale, float sidebarWidth);
+  [[nodiscard]] std::unique_ptr<Flex> buildSearchField(float scale);
+  static constexpr float kRailBelow = 1120.0F; // ancho de ventana bajo el que la barra lateral es solo iconos
+  [[nodiscard]] std::unique_ptr<Flex> buildProfile(float scale, bool rail);
   [[nodiscard]] std::unique_ptr<Flex>
   buildFilterRow(float scale, const std::string& resetPageScope, std::vector<std::vector<std::string>> resetPagePaths);
   [[nodiscard]] std::unique_ptr<Flex> buildStatusRow(float scale);
   [[nodiscard]] std::unique_ptr<Flex> buildBody(
-      float scale, const Config& cfg, const std::vector<settings::SettingsSection>& sections,
-      const std::vector<std::string>& availableBars
+      float scale, float width, const Config& cfg, const std::vector<settings::SettingsSection>& sections,
+      const std::vector<std::string>& availableBars, std::unique_ptr<Flex> header, std::unique_ptr<Flex> status
   );
   [[nodiscard]] std::vector<settings::SelectOption> batteryDeviceOptions() const;
   // Bindable IPC commands, for the bar widget gesture action picker.

@@ -472,11 +472,11 @@ namespace calendar_view {
       area->setCursorShape(WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_POINTER);
       const auto setHovered = [chip, label, glyph, requestRedraw = options.requestRedraw](bool hovered) {
         if (hovered) {
-          chip->setFill(colorSpecFromRole(ColorRole::Hover));
+          chip->setFill(colorSpecFromRole(ColorRole::SurfaceContainerHighest));
         } else {
           chip->clearFill();
         }
-        const ColorSpec color = colorSpecFromRole(hovered ? ColorRole::OnHover : ColorRole::OnSurfaceVariant);
+        const ColorSpec color = colorSpecFromRole(hovered ? ColorRole::OnSurface : ColorRole::OnSurfaceVariant);
         label->setColor(color);
         glyph->setColor(color);
         if (requestRedraw) {
@@ -652,14 +652,14 @@ namespace calendar_view {
           const auto setHovered = [row, titleLabel, timeLabel, locationLabel, linkGlyph, eventAlpha,
                                    requestRedraw = options.requestRedraw](bool hovered) {
             if (hovered) {
-              row->setFill(colorSpecFromRole(ColorRole::Hover));
+              row->setFill(colorSpecFromRole(ColorRole::SurfaceContainerHighest));
             } else {
               row->clearFill();
             }
             const ColorSpec titleColor =
-                colorSpecFromRole(hovered ? ColorRole::OnHover : ColorRole::OnSurface, eventAlpha);
+                colorSpecFromRole(hovered ? ColorRole::OnSurface : ColorRole::OnSurface, eventAlpha);
             const ColorSpec detailColor =
-                colorSpecFromRole(hovered ? ColorRole::OnHover : ColorRole::OnSurfaceVariant, eventAlpha);
+                colorSpecFromRole(hovered ? ColorRole::OnSurface : ColorRole::OnSurfaceVariant, eventAlpha);
             titleLabel->setColor(titleColor);
             timeLabel->setColor(detailColor);
             if (locationLabel != nullptr) {

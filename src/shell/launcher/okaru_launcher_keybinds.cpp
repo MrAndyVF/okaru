@@ -22,11 +22,17 @@ namespace okaru::launcher {
     // Orden de la vista. Los patrones cubren los atajos de fábrica y las variantes comunes del usuario.
     constexpr std::array kCatalog{
         // Un terminal que abre btop/htop es el monitor, no el terminal.
-        CatalogEntry{"apps", "terminal", R"(exec_cmd\(\s*"(uwsm app -- )?(kitty|alacritty|foot|ghostty|wezterm)\b(?![^"]*\b(btop|htop)\b))"},
-        CatalogEntry{"apps", "browser", R"(exec_cmd\(\s*"(uwsm app -- )?(google-chrome|chromium|firefox|zen|brave|librewolf|vivaldi))"},
+        CatalogEntry{
+            "apps", "terminal",
+            R"(exec_cmd\(\s*"(uwsm app -- )?(kitty|alacritty|foot|ghostty|wezterm)\b(?![^"]*\b(btop|htop)\b))"
+        },
+        CatalogEntry{
+            "apps", "browser",
+            R"(exec_cmd\(\s*"(uwsm app -- )?(google-chrome|chromium|firefox|zen|brave|librewolf|vivaldi))"
+        },
         CatalogEntry{"apps", "files", R"(okaru-files)"},
         CatalogEntry{"apps", "editor", R"(exec_cmd\(\s*"(uwsm app -- )?(zeditor|zed|code|codium|okaru-edit)\b)"},
-        CatalogEntry{"apps", "monitor", R"(\b(btop|htop)\b)"},
+        CatalogEntry{"apps", "monitor", R"(okaru-monitor|\b(btop|htop)\b)"},
         CatalogEntry{"apps", "fastfetch", R"(fastfetch)"},
         CatalogEntry{"apps", "color-picker", R"(hyprpicker)"},
         CatalogEntry{"okaru", "launcher", R"(panel-toggle launcher"\s*\))"},

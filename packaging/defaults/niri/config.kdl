@@ -119,6 +119,13 @@ window-rule {
 }
 
 window-rule {
+    match app-id="^dev\\.okaru\\.Monitor$"
+    open-floating true
+    default-column-width { fixed 1550; }
+    default-window-height { fixed 950; }
+}
+
+window-rule {
     match app-id="^dev\\.okaru\\.Archive$"
     open-floating true
     default-column-width { fixed 900; }
@@ -148,8 +155,13 @@ window-rule {
     opacity 1.0
 }
 
-//[es] Terminal flotante (Super+T y btop)
-//[en] Floating terminal (Super+T and btop)
+window-rule {
+    match app-id="^dev\\.okaru\\.Monitor$"
+    opacity 0.85
+}
+
+//[es] Terminal flotante (Super+T)
+//[en] Floating terminal (Super+T)
 window-rule {
     match app-id="^foot-floating$"
     open-floating true
@@ -262,9 +274,9 @@ binds {
     Mod+T hotkey-overlay-title="Floating terminal" { spawn "foot" "--app-id" "foot-floating"; }
     Mod+B hotkey-overlay-title="Web browser" { spawn "sh" "-c" "gtk-launch \"$(xdg-settings get default-web-browser)\""; }
     Mod+Alt+F hotkey-overlay-title="Fastfetch" { spawn "okaru-fastfetch"; }
-    Mod+M hotkey-overlay-title="btop++" { spawn "foot" "--app-id" "foot-floating" "btop"; }
-    Ctrl+Alt+M { spawn "foot" "--app-id" "foot-floating" "btop"; }
-    Ctrl+Alt+Delete { spawn "foot" "--app-id" "foot-floating" "btop"; }
+    Mod+M hotkey-overlay-title="System Monitor" { spawn "okaru-monitor"; }
+    Ctrl+Alt+M { spawn "okaru-monitor"; }
+    Ctrl+Alt+Delete { spawn "okaru-monitor"; }
     Mod+E hotkey-overlay-title="Files" { spawn "okaru-files"; }
 
     // OKARU

@@ -32,9 +32,12 @@ margin_ends         = 0          # inset from each end of the dock along its mai
 margin_edge         = 0          # distance from the nearest screen edge (positive values float the dock)
 
 show_running        = true       # also show running apps not in the pinned list
+show_recents        = true       # keep the last apps you closed after the separator
+show_trash          = true       # trash at the end of the dock
 auto_hide           = false      # slide out when pointer leaves; reveal from edge trigger strip
 smart_auto_hide     = false      # show when the active workspace is empty; hide when it has windows
 reserve_space       = true       # reserve compositor exclusive zone / push windows away
+desktop_layout      = true       # Hyprland: floating desktop windows while the dock is on (see below)
 layer               = "top"      # top | overlay (overlay keeps the dock above fullscreen apps)
 
 active_scale        = 1.0        # icon scale for the focused app (clamped 0.1–1.75)
@@ -151,6 +154,17 @@ Pinned dock icons can be reordered by drag-and-drop:
 
 Running-only entries (apps shown because `show_running = true` but not in `pinned`) cannot be dragged, their order is not persisted. An app that is both running and pinned is treated as pinned and can be reordered.
 
+### Separator, recent apps and trash
+
+A thin line separates the pinned apps from everything else: recent apps, running apps that are not pinned, and the trash.
+
+- `show_recents` keeps the last three unpinned apps you closed, so one click opens them again.
+- `show_trash` shows the trash. Its icon changes when it has something in it, and its menu opens or empties it. Emptying asks for confirmation in OKARU Files. Only the trash in your home folder decides the icon.
+- Rest the pointer on an open app to see its windows. Click one to go to it, or close it from there.
+- Drop files on the trash to delete them, or on an app to open them with it.
+- In the menu of an open app, **Terminate Process** asks it to quit and **Kill Process** ends it at once, losing unsaved work (Hyprland only). Both affect every window of that process.
+- Middle click on an app, or **New Window** in its menu, opens another window.
+
 Leaving the dock surface while dragging cancels the reorder. Tooltips are hidden for the duration of a drag.
 
 ---
@@ -176,6 +190,17 @@ Windows reported as minimised by Umbriel, KDE Plasma, or labwc do not hide the d
 - On compositors that report overview state (Niri, Umbriel), the dock is kept visible while overview is open.
 
 `reserve_space` controls whether the dock keeps a compositor exclusive zone. With both auto-hide modes off, `reserve_space = true` keeps windows pushed away; `reserve_space = false` overlays the dock on top of full-screen clients. With pointer or smart auto-hide active, `reserve_space = false` retracts the dock as an overlay (no gap); `reserve_space = true` keeps the gap while the dock slides out of view.
+
+`desktop_layout` (Hyprland only) adds the **Desktop** layout while the dock is enabled on any monitor, and makes it the default. Windows float and stack, a click focuses them, and they always stay inside the free area: they never end up over or under the bar or the dock.
+
+- **Snapping.** Drag a window to the middle of the left or right edge for that half, or to its upper or lower part for a quarter. Over the bar it takes the top half (the quarters near its ends) and over the dock the bottom half; push it against the very top edge for the whole area. A preview shows where it will land. The gap to the edges and between neighbors is Hyprland's `gaps_out`, and dragging the window away restores its size.
+- **Shared borders.** Resizing a snapped window also resizes the snapped windows next to it.
+- **Same size for every app.** New windows always open at the default size. Window rules in Settings → Rules that set a size or maximize are ignored in this layout and still apply in the others. Rules for full screen or pinned windows keep working.
+
+- `okaru msg hypr-layout next` (Super+Alt+Space) and the layout widget still switch each workspace to a tiling layout; `okaru msg hypr-layout desktop` goes back.
+- With `desktop_layout = false` the layout stays in that cycle but is no longer the default.
+- The shell registers it in the running Hyprland, without writing to its config files. When the dock is turned off, the windows it floated return to the tiling layout in the order they were on screen, and windows with a rule that floats, sizes or maximizes them go back to what the rule says.
+- It needs `reserve_space = true` to keep windows away from the dock.
 
 `layer` selects the Wayland layer-shell stacking layer (`top` or `overlay`). Use `overlay` so the dock stays reachable above fullscreen apps, the same idea as the bar's Wayland Layer setting.
 

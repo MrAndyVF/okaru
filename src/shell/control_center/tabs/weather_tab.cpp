@@ -56,6 +56,15 @@ std::unique_ptr<Flex> WeatherTab::create() {
       .gap = Style::spaceMd * scale,
   });
 
+  auto locationPrompt = makeEmptyState(
+      "map-pin-off", i18n::tr("control-center.weather.no-location-title"),
+      i18n::tr("control-center.weather.no-location-body"), scale, i18n::tr("control-center.open-settings"),
+      [] { PanelManager::instance().openSettingsWindow("location"); }
+  );
+  locationPrompt->setFlexGrow(1.0F);
+  locationPrompt->setVisible(false);
+  m_locationPrompt = static_cast<Flex*>(tab->addChild(std::move(locationPrompt)));
+
   auto leftColumn = ui::column({
       .out = &m_leftColumn,
       .align = FlexAlign::Stretch,
@@ -159,41 +168,6 @@ std::unique_ptr<Flex> WeatherTab::create() {
   );
 
   currentCard->addChild(std::move(currentText));
-
-  auto locationPrompt = ui::row(
-      {.out = &m_locationPrompt,
-       .align = FlexAlign::Center,
-       .justify = FlexJustify::Center,
-       .gap = Style::spaceMd * scale,
-       .fillWidth = true,
-       .fillHeight = true,
-       .flexGrow = 1.0F,
-       .visible = false},
-      ui::glyph({
-          .out = &m_locationPromptGlyph,
-          .glyph = "map-pin-off",
-          .glyphSize = Style::controlHeightLg * scale,
-          .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-      }),
-      ui::column(
-          {.align = FlexAlign::Stretch, .justify = FlexJustify::Center, .gap = Style::spaceXs * scale},
-          ui::label({
-              .text = i18n::tr("control-center.weather.no-location-title"),
-              .fontSize = Style::fontSizeBody * 1.1F * scale,
-              .fontWeight = FontWeight::Bold,
-              .color = colorSpecFromRole(ColorRole::OnSurface),
-              .maxLines = 1,
-          }),
-          ui::label({
-              .out = &m_locationPromptBody,
-              .text = i18n::tr("control-center.weather.no-location-body"),
-              .fontSize = Style::fontSizeBody * scale,
-              .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-              .maxLines = 2,
-          })
-      )
-  );
-  currentCard->addChild(std::move(locationPrompt));
 
   leftColumn->addChild(std::move(currentCard));
 
@@ -615,14 +589,6 @@ void WeatherTab::doLayout(Renderer& renderer, float contentWidth, float bodyHeig
     }
   }
 
-  if (m_locationPrompt != nullptr && m_locationPrompt->visible() && m_locationPromptBody != nullptr) {
-    const float cardPadding =
-        m_currentCard != nullptr ? m_currentCard->paddingLeft() + m_currentCard->paddingRight() : 0.0F;
-    const float glyphWidth = m_locationPromptGlyph != nullptr ? m_locationPromptGlyph->width() : 0.0F;
-    const float promptGap = Style::spaceMd * scale;
-    const float textWidth = std::max(1.0F, leftColumnWidth - cardPadding - glyphWidth - promptGap);
-    m_locationPromptBody->setMaxWidth(textWidth);
-  }
 
   // El efecto (lluvia, nieve…) va dentro del borde de la tarjeta para no taparlo.
   const auto placeEffect = [this] {
@@ -689,11 +655,11 @@ void WeatherTab::showLocationPrompt(bool show) {
   if (m_locationPrompt != nullptr) {
     m_locationPrompt->setVisible(show);
   }
-  if (m_glyphColumn != nullptr) {
-    m_glyphColumn->setVisible(!show);
+  if (m_leftColumn != nullptr) {
+    m_leftColumn->setVisible(!show);
   }
-  if (m_currentText != nullptr) {
-    m_currentText->setVisible(!show);
+  if (m_forecastColumn != nullptr) {
+    m_forecastColumn->setVisible(!show);
   }
 }
 
@@ -705,8 +671,6 @@ void WeatherTab::onClose() {
   m_detailsCard = nullptr;
   m_currentText = nullptr;
   m_locationPrompt = nullptr;
-  m_locationPromptGlyph = nullptr;
-  m_locationPromptBody = nullptr;
   m_forecastColumn = nullptr;
   m_forecastViewPicker = nullptr;
   m_statusLabel = nullptr;

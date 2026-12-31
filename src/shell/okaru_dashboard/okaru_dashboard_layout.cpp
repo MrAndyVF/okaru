@@ -45,18 +45,6 @@ namespace okaru::dashboard {
     return "small";
   }
 
-  std::string_view sizeLetter(CardSize size) noexcept {
-    switch (size) {
-    case Small:
-      return "S";
-    case Medium:
-      return "M";
-    case Large:
-      return "L";
-    }
-    return "S";
-  }
-
   const std::vector<CardKind>& builtinCardKinds() {
     static const std::vector<CardKind> kKinds{
         {"profile", "user", {Medium, Large}, "wallpaper"},
@@ -106,18 +94,6 @@ namespace okaru::dashboard {
       return *parsed;
     }
     return kind->sizes.front();
-  }
-
-  CardSize nextSize(std::string_view type, CardSize current) {
-    const CardKind* kind = findKind(type);
-    if (kind == nullptr || kind->sizes.empty()) {
-      return current;
-    }
-    const auto it = std::ranges::find(kind->sizes, current);
-    if (it == kind->sizes.end() || std::next(it) == kind->sizes.end()) {
-      return kind->sizes.front();
-    }
-    return *std::next(it);
   }
 
   CardSize defaultSize(std::string_view type) {

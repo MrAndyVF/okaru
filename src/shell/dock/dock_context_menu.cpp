@@ -23,6 +23,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <csignal>
 #include <cstdint>
 
 namespace shell::dock {
@@ -35,6 +36,9 @@ namespace shell::dock {
     constexpr std::int32_t kMenuCloseAllId = -2;
     constexpr std::int32_t kMenuSeparatorId = -3;
     constexpr std::int32_t kMenuPinToggleId = -4;
+    constexpr std::int32_t kMenuNewWindowId = -5; // OKARU
+    constexpr std::int32_t kMenuTerminateId = -6; // OKARU
+    constexpr std::int32_t kMenuKillId = -7;      // OKARU
     constexpr std::int32_t kMenuWindowBaseId = -1000;
 
     bool isWindowClosable(const ToplevelInfo& window) {
@@ -154,15 +158,16 @@ namespace shell::dock {
     entries.reserve(windows.size() * 2 + entry.actions.size() + 5);
 
     const bool isPinned = pinned_apps::containsEntry(dockConfig.pinned, entry);
-    entries.push_back(
-        ContextMenuControlEntry{
-            .id = kMenuPinToggleId,
-            .label = i18n::tr(isPinned ? "tray.menu.unpin" : "tray.menu.pin"),
-            .enabled = callbacks.setEntryPinned != nullptr,
-            .separator = false,
-            .hasSubmenu = false,
-        }
-    );
+    if (callbacks.setEntryPinned) { // OKARU: la papelera no se fija
+      entries.push_back(
+          ContextMenuControlEntry{
+              .id = kMenuPinToggleId,
+              .label = i18n::tr(isPinned ? "tray.menu.unpin" : "tray.menu.pin"),
+              .separator = false,
+              .hasSubmenu = false,
+          }
+      );
+    }
 
     std::vector<ContextMenuControlEntry> bodyEntries;
     bodyEntries.reserve(windows.size() * 2 + entry.actions.size() + 4);
@@ -197,7 +202,11 @@ namespace shell::dock {
     }
 
     const bool hasWindowEntries = !windows.empty();
-    const bool hasActionEntries = !entry.actions.empty();
+    // OKARU: un clic en el icono alterna entre las ventanas abiertas; aquí se abre otra si la app no trae su acción.
+    const bool offerNewWindow = callbacks.launchNew
+        && !windows.empty()
+        && !std::ranges::contains(entry.actions, std::string_view("new-window"), &DesktopAction::id);
+    const bool hasActionEntries = offerNewWindow || !entry.actions.empty();
     std::vector<std::size_t> closableWindowIndices;
     closableWindowIndices.reserve(menu->windows.size());
     for (std::size_t i = 0; i < menu->windows.size(); ++i) {
@@ -215,6 +224,11 @@ namespace shell::dock {
       );
     }
 
+    if (offerNewWindow) {
+      bodyEntries.push_back(
+          ContextMenuControlEntry{.id = kMenuNewWindowId, .label = i18n::tr("dock.actions.new-window")}
+      );
+    }
     for (std::int32_t i = 0; i < static_cast<std::int32_t>(entry.actions.size()); ++i) {
       bodyEntries.push_back(
           ContextMenuControlEntry{
@@ -258,12 +272,26 @@ namespace shell::dock {
       }
     }
 
-    if (!bodyEntries.empty()) {
-      entries.push_back(
+    if (callbacks.signalApp) { // OKARU
+      bodyEntries.push_back(
           ContextMenuControlEntry{
               .id = kMenuSeparatorId, .label = {}, .enabled = false, .separator = true, .hasSubmenu = false
           }
       );
+      bodyEntries.push_back(
+          ContextMenuControlEntry{.id = kMenuTerminateId, .label = i18n::tr("dock.actions.terminate")}
+      );
+      bodyEntries.push_back(ContextMenuControlEntry{.id = kMenuKillId, .label = i18n::tr("dock.actions.kill")});
+    }
+
+    if (!bodyEntries.empty()) {
+      if (!entries.empty()) {
+        entries.push_back(
+            ContextMenuControlEntry{
+                .id = kMenuSeparatorId, .label = {}, .enabled = false, .separator = true, .hasSubmenu = false
+            }
+        );
+      }
       entries.insert(entries.end(), bodyEntries.begin(), bodyEntries.end());
     }
 
@@ -411,6 +439,12 @@ namespace shell::dock {
             if (callbacks.setEntryPinned) {
               callbacks.setEntryPinned(!isPinned);
             }
+          } else if (id == kMenuNewWindowId) {
+            if (callbacks.launchNew) {
+              callbacks.launchNew();
+            }
+          } else if (id == kMenuTerminateId || id == kMenuKillId) {
+            callbacks.signalApp(id == kMenuKillId ? SIGKILL : SIGTERM);
           } else if (id <= kMenuWindowBaseId) {
             const auto actionIndex = static_cast<std::size_t>(kMenuWindowBaseId - id);
             const auto idx = actionIndex / 2;

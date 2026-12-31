@@ -28,6 +28,7 @@
 #include "shell/bar/widgets/okaru_hypr_layout_widget_definition.h"
 #include "shell/bar/widgets/okaru_phone_widget_definition.h"
 #include "shell/bar/widgets/okaru_ports_widget_definition.h"
+#include "shell/bar/widgets/okaru_separator_widget_definition.h" // OKARU
 #include "shell/bar/widgets/okaru_updates_widget_definition.h"
 #include "shell/bar/widgets/power_profile_widget_definition.h"
 #include "shell/bar/widgets/privacy_widget_definition.h"
@@ -171,6 +172,7 @@ namespace settings {
         projectWidgetDefinition<screenshotWidgetDefinition>(),
         projectWidgetDefinition<sessionWidgetDefinition>(),
         projectWidgetDefinition<settingsWidgetDefinition>(),
+        projectWidgetDefinition<separatorWidgetDefinition>(), // OKARU
         projectWidgetDefinition<spacerWidgetDefinition>(),
         projectWidgetDefinition<sysmonWidgetDefinition>(),
         projectWidgetDefinition<taskbarWidgetDefinition>(),
@@ -270,6 +272,7 @@ namespace settings {
         {.type = "screenshot", .labelKey = "settings.widgets.types.screenshot", .glyph = "screenshot"},
         {.type = "session", .labelKey = "settings.widgets.types.session", .glyph = "shutdown"},
         {.type = "settings", .labelKey = "settings.widgets.types.settings", .glyph = "settings"},
+        {.type = "separator", .labelKey = "settings.widgets.types.separator", .glyph = "separator-vertical"}, // OKARU
         {.type = "spacer", .labelKey = "settings.widgets.types.spacer", .glyph = "arrows-horizontal"},
         {.type = "sysmon", .labelKey = "settings.widgets.types.sysmon", .glyph = "cpu-usage"},
         {.type = "taskbar", .labelKey = "settings.widgets.types.taskbar", .glyph = "apps"},
@@ -498,7 +501,11 @@ namespace settings {
   bool isPluginWidgetType(std::string_view type) { return resolvePluginWidget(type).has_value(); }
 
   bool widgetTypeRequiresNamedConfig(std::string_view type) {
-    return type == "custom_button" || type == "spacer" || type == "text" || resolvePluginWidget(type).has_value();
+    return type == "custom_button"
+        || type == "separator"
+        || type == "spacer"
+        || type == "text"
+        || resolvePluginWidget(type).has_value();
   }
 
   std::string widgetTypeForReference(const Config& cfg, std::string_view name) {

@@ -91,11 +91,10 @@ private:
   ScrollViewState m_scrollState{};
   ScrollView* m_scrollView = nullptr;
   ContextMenuControl* m_menu = nullptr;
-  std::size_t m_highlightedIndex = 0;
+  std::size_t m_highlightedIndex = ContextMenuControl::kNoHighlight;
   wl_surface* m_wlSurface = nullptr;
   wl_surface* m_pointerParentSurface = nullptr;
   bool m_pointerInside = false;
-  bool m_skipGrabMotion = false; // OKARU
 
   void restoreParentKeyboardInteractivity();
   void ensureHighlightedVisible();

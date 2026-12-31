@@ -1,6 +1,7 @@
 #include "calendar/calendar_service.h"
 #include "compositors/compositor_detect.h"
 #include "compositors/compositor_platform.h"
+#include "compositors/hyprland/okaru_hypr_desktop.h" // OKARU
 #include "config/config_service.h"
 #include "config/schema/config_schema.h"
 #include "config/schema/engine.h"
@@ -20,12 +21,12 @@
 #include "shell/greeter/greeter_appearance_sync.h"
 #include "shell/profile/avatar_path.h"
 #include "shell/settings/font_family_catalog.h"
+#include "shell/settings/okaru_settings_apps.h"
 #include "shell/settings/okaru_settings_binds.h"
 #include "shell/settings/okaru_settings_categories.h"
 #include "shell/settings/okaru_settings_diagnostics.h"
 #include "shell/settings/okaru_settings_displays.h"
 #include "shell/settings/okaru_settings_dock_screens.h"
-#include "shell/settings/okaru_settings_apps.h"
 #include "shell/settings/okaru_settings_home.h"
 #include "shell/settings/okaru_settings_hyprpm.h"
 #include "shell/settings/okaru_settings_rules.h"
@@ -42,6 +43,7 @@
 #include "shell/tooltip/tooltip_manager.h"
 #include "system/battery_warning_monitor.h"
 #include "system/dependency_service.h"
+#include "system/distro_info.h"
 #include "theme/builtin_templates.h"
 #include "theme/community_palettes.h"
 #include "theme/community_templates.h"
@@ -121,16 +123,10 @@ namespace {
     });
   }
 
-  std::unique_ptr<Flex> centeredRow(std::unique_ptr<Flex> child) {
-    child->setFlexGrow(1.0F);
-    return ui::row(
-        {
-            .align = FlexAlign::Stretch,
-            .justify = FlexJustify::Center,
-        },
-        std::move(child)
-    );
-  }
+  constexpr float kTopBarHeight = 56.0F;
+  constexpr float kSearchWidth = 260.0F;
+  constexpr float kPageMargin = 32.0F;
+  constexpr float kPageMaxWidth = 1040.0F; // más ancha, el control queda lejos de su texto
 
   std::vector<settings::SettingsSection> sectionKeys(const std::vector<settings::SettingEntry>& entries) {
     std::vector<settings::SettingsSection> sections;
@@ -1022,7 +1018,7 @@ void SettingsWindow::rebuildSettingsContent() {
   m_contentContainer->setAlign(FlexAlign::Stretch);
   m_contentContainer->setGap(Style::spaceMd * scale);
   // OKARU: mismo margen horizontal para las secciones del registro y las páginas propias.
-  m_contentContainer->setPadding(0.0F, Style::spaceLg * scale);
+  m_contentContainer->setPadding(0.0F, kPageMargin * scale);
   logSettingsProfile("rebuildContent setup", phaseProfileWatch);
   phaseProfileWatch.reset();
 
@@ -1100,17 +1096,9 @@ void SettingsWindow::rebuildSettingsContent() {
             m_pageTitleRow->removeChild(m_pageTitleRow->children().back().get());
           }
           m_pageTitleRow->addChild(
-              ui::row(
-                  {.align = FlexAlign::Center, .gap = Style::spaceSm * scale},
-                  ui::glyph({
-                      .glyph = std::string(group->module->glyph),
-                      .glyphSize = Style::fontSizeHeader * scale,
-                      .color = colorSpecFromRole(ColorRole::Primary),
-                  }),
-                  settings::makeLabel(
-                      i18n::tr(settings::settingsModuleLabelKey(*group->module)), Style::fontSizeHeader * scale,
-                      colorSpecFromRole(ColorRole::Primary), FontWeight::Bold
-                  )
+              settings::makePageHeading(
+                  i18n::tr(settings::settingsModuleLabelKey(*group->module)),
+                  i18n::tr(settings::settingsModuleHintKey(*group->module)), scale
               )
           );
         }
@@ -1430,6 +1418,8 @@ void SettingsWindow::rebuildSettingsContent() {
             .shellAnimationSpeed = cfg.shell.animation.speed,
             .shellAnimationStyle = cfg.shell.animation.style,
             .layoutPerWorkspace = cfg.shell.layoutPerWorkspace,
+            .desktopLayout =
+                okaru::hypr::desktopMode(cfg.dock).available ? std::optional(cfg.dock.desktopLayout) : std::nullopt,
             .setShellOverrides = [this](
                                      std::vector<std::pair<std::vector<std::string>, ConfigOverrideValue>> overrides
                                  ) { setSettingOverrides(std::move(overrides)); },
@@ -1448,19 +1438,41 @@ void SettingsWindow::rebuildSettingsContent() {
 }
 
 std::unique_ptr<Flex> SettingsWindow::buildHeaderRow(float scale) {
+  // Ruta: Ajustes / módulo / subsección.
+  auto trail = ui::row({.align = FlexAlign::Center, .gap = Style::spaceSm * scale, .flexGrow = 1.0F});
+  std::vector<std::string> crumbs{i18n::tr("settings.window.title")};
+  const auto selected = settings::settingsSectionFromId(m_selectedSection);
+  if (m_searchQuery.empty() && selected.has_value()) {
+    if (const auto group = settings::moduleForSection(sectionKeys(m_settingsRegistry), *selected)) {
+      crumbs.push_back(i18n::tr(settings::settingsModuleLabelKey(*group->module)));
+      if (group->size() > 1) {
+        crumbs.push_back(i18n::tr(settings::settingsSectionLabelKey(*selected)));
+      }
+    }
+  }
+  for (std::size_t i = 0; i < crumbs.size(); ++i) {
+    const bool last = i + 1 == crumbs.size();
+    if (i > 0) {
+      trail->addChild(
+          makeLabel("/", Style::fontSizeBody * scale, colorSpecFromRole(ColorRole::OutlineVariant), FontWeight::Bold)
+      );
+    }
+    trail->addChild(makeLabel(
+        crumbs[i], Style::fontSizeBody * scale,
+        colorSpecFromRole(last ? ColorRole::OnSurface : ColorRole::OnSurfaceVariant),
+        last ? FontWeight::Bold : FontWeight::Normal
+    ));
+  }
+
   auto row = ui::row(
       {
           .align = FlexAlign::Center,
-          .justify = FlexJustify::SpaceBetween,
           .gap = Style::spaceSm * scale,
+          .paddingH = Style::spaceMd * scale,
+          .minHeight = kTopBarHeight * scale,
+          .configure = [scale](Flex& bar) { bar.setPadding(0.0F, Style::spaceMd * scale, 0.0F, kPageMargin * scale); },
       },
-      ui::label({
-          .text = i18n::tr("settings.window.title"),
-          .fontSize = Style::fontSizeTitle * scale,
-          .fontWeight = FontWeight::Bold,
-          .color = colorSpecFromRole(ColorRole::OnSurface),
-          .flexGrow = 1.0F,
-      }),
+      std::move(trail), buildSearchField(scale),
       ui::button({
           .out = &m_actionsMenuButton,
           .glyph = "more-vertical",
@@ -1486,22 +1498,16 @@ std::unique_ptr<Flex> SettingsWindow::buildHeaderRow(float scale) {
   return row;
 }
 
-// OKARU: búsqueda encima del menú lateral, alineada con sus botones (mismo margen, ancho, relleno y radio).
-std::unique_ptr<Flex> SettingsWindow::buildSearchField(float scale, float sidebarWidth) {
-  constexpr float kSidebarPadding = 6.0F; // el de settings_sidebar.cpp
-  auto outer = ui::row({
-      .align = FlexAlign::Center,
-      .justify = FlexJustify::Start,
-      .paddingH = kSidebarPadding * scale,
-      .width = sidebarWidth,
-  });
+// OKARU: la búsqueda va en la barra superior (Ctrl+F, o escribir sin nada enfocado).
+std::unique_ptr<Flex> SettingsWindow::buildSearchField(float scale) {
   auto field = ui::row({
       .align = FlexAlign::Center,
       .gap = Style::spaceSm * scale,
-      .paddingH = 10.0F * scale,
-      .fill = colorSpecFromRole(ColorRole::SurfaceContainerHighest, 0.6F),
+      .paddingH = Style::spaceMd * scale,
+      .fill = colorSpecFromRole(ColorRole::SurfaceContainerLow),
       .radius = Style::scaledRadiusMd(scale),
-      .width = sidebarWidth - 2.0F * kSidebarPadding * scale,
+      .border = colorSpecFromRole(ColorRole::OutlineVariant),
+      .width = kSearchWidth * scale,
       .height = Style::controlHeight * scale,
   });
   field->addChild(
@@ -1550,8 +1556,7 @@ std::unique_ptr<Flex> SettingsWindow::buildSearchField(float scale, float sideba
   if (searchInputPtr != nullptr && searchInputPtr->inputArea() != nullptr) {
     searchInputPtr->inputArea()->setTabFocusKey("settings.search");
   }
-  outer->addChild(std::move(field));
-  return outer;
+  return field;
 }
 
 std::unique_ptr<Flex> SettingsWindow::buildFilterRow(
@@ -1652,8 +1657,8 @@ std::unique_ptr<Flex> SettingsWindow::buildStatusRow(float scale) {
 }
 
 std::unique_ptr<Flex> SettingsWindow::buildBody(
-    float scale, const Config& cfg, const std::vector<settings::SettingsSection>& sections,
-    const std::vector<std::string>& availableBars
+    float scale, float width, const Config& cfg, const std::vector<settings::SettingsSection>& sections,
+    const std::vector<std::string>& availableBars, std::unique_ptr<Flex> header, std::unique_ptr<Flex> status
 ) {
   const auto requestRebuild = [this] { requestSceneRebuild(); };
   const auto clearTransientSettingsState = [this] { this->clearTransientSettingsState(); };
@@ -1663,10 +1668,8 @@ std::unique_ptr<Flex> SettingsWindow::buildBody(
     m_pluginSearchDebounceTimer.stop();
   };
 
-  auto body = ui::row({
-      .align = FlexAlign::Stretch,
-      .gap = Style::spaceMd * scale,
-  });
+  const bool rail = width < kRailBelow * scale;
+  auto body = ui::row({.align = FlexAlign::Stretch});
 
   auto sidebar = settings::buildSettingsSidebar(
       settings::SettingsSidebarContext{
@@ -1675,7 +1678,7 @@ std::unique_ptr<Flex> SettingsWindow::buildBody(
           .availableBars = availableBars,
           .scale = scale,
           .globalSearchActive = !m_searchQuery.empty(),
-          .renderer = m_surface != nullptr ? &m_surface->renderTarget().renderer() : nullptr,
+          .rail = rail,
           .sidebarScrollState = m_sidebarScrollState,
           .contentScrollState = m_contentScrollState,
           .selectedSection = m_selectedSection,
@@ -1689,22 +1692,39 @@ std::unique_ptr<Flex> SettingsWindow::buildBody(
   );
   m_sidebarScrollView = dynamic_cast<ScrollView*>(sidebar.get());
 
-  const float sidebarWidth = sidebar->width();
-  auto sideColumn = ui::column({.align = FlexAlign::Stretch, .gap = Style::spaceSm * scale, .width = sidebarWidth});
-  sideColumn->addChild(buildSearchField(scale, sidebarWidth));
+  auto sideColumn = ui::column({
+      .align = FlexAlign::Stretch,
+      .fill =
+          cfg.shell.settingsWindowTranslucent ? clearColorSpec() : colorSpecFromRole(ColorRole::SurfaceContainerLow),
+      .width = settings::settingsSidebarWidth(rail, scale),
+  });
+  sideColumn->addChild(buildProfile(scale, rail));
+  sideColumn->addChild(ui::separator({.thickness = Style::hairlineWidth}));
   sidebar->setFlexGrow(1.0F);
   sideColumn->addChild(std::move(sidebar));
   body->addChild(std::move(sideColumn));
-  body->addChild(ui::separator());
+  body->addChild(ui::separator({.thickness = Style::hairlineWidth}));
 
-  auto contentColumn = ui::column({.align = FlexAlign::Stretch, .gap = Style::spaceSm * scale, .flexGrow = 1.0F});
+  auto pane = ui::column({.align = FlexAlign::Stretch, .flexGrow = 1.0F});
+  m_headerRow = pane->addChild(std::move(header));
+  pane->addChild(ui::separator({.thickness = Style::hairlineWidth}));
+  if (status != nullptr) {
+    pane->addChild(std::move(status));
+  }
+
+  auto contentColumn = ui::column({
+      .align = FlexAlign::Stretch,
+      .gap = Style::spaceSm * scale,
+      .maxWidth = kPageMaxWidth * scale,
+      .flexGrow = 1.0F,
+  });
   contentColumn->addChild(
       ui::row({
           .out = &m_pageTitleRow,
           .align = FlexAlign::Center,
           .fillWidth = true,
           .configure = [scale](Flex& flex) {
-            flex.setPadding(Style::spaceMd * scale, Style::spaceLg * scale, 0.0F, Style::spaceLg * scale);
+            flex.setPadding(Style::spaceLg * scale, kPageMargin * scale, 0.0F, kPageMargin * scale);
           },
       })
   );
@@ -1716,7 +1736,7 @@ std::unique_ptr<Flex> SettingsWindow::buildBody(
           .gap = Style::spaceSm * scale,
           .fillWidth = true,
           .configure = [scale](Flex& flex) {
-            flex.setPadding(Style::spaceSm * scale, Style::spaceLg * scale, 0.0F, Style::spaceLg * scale);
+            flex.setPadding(Style::spaceSm * scale, kPageMargin * scale, 0.0F, kPageMargin * scale);
           },
       })
   );
@@ -1745,8 +1765,48 @@ std::unique_ptr<Flex> SettingsWindow::buildBody(
   rebuildSettingsContent();
 
   contentColumn->addChild(std::move(scroll));
-  body->addChild(std::move(contentColumn));
+  pane->addChild(
+      ui::row({.align = FlexAlign::Stretch, .justify = FlexJustify::Center, .flexGrow = 1.0F}, std::move(contentColumn))
+  );
+  body->addChild(std::move(pane));
   return body;
+}
+
+// Cabecera de la barra lateral: la foto y el nombre de la sesión y, debajo, el equipo.
+std::unique_ptr<Flex> SettingsWindow::buildProfile(float scale, bool rail) {
+  auto profile = ui::row({
+      .align = FlexAlign::Center,
+      .justify = rail ? FlexJustify::Center : FlexJustify::Start,
+      .gap = Style::spaceMd * scale,
+      .paddingH = (rail ? 0.0F : Style::spaceMd) * scale,
+      .height = kTopBarHeight * scale,
+  });
+  const float side = Style::controlHeightSm * scale;
+  auto avatar = ui::image({.fit = ImageFit::Cover, .width = side, .height = side});
+  const std::string path =
+      m_config != nullptr ? shell::avatarDisplayPath(m_accounts, m_config->config()) : std::string{};
+  if (!path.empty()
+      && avatar->setSourceFile(m_surface->renderTarget().renderer(), path, static_cast<int>(side * 2.0F), true, true)) {
+    profile->addChild(std::move(avatar));
+  } else {
+    profile->addChild(
+        ui::glyph({
+            .glyph = "person",
+            .glyphSize = Style::fontSizeHeader * scale,
+            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+        })
+    );
+  }
+  if (!rail) {
+    auto name = makeLabel(
+        sessionDisplayName(), Style::fontSizeBody * scale, colorSpecFromRole(ColorRole::OnSurface), FontWeight::Bold
+    );
+    name->setMaxLines(1);
+    auto host = makeLabel(hostName(), Style::fontSizeCaption * scale, colorSpecFromRole(ColorRole::OnSurfaceVariant));
+    host->setMaxLines(1);
+    profile->addChild(ui::column({.align = FlexAlign::Start, .flexGrow = 1.0F}, std::move(name), std::move(host)));
+  }
+  return profile;
 }
 
 void SettingsWindow::refreshSettingsRegistry(const Config& cfg) {
@@ -2440,8 +2500,6 @@ void SettingsWindow::buildScene(std::uint32_t width, std::uint32_t height) {
   auto main = ui::column({
       .align = FlexAlign::Stretch,
       .justify = FlexJustify::Start,
-      .gap = Style::spaceMd * scale,
-      .padding = Style::spaceLg * scale,
       .width = w,
       .height = h,
   });
@@ -2449,14 +2507,10 @@ void SettingsWindow::buildScene(std::uint32_t width, std::uint32_t height) {
   // OKARU: «Restablecer página» y el modo traductor van en el encabezado, tras el título: sin fila propia.
   auto header = buildHeaderRow(scale);
   m_filterRow = header->insertChildAt(1, buildFilterRow(scale, resetPageScope, std::move(resetPagePaths)));
-  m_headerRow = main->addChild(centeredRow(std::move(header)));
-  if (auto status = buildStatusRow(scale)) {
-    main->addChild(centeredRow(std::move(status)));
-  }
   logSettingsProfile("buildScene chrome", phaseProfileWatch);
   phaseProfileWatch.reset();
 
-  auto bodyRow = centeredRow(buildBody(scale, cfg, sections, availableBars));
+  auto bodyRow = buildBody(scale, w, cfg, sections, availableBars, std::move(header), buildStatusRow(scale));
   bodyRow->setFlexGrow(1.0F);
   main->addChild(std::move(bodyRow));
   logSettingsProfile("buildScene body", phaseProfileWatch);

@@ -117,7 +117,11 @@ bool InputArea::containsLocalPoint(float localX, float localY, bool includeHitOu
 void InputArea::setTooltip(std::string text) {
   m_tooltipProvider = {};
   m_tooltipRefreshInterval = {};
-  m_tooltipContent = std::move(text);
+  if (text.empty()) { // OKARU: sin texto no hay nada que mostrar, tampoco un recuadro vacío
+    m_tooltipContent = std::monostate{};
+  } else {
+    m_tooltipContent = std::move(text);
+  }
   notifyTooltipChanged();
 }
 

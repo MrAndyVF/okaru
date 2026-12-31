@@ -1,4 +1,3 @@
-#include "shell/settings/okaru_settings_categories.h"
 #include "shell/settings/settings_content.h"
 
 #include "config/config_service.h"
@@ -7,6 +6,7 @@
 #include "net/url_open.h"
 #include "notification/notification_filter.h"
 #include "shell/settings/bar_widget_editor.h"
+#include "shell/settings/okaru_settings_categories.h"
 #include "shell/settings/settings_content_common.h"
 #include "shell/settings/settings_control_factory.h"
 #include "ui/builders.h"
@@ -152,20 +152,21 @@ namespace settings {
     };
 
     const auto makeSection = [&](std::string_view title, SettingsSection sectionKey) -> Flex* {
+      // En la búsqueda cada sección se titula aquí; en una página, el título grande lo pone la ventana.
       auto titleRow = ui::row(
           {.align = FlexAlign::Center, .gap = Style::spaceSm * scale},
           ui::glyph({
               .glyph = std::string(sectionGlyph(sectionKey)),
               .glyphSize = Style::fontSizeHeader * scale,
-              .color = colorSpecFromRole(ColorRole::Primary),
+              .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
           }),
-          makeLabel(title, Style::fontSizeHeader * scale, colorSpecFromRole(ColorRole::Primary), FontWeight::Bold)
+          makeLabel(title, Style::fontSizeHeader * scale, colorSpecFromRole(ColorRole::OnSurface), FontWeight::Bold)
       );
       // OKARU: el margen horizontal lo pone el contenedor de la página, igual para las páginas propias.
       auto section = ui::column({
           .align = FlexAlign::Stretch,
           .gap = Style::spaceSm * scale,
-          .paddingV = Style::spaceLg * scale,
+          .paddingV = 0.0F,
           .paddingH = 0.0F,
           .fill = clearColorSpec(),
       });
@@ -446,9 +447,9 @@ namespace settings {
                   },
               .hover =
                   Button::ButtonStateColors{
-                      .bg = colorSpecFromRole(active ? ColorRole::Primary : ColorRole::Hover),
-                      .border = colorSpecFromRole(active ? ColorRole::Primary : ColorRole::Hover),
-                      .label = colorSpecFromRole(active ? ColorRole::OnPrimary : ColorRole::OnHover),
+                      .bg = colorSpecFromRole(active ? ColorRole::Primary : ColorRole::SurfaceContainerHighest),
+                      .border = colorSpecFromRole(active ? ColorRole::Primary : ColorRole::SurfaceContainerHighest),
+                      .label = colorSpecFromRole(active ? ColorRole::OnPrimary : ColorRole::OnSurface),
                   },
               .pressed =
                   Button::ButtonStateColors{
@@ -553,8 +554,8 @@ namespace settings {
             detail = ColorRole::OnPrimary;
             detailOpacity = 0.75F;
           } else if (hovered) {
-            foreground = ColorRole::OnHover;
-            detail = ColorRole::OnHover;
+            foreground = ColorRole::OnSurface;
+            detail = ColorRole::OnSurface;
             detailOpacity = 0.75F;
           }
           if (titleLabel != nullptr) {
@@ -693,6 +694,7 @@ namespace settings {
             .glyph = "close",
             .glyphSize = Style::fontSizeCaption * scale,
             .variant = ButtonVariant::Ghost,
+            .tooltip = i18n::tr("ui.controls.icon-button.remove"),
             .minWidth = Style::controlHeightSm * scale,
             .minHeight = Style::controlHeightSm * scale,
             .maxWidth = Style::controlHeightSm * scale,
@@ -800,6 +802,7 @@ namespace settings {
             .glyphSize = Style::fontSizeBody * scale,
             .enabled = idx > 0,
             .variant = ButtonVariant::Ghost,
+            .tooltip = i18n::tr("ui.controls.icon-button.move-up"),
             .minWidth = Style::controlHeightSm * scale,
             .minHeight = iconBtnH,
             .padding = Style::spaceXs * scale,
@@ -819,6 +822,7 @@ namespace settings {
             .glyphSize = Style::fontSizeBody * scale,
             .enabled = idx + 1 < state->size(),
             .variant = ButtonVariant::Ghost,
+            .tooltip = i18n::tr("ui.controls.icon-button.move-down"),
             .minWidth = Style::controlHeightSm * scale,
             .minHeight = iconBtnH,
             .padding = Style::spaceXs * scale,
@@ -930,6 +934,7 @@ namespace settings {
             .glyphSize = Style::fontSizeBody * scale,
             .enabled = idx > 0,
             .variant = ButtonVariant::Ghost,
+            .tooltip = i18n::tr("ui.controls.icon-button.move-up"),
             .minWidth = Style::controlHeightSm * scale,
             .minHeight = iconBtnH,
             .padding = Style::spaceXs * scale,
@@ -949,6 +954,7 @@ namespace settings {
             .glyphSize = Style::fontSizeBody * scale,
             .enabled = idx + 1 < state->size(),
             .variant = ButtonVariant::Ghost,
+            .tooltip = i18n::tr("ui.controls.icon-button.move-down"),
             .minWidth = Style::controlHeightSm * scale,
             .minHeight = iconBtnH,
             .padding = Style::spaceXs * scale,
@@ -1229,9 +1235,7 @@ namespace settings {
           && !settingEntryMatchesBarNavigation(entry, selectedBarName)) {
         return false;
       }
-      if (ctx.searchQuery.empty()
-          && ctx.selectedSection == "dock"
-          && !settingEntryMatchesDockNavigation(entry)) {
+      if (ctx.searchQuery.empty() && ctx.selectedSection == "dock" && !settingEntryMatchesDockNavigation(entry)) {
         return false;
       }
       if (!ctx.showAdvanced && entry.advanced) {
@@ -1372,11 +1376,16 @@ namespace settings {
     // content (addSettingsPlugins), so suppress the "no settings found" state.
     // OKARU: en una búsqueda manda el resultado (incluidas las páginas propias); sin búsqueda, las páginas
     // propias de OKARU no muestran el aviso porque no tienen filas en el registro.
-    const bool okaruOwnPage = ctx.selectedSection == "plugins" || ctx.selectedSection == "displays"
-        || ctx.selectedSection.starts_with("window-") || ctx.selectedSection.starts_with("input-")
-        || ctx.selectedSection.starts_with("hypr-") || ctx.selectedSection == "system-startup"
-        || ctx.selectedSection == "system-environment" || ctx.selectedSection == "home"
-        || ctx.selectedSection == "sound-devices" || ctx.selectedSection.starts_with("apps-");
+    const bool okaruOwnPage = ctx.selectedSection == "plugins"
+        || ctx.selectedSection == "displays"
+        || ctx.selectedSection.starts_with("window-")
+        || ctx.selectedSection.starts_with("input-")
+        || ctx.selectedSection.starts_with("hypr-")
+        || ctx.selectedSection == "system-startup"
+        || ctx.selectedSection == "system-environment"
+        || ctx.selectedSection == "home"
+        || ctx.selectedSection == "sound-devices"
+        || ctx.selectedSection.starts_with("apps-");
     if (visibleEntries == 0 && ctx.okaruExtraResults == 0 && (!ctx.searchQuery.empty() || !okaruOwnPage)) {
       auto emptyState = ui::column(
           {.align = FlexAlign::Center,

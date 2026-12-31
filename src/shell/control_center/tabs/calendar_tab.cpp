@@ -133,6 +133,7 @@ std::unique_ptr<Flex> CalendarTab::create() {
           .out = &m_previousButton,
           .glyph = Style::rtl() ? "chevron-right" : "chevron-left",
           .variant = ButtonVariant::Ghost,
+          .tooltip = i18n::tr("ui.controls.icon-button.previous"),
           .minWidth = kCalendarNavButtonSize * scale,
           .minHeight = kCalendarNavButtonSize * scale,
           .onClick = [this] { changeMonthBy(-1); },
@@ -144,7 +145,7 @@ std::unique_ptr<Flex> CalendarTab::create() {
       {.out = &m_monthWrap, .align = FlexAlign::Center, .justify = FlexJustify::Center, .flexGrow = 1.0F},
       ui::label({
           .out = &m_monthLabel,
-          .fontSize = (Style::fontSizeTitle + Style::spaceXs) * scale,
+          .fontSize = Style::fontSizeTitle * scale,
           .fontWeight = FontWeight::Bold,
           .color = colorSpecFromRole(ColorRole::OnSurface),
           .maxLines = 1,
@@ -158,6 +159,7 @@ std::unique_ptr<Flex> CalendarTab::create() {
           .out = &m_nextButton,
           .glyph = Style::rtl() ? "chevron-left" : "chevron-right",
           .variant = ButtonVariant::Ghost,
+          .tooltip = i18n::tr("ui.controls.icon-button.next"),
           .minWidth = kCalendarNavButtonSize * scale,
           .minHeight = kCalendarNavButtonSize * scale,
           .onClick = [this] { changeMonthBy(1); },
@@ -199,7 +201,7 @@ std::unique_ptr<Flex> CalendarTab::create() {
           .fontSize = Style::fontSizeTitle * scale,
           .fontWeight = FontWeight::Bold,
           .color = colorSpecFromRole(ColorRole::OnSurface),
-          .maxLines = 1,
+          .maxLines = 2,
       }),
       ui::scrollView({
           .out = &m_eventsScroll,

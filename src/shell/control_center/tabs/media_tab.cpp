@@ -217,6 +217,7 @@ std::unique_ptr<Flex> MediaTab::create() {
           .glyphSize = Style::fontSizeBody * scale,
           .enabled = false,
           .variant = ButtonVariant::Ghost,
+          .tooltip = i18n::tr("ui.controls.icon-button.player"),
           .minWidth = Style::controlHeightSm * scale,
           .minHeight = Style::controlHeightSm * scale,
           .padding = Style::spaceXs * scale,

@@ -244,7 +244,7 @@
       "delete-title": "¿Eliminar elemento del portapapeles?"
     },
     "empty": {
-      "history-message": "No hay entradas en el historial del portapapeles.",
+      "history-message": "Copia texto o una imagen y aparecerá aquí.",
       "history-title": "El historial del portapapeles está vacío",
       "no-matches-message": "No hay resultados que coincidan con el filtro actual.",
       "no-matches-title": "No se han encontrado resultados"
@@ -279,6 +279,9 @@
     }
   },
   "control-center": {
+    "clear-confirm": "¿Vaciar?",
+    "forget-confirm": "¿Olvidar?",
+    "open-settings": "Abrir Ajustes",
     "audio": {
       "application-volumes": "Volumen de aplicaciones",
       "choose-effects-profile": "Selecciona un perfil",
@@ -298,6 +301,7 @@
       "unavailable-title": "Audio no disponible"
     },
     "bluetooth": {
+      "off-hint": "Enciéndelo arriba para ver tus dispositivos.",
       "accept": "Aceptar",
       "address": "Dirección",
       "auto-reconnect": "Reconectar automáticamente",
@@ -408,6 +412,8 @@
       "untitled": "Notificación sin título"
     },
     "power": {
+      "empty-body": "Este equipo no tiene batería, perfiles de energía ni accesorios con batería.",
+      "empty-title": "Nada que administrar",
       "battery": "Batería",
       "charging": {
         "configured": "Configurado: {limits}",
@@ -435,6 +441,7 @@
       "unknown-device": "Dispositivo desconocido"
     },
     "screen-time": {
+      "disabled-title": "El tiempo en pantalla está apagado",
       "back": "Atras",
       "disabled": "El seguimiento del monitor está apagado. Habilítalo en configuraciones para registrar el tiempo en pantalla.",
       "empty": "Aún no se ha registrado el uso de ninguna aplicación. Selecciona una ventana para empezar el seguimiento.",
@@ -442,7 +449,7 @@
       "hour-12": "12 PM",
       "hour-18": "6 PM",
       "hour-6": "6 AM",
-      "most-used": "MAS USADOS",
+      "most-used": "Más usadas",
       "range": {
         "14-days": "14 días",
         "3-days": "3 días",
@@ -460,8 +467,8 @@
         "dark": "Modo oscuro",
         "light": "Modo claro"
       },
-      "keyboard-layout": "Disposición del teclado",
-      "media": "Medios",
+      "keyboard-layout": "Teclado",
+      "media": "Multimedia",
       "mic-mute": "Micrófono",
       "nightlight": "Luz nocturna",
       "nightlight-states": {
@@ -475,7 +482,7 @@
       "screen-time": "Tiempo en pantalla",
       "session": "Sesión",
       "system": "Sistema",
-      "wallpaper": "Fondo de Pantalla",
+      "wallpaper": "Fondo de pantalla",
       "weather": "Clima",
       "wifi": "Wi-Fi",
       "vpn": "VPN"
@@ -505,7 +512,7 @@
       "bluetooth": "Bluetooth",
       "calendar": "Calendario",
       "home": "Inicio",
-      "media": "Medios",
+      "media": "Multimedia",
       "monitor": "Monitor",
       "network": "Red",
       "notifications": "Notificaciones",
@@ -568,7 +575,7 @@
       "actions": {
         "add": "Añadir",
         "clone": "Duplicar (Ctrl+C, Ctrl+V para copiar/pegar)",
-        "done": "Hecho",
+        "done": "Listo",
         "flip-horizontal": "Girar horizontalmente",
         "flip-vertical": "Girar verticalmente",
         "hide": "Ocultar",
@@ -725,8 +732,17 @@
   },
   "dock": {
     "actions": {
+      "new-window": "Nueva ventana",
+      "terminate": "Terminar proceso",
+      "kill": "Matar proceso",
       "close": "Cerrar",
       "close-all": "Cerrar todo"
+    },
+    "trash": {
+      "title": "Papelera",
+      "open": "Abrir",
+      "failed": "No se pudo mover a la papelera",
+      "empty": "Vaciar papelera…"
     },
     "launcher": "Lanzador"
   },
@@ -950,7 +966,7 @@
       "mpris-disabled": "MPRIS desactivado",
       "polkit-agent": "Agente Polkit",
       "polkit-no-session": "El agente Polkit necesita logind, elogind o XDG_SESSION_ID. En configuraciones solo con seatd no puede registrarse para avisos gráficos. Usa pkexec en terminal para la sincronización de la pantalla de inicio, o instala elogind para la autenticación en sesión.",
-      "screen-time-reset": "Tiempo de pantalla",
+      "screen-time-reset": "Tiempo en pantalla",
       "screen-time-reset-success": "Historial de uso borrado.",
       "session-bus-unavailable": "Bus de sesión no disponible",
       "wallpaper-palette-export": "Paleta Personalizada",
@@ -995,6 +1011,7 @@
       "stop": "Detener",
       "tab-capture": "Captura",
       "tab-record": "Grabación",
+      "title": "Captura y grabación",
       "tooltip": "Captura",
       "tooltip-paused": "En pausa · {time}",
       "tooltip-recording": "Grabando · {time}",
@@ -1022,12 +1039,18 @@
       "reset": "Restablecer",
       "reset-confirm": "¿Restablecer diseño?",
       "done": "Listo",
-      "add": "Agregar",
       "add-title": "Agregar tarjeta",
       "back": "Volver",
       "all-added": "Ya están todas las tarjetas.",
       "empty": "Sin tarjetas. Pulsa el lápiz para agregar.",
-      "size": "Tamaño (S, M, L)",
+      "group-cards": "Información y controles",
+      "group-shortcuts": "Accesos directos: activar o desactivar con un clic",
+      "edit-hint": "Elige una tarjeta para moverla, cambiar su tamaño o quitarla. También puedes arrastrarla.",
+      "move-back": "Mover atrás",
+      "move-forward": "Mover adelante",
+      "size-small": "Pequeña",
+      "size-medium": "Mediana",
+      "size-large": "Grande",
       "remove": "Quitar",
       "unavailable": "No disponible",
       "disconnected": "Desconectado",
@@ -1047,7 +1070,7 @@
       "no-events": "Sin eventos",
       "all-day": "Todo el día",
       "uptime": "Encendido {uptime}",
-      "nothing-playing": "Nada en reproducción",
+      "nothing-playing": "Nada sonando",
       "unknown-track": "Pista desconocida",
       "no-input": "Sin entrada",
       "no-output": "Sin salida",
@@ -1066,7 +1089,7 @@
         "power": "Energía",
         "system": "Sistema",
         "notifications": "Notificaciones",
-        "screen-time": "Tiempo de pantalla",
+        "screen-time": "Tiempo en pantalla",
         "session": "Sesión",
         "phone": "Teléfono"
       },
@@ -1076,8 +1099,7 @@
         "too-large": "Imagen demasiado grande",
         "too-large-body": "La imagen pesa {size} MB; el máximo es 6 MB.",
         "error": "No se pudo cambiar la foto de perfil"
-      },
-      "drag": "Arrastra para mover"
+      }
     },
     "network": {
       "open-vpn-manager": "Gestionar VPN",
@@ -1085,6 +1107,7 @@
       "vpn-connected": "Conectada: {name}"
     },
     "ports": {
+      "stop-confirm": "¿Detener?",
       "title": "Red y puertos",
       "listening": "Puertos en escucha",
       "unknown-process": "Proceso desconocido",
@@ -1161,8 +1184,9 @@
       "dwindle": "Dwindle",
       "master": "Master",
       "monocle": "Monocle",
-      "scope-workspace": "este workspace",
-      "scope-global": "todo el sistema",
+      "desktop": "Escritorio",
+      "scope-workspace": "solo aquí",
+      "scope-global": "en todos",
       "hint": "Clic izquierdo: siguiente · Clic derecho: anterior"
     },
     "updates": {
@@ -1733,7 +1757,7 @@
         "profile": "Perfil",
         "providers": "Proveedores",
         "screen-corners": "Esquinas de pantalla",
-        "screen-time": "Tiempo de pantalla",
+        "screen-time": "Tiempo en pantalla",
         "screenshot": "Captura de pantalla",
         "screenshot-annotation": "Anotación",
         "screenshot-capture": "Captura",
@@ -1746,7 +1770,7 @@
         "toasts": "Notificaciones emergentes",
         "transition": "Transición",
         "user": "Usuario",
-        "wallpaper": "Fondo de Pantalla",
+        "wallpaper": "Fondo de pantalla",
         "weather": "Clima",
         "widget-list": "Lista de widgets",
         "widgets": "Widgets",
@@ -1831,7 +1855,7 @@
         "system-startup": "Inicio",
         "templates": "Plantillas",
         "umbriel": "Umbriel",
-        "wallpaper": "Fondo de Pantalla",
+        "wallpaper": "Fondo de pantalla",
         "window-animations": "Animaciones",
         "window-decoration": "Decoración",
         "window-layout": "Distribución",
@@ -2843,7 +2867,7 @@
           "built-in": "Integrado",
           "community": "Comunidad",
           "custom": "Personalizado",
-          "wallpaper": "Fondo de Pantalla"
+          "wallpaper": "Fondo de pantalla"
         }
       },
       "theme-role": {
@@ -3318,6 +3342,10 @@
         "position": {
           "description": "En qué borde de pantalla se sitúa el dock"
         },
+        "desktop-layout": {
+          "label": "Ventanas de escritorio",
+          "description": "Con el dock activo, las ventanas flotan y se apilan como en un escritorio clásico, sin tapar el dock ni la barra. Cada workspace puede seguir cambiando a un layout en mosaico"
+        },
         "reserve-space": {
           "description": "Alejar las ventanas del borde del dock"
         },
@@ -3331,6 +3359,14 @@
         "show-instance-count": {
           "description": "Mostrar una insignia con el número de instancias abiertas",
           "label": "Mostrar recuento de instancias"
+        },
+        "show-recents": {
+          "description": "Mantener junto al separador las últimas apps que cerraste",
+          "label": "Apps recientes"
+        },
+        "show-trash": {
+          "description": "Mostrar la papelera al final del dock",
+          "label": "Papelera"
         },
         "show-running": {
           "description": "Mostrar aplicaciones en ejecución que no estén fijadas",
@@ -3513,7 +3549,7 @@
         },
         "wallpaper": {
           "description": "Imagen personalizada para el fondo de la pantalla de bloqueo. Deja vacío para usar el fondo de pantalla del escritorio",
-          "label": "Fondo de Pantalla",
+          "label": "Fondo de pantalla",
           "placeholder": "Usar fondo de pantalla del escritorio"
         }
       },
@@ -4255,7 +4291,7 @@
         },
         "screen-time-enabled": {
           "description": "Rastrear el uso por aplicación y mostrarlo en el Centro de control",
-          "label": "Tiempo de pantalla"
+          "label": "Tiempo en pantalla"
         },
         "screen-time-reset": {
           "button": "Restablecer",
@@ -5454,7 +5490,7 @@
           "workspaces-description": "Mostrar etiquetas de ID o nombre de espacio de trabajo en los espacios de trabajo con ventanas abiertas y en el espacio de trabajo activo aunque esté vacío; otras etiquetas vacías permanecen sin etiquetar"
         },
         "length": {
-          "description": "Longitud del espaciador en píxeles",
+          "description": "Longitud en píxeles",
           "label": "Longitud"
         },
         "match-adjacent-spacing": {
@@ -5821,6 +5857,7 @@
         "scripted": "Con script",
         "session": "Sesión",
         "settings": "Ajustes",
+        "separator": "Separador",
         "spacer": "Espaciador",
         "sysmon": "Monitor de sistema",
         "taskbar": "Barra de tareas",
@@ -5950,6 +5987,46 @@
   },
   "ui": {
     "controls": {
+      "icon-button": {
+        "add": "Agregar",
+        "browse": "Examinar…",
+        "choose-icon": "Elegir icono",
+        "close": "Cerrar",
+        "collapse": "Mostrar menos",
+        "configure": "Configurar",
+        "connect": "Conectar",
+        "copy": "Copiar",
+        "delete": "Eliminar",
+        "disconnect": "Desconectar",
+        "edit-image": "Editar imagen",
+        "expand": "Mostrar más",
+        "favorite": "Favorito",
+        "group": "Agrupar",
+        "hide": "Ocultar",
+        "home": "Carpeta personal",
+        "more": "Más opciones",
+        "move-down": "Bajar",
+        "move-up": "Subir",
+        "mute": "Silenciar",
+        "next": "Siguiente",
+        "open": "Abrir",
+        "pair": "Vincular",
+        "parent-folder": "Carpeta superior",
+        "pause": "Pausar",
+        "pin": "Fijar",
+        "play": "Reproducir",
+        "player": "Elegir reproductor",
+        "previous": "Anterior",
+        "refresh": "Actualizar",
+        "remove": "Quitar",
+        "repeat": "Repetir",
+        "routing": "Elegir salida",
+        "send": "Enviar",
+        "show": "Mostrar",
+        "shuffle": "Aleatorio",
+        "unmute": "Activar sonido",
+        "unpin": "Dejar de fijar"
+      },
       "search-picker": {
         "empty": "Sin resultados",
         "placeholder": "Buscar..."
@@ -6030,8 +6107,6 @@
     }
   },
   "window-switcher": {
-    "count": "{count} ventana",
-    "count-plural": "{count} ventanas",
     "empty": "No hay ventanas abiertas",
     "hint": "Tab · Shift+Tab · Flechas de direcciones · Suelte Alt para cambiar · Esc para cancelar",
     "title": "Ventanas"

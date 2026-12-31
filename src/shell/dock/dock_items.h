@@ -24,6 +24,7 @@ namespace shell::dock {
 
   struct DockInstance;
   struct DockSnapshot;
+  struct DockItemModel;
 
   struct DockItemView {
     InputArea* area = nullptr;
@@ -51,6 +52,7 @@ namespace shell::dock {
     std::string startupWmClassLower;
     std::string windowLookupIdLower;
     std::string windowLookupWmClassLower;
+    bool trash = false; // OKARU
   };
 
   struct DockItemModelDependencies {
@@ -67,6 +69,9 @@ namespace shell::dock {
     std::function<void(DockInstance&, const DockItemAction&)> activateOrLaunch;
     std::function<void(DockInstance&)> toggleLauncher;
     std::function<void(DockInstance&, const DockItemAction&)> openItemMenu;
+    std::function<void(DockInstance&, const DockItemAction&)> launchNew; // OKARU: clic central, otra ventana
+    // OKARU: el puntero entró en el icono (`area`) o salió (nullptr).
+    std::function<void(DockInstance&, const DockItemAction&, InputArea* area)> hoverItem;
     // Drag-to-reorder: only called when the source item is pinned.
     std::function<void(DockInstance&, std::size_t itemIndex, float mainPos)> beginDrag;
     std::function<void(DockInstance&, float mainPos)> updateDrag;
@@ -88,6 +93,9 @@ namespace shell::dock {
   void applyDragVisuals(DockInstance& instance, const DockConfig& cfg);
   void clearDragVisuals(DockInstance& instance, const DockConfig& cfg);
   void dismissDockTooltip();
+  // OKARU: qué icono hay en ese punto de la superficie (npos si ninguno).
+  [[nodiscard]] std::size_t itemIndexAt(const DockInstance& instance, float sceneX, float sceneY);
+  [[nodiscard]] DockItemAction makeItemAction(const DockItemModel& model);
   [[nodiscard]] std::size_t computeDragTargetIndex(const DockInstance& instance, const DockConfig& cfg, float mainPos);
 
 } // namespace shell::dock

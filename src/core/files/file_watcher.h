@@ -26,6 +26,7 @@ public:
   FileWatcher(const FileWatcher&) = delete;
   FileWatcher& operator=(const FileWatcher&) = delete;
 
+  // OKARU: una ruta acabada en "/" vigila la carpeta entera (altas y bajas de cualquier archivo).
   WatchId
   watch(const std::filesystem::path& filePath, Callback callback, WatchTrigger trigger = WatchTrigger::Modified);
   void unwatch(WatchId id);

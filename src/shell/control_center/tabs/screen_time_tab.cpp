@@ -206,21 +206,17 @@ std::unique_ptr<Flex> ScreenTimeTab::create() {
   content->setAlign(FlexAlign::Stretch);
   content->setGap(Style::spaceLg * scale);
 
+  m_disabledState = static_cast<Flex*>(content->addChild(makeEmptyState(
+      "hourglass", i18n::tr("control-center.screen-time.disabled-title"),
+      i18n::tr("control-center.screen-time.disabled"), scale, i18n::tr("control-center.open-settings"),
+      [] { PanelManager::instance().openSettingsWindow("system"); }
+  )));
+
   auto usageCard = ui::column({
       .out = &m_usageCard,
       .gap = Style::spaceMd * scale,
       .configure = [scale, opacity = panelCardOpacity()](Flex& card) { applySectionCardStyle(card, scale, opacity); },
   });
-
-  usageCard->addChild(
-      ui::label({
-          .out = &m_disabledLabel,
-          .text = i18n::tr("control-center.screen-time.disabled"),
-          .fontSize = Style::fontSizeBody * scale,
-          .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-          .visible = false,
-      })
-  );
 
   usageCard->addChild(
       ui::label({
@@ -597,7 +593,7 @@ void ScreenTimeTab::onClose() {
   m_detailBar = nullptr;
   m_detailTitle = nullptr;
   m_detailBackButton = nullptr;
-  m_disabledLabel = nullptr;
+  m_disabledState = nullptr;
   m_rangePicker = nullptr;
   m_chartPlotRow = nullptr;
   m_chartLabelRow = nullptr;
@@ -626,8 +622,11 @@ void ScreenTimeTab::setActive(bool active) {
 void ScreenTimeTab::syncEnabledUi() {
   const bool enabled = m_screenTime != nullptr && m_screenTime->enabled();
   const bool inDetail = !m_detailDayKey.empty();
-  if (m_disabledLabel != nullptr) {
-    m_disabledLabel->setVisible(!enabled);
+  if (m_disabledState != nullptr) {
+    m_disabledState->setVisible(!enabled);
+  }
+  if (m_usageCard != nullptr) {
+    m_usageCard->setVisible(enabled);
   }
   const bool showUsage = enabled;
   if (m_rangePicker != nullptr) {

@@ -80,6 +80,9 @@ public:
   void setCursorShape(std::uint32_t shape);
   void setBadge(std::string_view text);
   void setBadgeFontSize(float size);
+  // Líneas que puede ocupar el texto antes de recortarse (1 por defecto).
+  void setLabelMaxLines(int lines) { m_labelMaxLines = lines; }
+  // Sin tooltip propio, un botón de solo icono usa el nombre de su acción (ver kIconNames).
   void setTooltip(std::string_view text);
 
   void setTabStop(bool tabStop);
@@ -102,6 +105,7 @@ private:
   void refreshInputAreaEnabled();
   void ensureLabel();
   void ensureGlyph();
+  void syncIconTooltip();
   void applyVariant();
   void applyVisualState();
   [[nodiscard]] float effectiveBorderWidth() const noexcept;
@@ -151,6 +155,9 @@ private:
   bool m_enabled = true;
   bool m_selected = false;
   bool m_keyboardFocusHint = false;
+  bool m_customTooltip = false;
+  int m_labelMaxLines = 1;
+  std::string_view m_iconTooltipKey;
   bool m_hoverSuppressed = false;
   bool m_hoveredVisual = false;
   bool m_pressedVisual = false;

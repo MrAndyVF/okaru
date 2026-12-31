@@ -60,8 +60,6 @@ private:
   Flex* m_detailsCard = nullptr;
   Flex* m_currentText = nullptr;
   Flex* m_locationPrompt = nullptr;
-  Glyph* m_locationPromptGlyph = nullptr;
-  Label* m_locationPromptBody = nullptr;
   Flex* m_forecastColumn = nullptr;
   Flex* m_forecastRowsContainer = nullptr;
   Segmented* m_forecastViewPicker = nullptr;

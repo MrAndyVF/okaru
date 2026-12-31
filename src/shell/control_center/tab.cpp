@@ -1,5 +1,7 @@
 #include "shell/control_center/tab.h"
 
+#include "core/deferred_call.h"
+#include "shell/panel/panel_manager.h"
 #include "ui/builders.h"
 
 #include <memory>
@@ -35,6 +37,74 @@ namespace control_center {
             .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
         })
     );
+  }
+
+  std::unique_ptr<Flex> makeEmptyState(
+      const std::string& glyph, const std::string& title, const std::string& body, float scale,
+      const std::string& actionLabel, std::function<void()> onAction
+  ) {
+    auto state = ui::column(
+        {.align = FlexAlign::Center,
+         .justify = FlexJustify::Center,
+         .gap = Style::spaceSm * scale,
+         .paddingV = Style::spaceLg * scale,
+         .paddingH = Style::spaceMd * scale},
+        ui::glyph({
+            .glyph = glyph,
+            .glyphSize = Style::controlHeightLg * scale,
+            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+        }),
+        ui::label({
+            .text = title,
+            .fontSize = Style::fontSizeBody * scale,
+            .fontWeight = FontWeight::Bold,
+            .color = colorSpecFromRole(ColorRole::OnSurface),
+            .textAlign = TextAlign::Center,
+        })
+    );
+    if (!body.empty()) {
+      state->addChild(
+          ui::label({
+              .text = body,
+              .fontSize = Style::fontSizeCaption * scale,
+              .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+              .textAlign = TextAlign::Center,
+          })
+      );
+    }
+    if (onAction) {
+      state->addChild(
+          ui::button({
+              .text = actionLabel,
+              .variant = ButtonVariant::Outline,
+              .onClick = std::move(onAction),
+          })
+      );
+    }
+    return state;
+  }
+
+  void setConfirmedClick(Button& button, std::string question, std::function<void()> action) {
+    auto armed = std::make_shared<bool>(false);
+    const auto arm = [&button, armed, question = std::move(question)](bool on) {
+      *armed = on;
+      button.setText(on ? question : std::string{});
+      button.setVariant(on ? ButtonVariant::Destructive : ButtonVariant::Ghost);
+      PanelManager::instance().requestLayout();
+    };
+    button.setOnLeave([arm, armed] {
+      if (*armed) {
+        arm(false);
+      }
+    });
+    button.setOnClick([arm, armed, action = std::move(action)] {
+      if (!*armed) {
+        arm(true);
+        return;
+      }
+      arm(false);
+      DeferredCall::callLater(action); // puede reconstruir la fila y destruir este botón
+    });
   }
 
   std::unique_ptr<Flex> makeCardHeaderRow(const std::string& title, float scale) {

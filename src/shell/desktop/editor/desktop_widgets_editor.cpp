@@ -1065,7 +1065,7 @@ void DesktopWidgetsEditor::rebuildScene(OverlaySurface& surface) {
                   }),
                   ui::button({
                       .glyph = "plus",
-                      .variant = ButtonVariant::Primary,
+                      .variant = ButtonVariant::Default,
                       .tooltip = i18n::tr("desktop-widgets.editor.actions.add"),
                       .onClick =
                           [this, outputName = surface.outputName] {
@@ -1186,7 +1186,7 @@ void DesktopWidgetsEditor::rebuildScene(OverlaySurface& surface) {
                   ui::button({
                       .text = i18n::tr("desktop-widgets.editor.actions.done"),
                       .controlHeight = Style::controlHeightSm,
-                      .variant = ButtonVariant::Secondary,
+                      .variant = ButtonVariant::Primary,
                       .onClick = [this] { requestExit(); },
                   })
               );

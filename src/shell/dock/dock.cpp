@@ -1,23 +1,33 @@
 #include "shell/dock/dock.h"
 
+#include "apps/common/file_drop.h"
 #include "compositors/compositor_detect.h"
 #include "compositors/compositor_platform.h"
 #include "config/config_service.h"
 #include "core/deferred_call.h"
+#include "core/files/file_watcher.h"
 #include "core/log.h"
+#include "core/process/process.h"
+#include "i18n/i18n.h"
 #include "ipc/ipc_service.h"
+#include "notification/notifications.h"
+#include "render/scene/input_area.h"
 #include "render/scene/node.h"
 #include "shell/dock/dock_context_menu.h"
 #include "shell/dock/dock_geometry.h"
 #include "shell/dock/dock_instance.h"
 #include "shell/dock/dock_items.h"
 #include "shell/dock/dock_model.h"
+#include "shell/dock/okaru_dock_preview.h"
 #include "shell/dock/pinned_apps.h"
 #include "shell/panel/panel_manager.h"
+#include "shell/tooltip/tooltip_manager.h"
+#include "system/app_identity.h"
 #include "system/desktop_entry.h"
 #include "system/desktop_entry_launch.h"
 #include "ui/app_icon_colorization.h"
 #include "ui/style.h"
+#include "util/string_utils.h"
 #include "wayland/layer_surface.h"
 #include "wayland/surface.h"
 #include "wayland/wayland_toplevels.h"
@@ -26,6 +36,9 @@
 #include <cassert>
 #include <cerrno>
 #include <chrono>
+#include <csignal>
+#include <cstring>
+#include <filesystem>
 #include <format>
 #include <optional>
 #include <wayland-client-core.h>
@@ -291,7 +304,9 @@ namespace {
 Dock::Dock() = default;
 Dock::~Dock() = default;
 
-bool Dock::initialize(CompositorPlatform& platform, ConfigService* config, RenderContext* renderContext) {
+bool Dock::initialize(
+    CompositorPlatform& platform, ConfigService* config, RenderContext* renderContext, FileWatcher* fileWatcher
+) {
   m_platform = &platform;
   m_config = config;
   m_renderContext = renderContext;
@@ -328,6 +343,27 @@ bool Dock::initialize(CompositorPlatform& platform, ConfigService* config, Rende
   m_lastDockConfig = cfg;
   m_lastShadow = m_config->config().shell.shadow;
   m_lastBarLayerStack = barLayerStackSignature(m_config->config());
+
+  // OKARU
+  for (auto& id : m_config->stateStringArray("dock", "recent_apps").value_or(std::vector<std::string>{})) {
+    m_recents.push_back({.idLower = std::move(id)});
+  }
+  if (fileWatcher != nullptr) {
+    watchTrash(*fileWatcher);
+  }
+  m_preview = std::make_unique<shell::dock::DockPreview>(
+      platform, *config, *renderContext,
+      shell::dock::DockPreviewCallbacks{
+          .activate =
+              [this](const ToplevelInfo& window) {
+                m_preview->hide();
+                m_platform->activateToplevelInfo(window);
+              },
+          .close = [this](const ToplevelInfo& window) { m_platform->closeToplevelInfo(window); },
+          .hidden = [this] { onPreviewHidden(); },
+      }
+  );
+  attachFileDrop();
 
   if (!dockMayBeEnabled(cfg)) {
     kLog.info("dock disabled in config");
@@ -425,6 +461,13 @@ void Dock::detachInstanceState(shell::dock::DockInstance& inst) {
   if (m_hoveredInstance == &inst) {
     m_hoveredInstance = nullptr;
   }
+  if (m_dropInstance == &inst) {
+    m_dropInstance = nullptr;
+  }
+  if (m_previewInstance == &inst) { // la miniatura cuelga de esta superficie: se cierra antes que ella
+    m_previewInstance = nullptr;
+    m_preview->hide();
+  }
   if (m_popupOwnerInstance == &inst) {
     m_itemMenu.reset();
     m_popupOwnerInstance = nullptr;
@@ -444,6 +487,7 @@ void Dock::refresh() {
   }
 
   pruneCachedToplevelHandles();
+  syncRecents();
   syncInstances();
 
   if (m_instances.empty()) {
@@ -455,6 +499,15 @@ void Dock::refresh() {
       continue;
     }
     inst->surface->requestUpdateOnly();
+  }
+
+  if (m_previewInstance != nullptr) {
+    m_preview->updateWindows(
+        shell::dock::windowsForDockItem(
+            *m_platform, m_previewAction->windowLookupIdLower, m_previewAction->windowLookupWmClassLower,
+            shell::dock::dockFilterOutput(m_previewInstance->config, m_previewInstance->output)
+        )
+    );
   }
 
   tryFulfillPendingLaunchFocus();
@@ -487,6 +540,9 @@ void Dock::requestLayout() {
 // ── Input ─────────────────────────────────────────────────────────────────────
 
 bool Dock::onPointerEvent(const PointerEvent& event) {
+  if (m_preview != nullptr && m_preview->onPointerEvent(event)) { // OKARU
+    return true;
+  }
   // Route open popups first. Unconsumed presses dismiss the menu; only continue to
   // dock hit-testing when the press is on the dock itself.
   if (m_itemMenu != nullptr) {
@@ -556,7 +612,7 @@ bool Dock::onPointerEvent(const PointerEvent& event) {
       m_hoveredInstance->pointerInside = false;
       m_hoveredInstance->inputDispatcher.pointerLeave();
 
-      if (dockPointerHideAllowed(m_hoveredInstance->config, *m_hoveredInstance) && m_popupOwnerInstance == nullptr) {
+      if (dockPointerHideAllowed(m_hoveredInstance->config, *m_hoveredInstance) && !popupOpen()) {
         shell::dock::startHideFadeOut(*m_hoveredInstance);
       }
       m_hoveredInstance = nullptr;
@@ -621,6 +677,11 @@ bool Dock::onPointerEvent(const PointerEvent& event) {
     break;
   }
 
+  // OKARU: con el menú abierto el puntero sigue llegando al dock y volvería a poner el nombre de la app encima.
+  if (m_itemMenu != nullptr) {
+    TooltipManager::instance().forceDestroy();
+  }
+
   if (m_hoveredInstance != nullptr
       && m_hoveredInstance->sceneRoot != nullptr
       && (m_hoveredInstance->sceneRoot->paintDirty() || m_hoveredInstance->sceneRoot->layoutDirty())) {
@@ -650,7 +711,7 @@ void Dock::syncInstances() {
     if (!cfg.enabled) {
       return false;
     }
-    const bool hasStaticContent = !cfg.pinned.empty() || shell::dock::dockLauncherButtonCount(cfg) > 0;
+    const bool hasStaticContent = !cfg.pinned.empty() || cfg.showTrash || shell::dock::dockLauncherButtonCount(cfg) > 0;
     if (hasStaticContent) {
       return true;
     }
@@ -758,9 +819,7 @@ void Dock::reevaluateSmartAutoHide() {
         shell::dock::revealAutoHideDock(*instance);
         needsRedraw = true;
       }
-    } else if (
-        !instance->pointerInside && m_popupOwnerInstance == nullptr && (instance->hideOpacity > 0.0F || pinnedChanged)
-    ) {
+    } else if (!instance->pointerInside && !popupOpen() && (instance->hideOpacity > 0.0F || pinnedChanged)) {
       shell::dock::startHideFadeOut(*instance);
       needsRedraw = true;
     }
@@ -878,6 +937,7 @@ bool Dock::syncInstanceModel(shell::dock::DockInstance& instance) {
       .output = instance.output,
       .globalActiveIdLower = activeIdLower,
       .pinnedEntries = instance.pinnedEntries,
+      .recents = m_recents,
       .sourceSerial = instance.modelSerial,
   });
 
@@ -919,6 +979,15 @@ void Dock::rebuildItems(shell::dock::DockInstance& instance) {
           .openItemMenu = [this](
                               shell::dock::DockInstance& inst, const shell::dock::DockItemAction& action
                           ) { openItemMenu(inst, action); },
+          .launchNew =
+              [this](shell::dock::DockInstance& inst, const shell::dock::DockItemAction& action) {
+                if (!action.trash) {
+                  launchNewWindow(inst, action.entry);
+                }
+              },
+          .hoverItem = [this](
+                           shell::dock::DockInstance& inst, const shell::dock::DockItemAction& action, InputArea* area
+                       ) { hoverItem(inst, action, area); },
           .beginDrag = [this](
                            shell::dock::DockInstance& inst, std::size_t index, float mainPos
                        ) { beginDrag(inst, index, mainPos); },
@@ -992,6 +1061,7 @@ void Dock::beginDrag(shell::dock::DockInstance& instance, std::size_t index, flo
   instance.drag.targetIndex = shell::dock::computeDragTargetIndex(instance, cfg, mainPos);
 
   shell::dock::dismissDockTooltip();
+  m_preview->hide();
   shell::dock::applyDragVisuals(instance, cfg);
   if (instance.surface != nullptr) {
     instance.surface->requestRedraw();
@@ -1148,6 +1218,12 @@ void Dock::tryFulfillPendingLaunchFocus() {
 void Dock::activateOrLaunchItem(shell::dock::DockInstance& instance, const shell::dock::DockItemAction& action) {
   assertDockInitialized(m_platform, m_config, m_renderContext);
 
+  m_preview->hide();
+  if (action.trash) {
+    openTrash(instance, false);
+    return;
+  }
+
   pruneCachedToplevelHandles();
 
   auto windows = shell::dock::windowsForDockItem(
@@ -1204,10 +1280,172 @@ void Dock::activateOrLaunchItem(shell::dock::DockInstance& instance, const shell
   }
 }
 
+// ── OKARU: recientes, papelera y ventana nueva ───────────────────────────────
+
+void Dock::launchNewWindow(shell::dock::DockInstance& instance, const DesktopEntry& entry) {
+  m_platform->prepareAppLaunchOnOutput(instance.output);
+  (void)desktop_entry_launch::launchEntry(entry, dockLaunchOptions(*m_platform, *m_config, entry));
+}
+
+void Dock::openTrash(shell::dock::DockInstance& instance, bool empty) {
+  m_platform->prepareAppLaunchOnOutput(instance.output);
+  if (!process::commandExists("okaru-files")) {
+    (void)process::runAsync({"xdg-open", "trash:///"});
+  } else if (empty) {
+    (void)process::runAsync({"okaru-files", "--empty-trash", "trash:///"}); // Archivos pide la confirmación
+  } else {
+    (void)process::runAsync({"okaru-files", "trash:///"});
+  }
+}
+
+void Dock::syncRecents() {
+  const auto pinnedEntries = shell::dock::pinned_apps::resolveEntries(m_config->config().dock.pinned);
+  std::vector<std::string> pinned;
+  for (const auto& entry : pinnedEntries) {
+    pinned.push_back(StringUtils::toLower(entry.id));
+  }
+  std::vector<std::string> running;
+  for (const auto& app :
+       app_identity::resolveRunningApps(m_platform->runningAppIds(nullptr), desktopEntries(), pinnedEntries)) {
+    running.push_back(StringUtils::toLower(app.entry.id));
+  }
+  // Las que no tienen .desktop no se pueden volver a abrir desde aquí.
+  std::erase_if(running, [](const auto& id) {
+    return !std::ranges::contains(desktopEntries(), id, &DesktopEntry::idLower);
+  });
+  if (!shell::dock::updateDockRecents(m_recents, running, pinned)) {
+    return;
+  }
+  std::vector<std::string> ids;
+  for (const auto& app : m_recents) {
+    ids.push_back(app.idLower);
+  }
+  (void)m_config->setStateStringArray("dock", "recent_apps", ids);
+}
+
+void Dock::hoverItem(shell::dock::DockInstance& instance, const shell::dock::DockItemAction& action, InputArea* area) {
+  if (area == nullptr) {
+    m_preview->release();
+    return;
+  }
+  if (m_itemMenu != nullptr || instance.drag.active || instance.surface == nullptr) {
+    return;
+  }
+  auto windows = action.trash ? std::vector<ToplevelInfo>{}
+                              : shell::dock::windowsForDockItem(
+                                    *m_platform, action.windowLookupIdLower, action.windowLookupWmClassLower,
+                                    shell::dock::dockFilterOutput(instance.config, instance.output)
+                                );
+  if (windows.empty()) {
+    m_preview->hide();
+    return;
+  }
+  shell::dock::DockPreviewAnchor anchor{
+      .parent = m_platform->layerSurfaceFor(instance.surface->wlSurface()),
+      .output = instance.output,
+      .edge = instance.config.position,
+      .width = area->width(),
+      .height = area->height(),
+  };
+  Node::absolutePosition(area, anchor.x, anchor.y);
+  std::string icon = m_iconResolver.resolve(action.entry.icon, 96);
+  if (m_previewInstance != &instance) {
+    m_preview->hide();
+  }
+  m_previewInstance = &instance;
+  m_previewAction = std::make_unique<shell::dock::DockItemAction>(action);
+  m_preview->show(anchor, std::move(windows), std::move(icon));
+}
+
+void Dock::onPreviewHidden() {
+  auto* owner = std::exchange(m_previewInstance, nullptr);
+  if (owner != nullptr && !owner->pointerInside && !popupOpen() && dockPointerHideAllowed(owner->config, *owner)) {
+    shell::dock::startHideFadeOut(*owner);
+  }
+}
+
+bool Dock::popupOpen() const {
+  return m_popupOwnerInstance != nullptr || (m_preview != nullptr && m_preview->visible());
+}
+
+void Dock::attachFileDrop() {
+  m_fileDrop = std::make_unique<okaru::apps::FileDrop>();
+  m_fileDrop->setAccept([this](wl_surface* surface) { return m_surfaceMap.contains(surface); });
+  m_fileDrop->setOnMotion([this](float x, float y) {
+    if (x < 0.0F && y < 0.0F) {
+      if (auto* left = std::exchange(m_dropInstance, nullptr); left != nullptr) {
+        clearHoverZoomPointer(*left);
+        if (dockPointerHideAllowed(left->config, *left) && !popupOpen()) {
+          shell::dock::startHideFadeOut(*left);
+        }
+        left->surface->requestRedraw();
+      }
+      return;
+    }
+    const auto it = m_surfaceMap.find(m_fileDrop->surface());
+    if (it == m_surfaceMap.end()) {
+      return;
+    }
+    if (m_dropInstance != it->second) {
+      m_dropInstance = it->second;
+      shell::dock::revealAutoHideDock(*m_dropInstance);
+    }
+    // El mismo aumento que con el puntero señala dónde caerán.
+    updateHoverZoomPointer(*m_dropInstance, x, y);
+    m_dropPoint = {x, y};
+  });
+  m_fileDrop->setOnClaim([this]() -> okaru::apps::FileDrop::DropFn {
+    if (m_dropInstance == nullptr) {
+      return [](const std::vector<std::string>&) {};
+    }
+    const auto index = shell::dock::itemIndexAt(*m_dropInstance, m_dropPoint.first, m_dropPoint.second);
+    if (index >= m_dropInstance->snapshot.items.size()) {
+      return [](const std::vector<std::string>&) {};
+    }
+    return [this, action = shell::dock::makeItemAction(m_dropInstance->snapshot.items[index])](
+               std::vector<std::string> paths
+           ) { dropFiles(action, std::move(paths)); };
+  });
+  m_fileDrop->attach(m_platform->wayland().display(), m_platform->wayland().seat());
+}
+
+void Dock::dropFiles(const shell::dock::DockItemAction& action, std::vector<std::string> paths) {
+  std::vector<std::string> command{"gio", "trash"};
+  if (!action.trash) {
+    if (action.entry.path.empty()) {
+      return; // apps internas de la shell: no tienen .desktop que abrir
+    }
+    command = {"gio", "launch", action.entry.path};
+  }
+  command.insert(command.end(), std::make_move_iterator(paths.begin()), std::make_move_iterator(paths.end()));
+  if (!action.trash) {
+    (void)process::runAsync(command);
+    return;
+  }
+  process::RunCallbacks callbacks;
+  callbacks.onExit = [](const process::RunResult& result) {
+    if (!result) {
+      DeferredCall::callLater([error = result.err] { notify::error("OKARU", i18n::tr("dock.trash.failed"), error); });
+    }
+  };
+  (void)process::runAsync(command, std::move(callbacks));
+}
+
+void Dock::watchTrash(FileWatcher& watcher) {
+  const auto dir = shell::dock::trashFilesDir();
+  std::error_code ec;
+  if (std::filesystem::create_directories(dir, ec)) { // sin la carpeta no hay qué vigilar; permisos del estándar
+    std::filesystem::permissions(dir.parent_path(), std::filesystem::perms::owner_all, ec);
+    std::filesystem::permissions(dir, std::filesystem::perms::owner_all, ec);
+  }
+  (void)watcher.watch(dir / "", [this] { m_trashTimer.start(std::chrono::milliseconds(300), [this] { refresh(); }); });
+}
+
 void Dock::openItemMenu(shell::dock::DockInstance& instance, const shell::dock::DockItemAction& action) {
   assertDockInitialized(m_platform, m_config, m_renderContext);
 
   closeItemMenu();
+  m_preview->hide();
 
   if (!m_platform->hasXdgShell()) {
     return;
@@ -1280,11 +1518,30 @@ void Dock::openItemMenu(shell::dock::DockInstance& instance, const shell::dock::
             }
             (void)m_config->setOverride(pinnedPath, std::move(pinnedList));
           },
+      .launchNew = [this, &instance, entryForPin] { launchNewWindow(instance, entryForPin); },
       .closeMenu = [this] { closeItemMenu(); },
   };
+  if (action.trash) {
+    callbacks = {
+        .launchAction = [this, &instance](const DesktopAction& chosen) { openTrash(instance, chosen.id == "empty"); },
+        .closeMenu = [this] { closeItemMenu(); },
+    };
+  }
+
+  // Se vuelve a preguntar al elegir: entre medias el proceso pudo terminar y el sistema reutilizar su número.
+  if (!m_platform->processesForWindows(windows).empty()) {
+    callbacks.signalApp = [this, windows](int signal) {
+      for (const int pid : m_platform->processesForWindows(windows)) {
+        if (::kill(pid, signal) != 0) {
+          kLog.warn("could not send signal {} to {}: {}", signal, pid, std::strerror(errno));
+        }
+      }
+    };
+  }
 
   auto* layerSurface =
       instance.surface != nullptr ? m_platform->layerSurfaceFor(instance.surface->wlSurface()) : nullptr;
+  TooltipManager::instance().forceDestroy(); // OKARU: el nombre de la app tapaba la última opción del menú
   m_itemMenu = shell::dock::createItemMenu(
       *m_platform, *m_config, *m_renderContext, layerSurface, instance.output, instance.config, action.entry, windows,
       callbacks

@@ -247,21 +247,22 @@ public:
     }
 
     if (m_device.paired) {
-      header->addChild(
-          ui::button({
-              .glyph = "trash",
-              .glyphSize = Style::fontSizeBody * scale,
-              .variant = ButtonVariant::Ghost,
-              .padding = Style::spaceXs * scale,
-              .radius = Style::scaledRadiusSm(scale),
-              .onClick = [this] {
-                if (m_service != nullptr) {
-                  m_service->forget(m_device.path);
-                }
-                PanelManager::instance().refresh();
-              },
-          })
+      auto forget = ui::button({
+          .glyph = "trash",
+          .glyphSize = Style::fontSizeBody * scale,
+          .variant = ButtonVariant::Ghost,
+          .padding = Style::spaceXs * scale,
+          .radius = Style::scaledRadiusSm(scale),
+      });
+      setConfirmedClick(
+          *forget, i18n::tr("control-center.forget-confirm"), [service = m_service, path = m_device.path] {
+            if (service != nullptr) {
+              service->forget(path);
+            }
+            PanelManager::instance().refresh();
+          }
       );
+      header->addChild(std::move(forget));
     }
 
     setHeader(std::move(header));
@@ -875,13 +876,7 @@ void BluetoothTab::rebuildDeviceList(Renderer& renderer) {
   }
 
   if (m_service == nullptr) {
-    m_list->addChild(
-        ui::label({
-            .text = i18n::tr("control-center.bluetooth.unavailable"),
-            .fontSize = Style::fontSizeCaption * scale,
-            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-        })
-    );
+    m_list->addChild(makeEmptyState("bluetooth-off", i18n::tr("control-center.bluetooth.unavailable"), {}, scale));
     m_list->layout(renderer);
     return;
   }
@@ -989,26 +984,17 @@ void BluetoothTab::rebuildDeviceList(Renderer& renderer) {
   }
 
   if (!s.powered) {
-    m_list->addChild(
-        ui::label({
-            .text = s.rfkillSoftBlocked ? i18n::tr("control-center.bluetooth.rfkill-blocked")
-                                        : i18n::tr("control-center.bluetooth.off"),
-            .fontSize = Style::fontSizeBody * scale,
-            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-        })
-    );
+    m_list->addChild(makeEmptyState(
+        "bluetooth-off", i18n::tr("control-center.bluetooth.off"),
+        i18n::tr(s.rfkillSoftBlocked ? "control-center.bluetooth.rfkill-blocked" : "control-center.bluetooth.off-hint"),
+        scale
+    ));
     m_list->layout(renderer);
     return;
   }
 
   if (devices.empty()) {
-    m_list->addChild(
-        ui::label({
-            .text = i18n::tr("control-center.bluetooth.no-devices"),
-            .fontSize = Style::fontSizeBody * scale,
-            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-        })
-    );
+    m_list->addChild(makeEmptyState("bluetooth", i18n::tr("control-center.bluetooth.no-devices"), {}, scale));
     m_list->layout(renderer);
     return;
   }

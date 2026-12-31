@@ -56,7 +56,7 @@ void OkaruHyprLayoutWidget::syncState() {
     return;
   }
   m_lastLayout = layout;
-  const std::string name = layout.empty() ? std::string{"—"} : i18n::tr("okaru.hypr-layout." + layout);
+  const std::string name = layout.empty() ? std::string{"—"} : i18n::tr(okaru::hypr::layoutNameKey(layout));
   m_glyph->setGlyph(std::string(okaru::hypr::layoutGlyph(layout)));
   m_glyph->setColor(widgetIconColorOr(colorSpecFromRole(ColorRole::OnSurface)));
   if (m_label != nullptr) {

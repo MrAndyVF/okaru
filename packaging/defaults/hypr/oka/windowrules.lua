@@ -20,6 +20,7 @@ hl.window_rule({ match = { class = "^dev\\.okaru\\.Editor$" }, float = true, cen
 hl.window_rule({ match = { class = "^dev\\.okaru\\.FilePicker$" }, float = true, center = true, size = { 1000, 680 } })
 hl.window_rule({ match = { class = "^dev\\.okaru\\.Files$" }, float = true, center = true, size = { 1300, 800 } })
 hl.window_rule({ match = { class = "^dev\\.okaru\\.Archive$" }, float = true, center = true, size = { 900, 620 } })
+hl.window_rule({ match = { class = "^dev\\.okaru\\.Monitor$" }, float = true, center = true, opacity = 0.85, size = { 1550, 950 } })
 hl.window_rule({ match = { class = "^dev\\.okaru\\.Pdf$" }, float = true, center = true, size = { 760, 960 }, opacity = 1 })
 --[es] Valandy: todo el espacio, fuera del mosaico
 --[en] Valandy: the whole workspace, outside the tiling
@@ -35,8 +36,8 @@ hl.on("window.active", function(w)
 	end
 end)
 
---[es] Terminal flotante (Super+T y btop)
---[en] Floating terminal (Super+T and btop)
+--[es] Terminal flotante (Super+T)
+--[en] Floating terminal (Super+T)
 hl.window_rule({ match = { class = "^foot-floating$" }, float = true, center = true, opacity = 0.85, size = { 1550, 950 } })
 --[es] Terminal en mosaico (Super+Enter)
 --[en] Tiled terminal (Super+Enter)

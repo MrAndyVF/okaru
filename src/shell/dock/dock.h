@@ -1,6 +1,8 @@
 #pragma once
 
 #include "config/config_types.h"
+#include "core/timer_manager.h"
+#include "shell/dock/dock_model.h"
 #include "system/desktop_entry.h"
 #include "system/icon_resolver.h"
 #include "ui/signal.h"
@@ -11,22 +13,30 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 struct wl_output;
 
 class CompositorPlatform;
 class ConfigService;
+class FileWatcher;
 class IpcService;
 class RenderContext;
+class InputArea;
 struct PointerEvent;
 struct WaylandOutput;
 struct wl_surface;
 struct zwlr_foreign_toplevel_handle_v1;
 
+namespace okaru::apps {
+  class FileDrop;
+}
+
 namespace shell::dock {
   struct DockInstance;
   struct DockItemAction;
+  class DockPreview;
   struct DockPopup;
 } // namespace shell::dock
 
@@ -35,7 +45,9 @@ public:
   Dock();
   ~Dock();
 
-  bool initialize(CompositorPlatform& platform, ConfigService* config, RenderContext* renderContext);
+  bool initialize(
+      CompositorPlatform& platform, ConfigService* config, RenderContext* renderContext, FileWatcher* fileWatcher
+  );
   void reload();
   void show();
   /// Tears down dock surfaces without changing config (e.g. lockscreen widget editor overlay).
@@ -67,6 +79,17 @@ private:
   void clearHoverZoomPointer(shell::dock::DockInstance& instance);
   void activateOrLaunchItem(shell::dock::DockInstance& instance, const shell::dock::DockItemAction& action);
   void tryFulfillPendingLaunchFocus();
+  void launchNewWindow(shell::dock::DockInstance& instance, const DesktopEntry& entry); // OKARU
+  void openTrash(shell::dock::DockInstance& instance, bool empty);                      // OKARU
+  void syncRecents();                                                                   // OKARU
+  void watchTrash(FileWatcher& watcher);                                                // OKARU
+  // OKARU: miniaturas de las ventanas al pasar por un icono.
+  void hoverItem(shell::dock::DockInstance& instance, const shell::dock::DockItemAction& action, InputArea* area);
+  void onPreviewHidden();
+  [[nodiscard]] bool popupOpen() const; // con un menú o las miniaturas abiertas el dock no se oculta
+  // OKARU: soltar archivos sobre la papelera o sobre una app.
+  void attachFileDrop();
+  void dropFiles(const shell::dock::DockItemAction& action, std::vector<std::string> paths);
   void openItemMenu(shell::dock::DockInstance& instance, const shell::dock::DockItemAction& action);
   void closeItemMenu();
   void beginDrag(shell::dock::DockInstance& instance, std::size_t index, float mainPos);
@@ -93,11 +116,19 @@ private:
   std::unordered_map<std::string, zwlr_foreign_toplevel_handle_v1*> m_lastActiveHandleByAppIdLower;
   std::unordered_map<std::string, std::string> m_lastActiveIdentifierByAppIdLower;
   std::optional<PendingLaunchFocus> m_pendingLaunchFocus;
+  std::vector<shell::dock::DockRecentApp> m_recents;   // OKARU
+  Timer m_trashTimer;                                  // OKARU: agrupa los avisos de la papelera
+  std::unique_ptr<okaru::apps::FileDrop> m_fileDrop;   // OKARU
+  std::pair<float, float> m_dropPoint;                 // OKARU
+  shell::dock::DockInstance* m_dropInstance = nullptr; // OKARU: dock bajo los archivos arrastrados
+  std::unique_ptr<shell::dock::DockItemAction> m_previewAction;
+  shell::dock::DockInstance* m_previewInstance = nullptr;
   std::vector<std::unique_ptr<shell::dock::DockInstance>> m_instances;
   std::unordered_map<wl_surface*, shell::dock::DockInstance*> m_surfaceMap;
   shell::dock::DockInstance* m_hoveredInstance = nullptr;
   shell::dock::DockInstance* m_popupOwnerInstance = nullptr; // instance that owns the current open popup
   std::unique_ptr<shell::dock::DockPopup> m_itemMenu;        // right-click context menu
+  std::unique_ptr<shell::dock::DockPreview> m_preview;       // OKARU
   Signal<>::ScopedConnection m_appIconColorizeConn;
   bool m_overlayDisplaySuppressed = false;
   bool m_hadInstancesBeforeOverlaySuppress = false;
