@@ -431,11 +431,13 @@ namespace okaru::dashboard {
         setAlign(FlexAlign::Center);
         // Fondo de pantalla actual detrás del contenido, con un velo del color de superficie para leer el texto.
         addChild(ui::image({.out = &m_wallpaper, .fit = ImageFit::Cover, .participatesInLayout = false}));
-        addChild(ui::column({
-            .out = &m_shade,
-            .participatesInLayout = false,
-            .configure = [](Flex& f) { f.setFill(colorSpecFromRole(ColorRole::Surface, 0.6F)); },
-        }));
+        addChild(
+            ui::column({
+                .out = &m_shade,
+                .participatesInLayout = false,
+                .configure = [](Flex& f) { f.setFill(colorSpecFromRole(ColorRole::Surface, 0.8F)); },
+            })
+        );
         // El área de clic de la tarjeta va debajo de la foto, que tiene la suya.
         setActivation([] { togglePanel("wallpaper"); });
         // Foto: al pasar el puntero se atenúa y muestra una cámara; el clic abre el selector de imagen.
@@ -472,12 +474,13 @@ namespace okaru::dashboard {
         host->setText(std::format("{}@{}", sessionUserName(), hostName()));
         text->addChild(std::move(host));
         auto uptime = makeText(Style::fontSizeCaption * scale, muted());
+        uptime->setMaxLines(2);
         m_uptime = uptime.get();
         text->addChild(std::move(uptime));
         addChild(std::move(text));
         // Grande: versión y compositor en una segunda columna, a la derecha.
         if (m_size == CardSize::Large) {
-          auto extra = ui::column({.align = FlexAlign::End, .gap = 0.0F, .flexGrow = 1.0F});
+          auto extra = ui::column({.align = FlexAlign::End, .gap = 0.0F});
           auto version = makeText(Style::fontSizeCaption * scale, muted());
           version->setText(std::format("OKARU v{}", okaru::build_info::version()));
           version->setTextAlign(TextAlign::End);
@@ -914,21 +917,25 @@ namespace okaru::dashboard {
         setPadding(0.0F);
         setAlign(FlexAlign::Stretch);
         auto button = ui::button({
-            .text = compact() ? std::nullopt : std::optional<std::string>(shortcut->displayLabel()),
+            .text = shortcut->displayLabel(),
             .glyph = shortcut->displayIcon(),
+            .fontSize = (compact() ? Style::fontSizeCaption : Style::fontSizeBody) * scale,
             .glyphSize = cardGlyphSize(compact(), scale),
             .contentAlign = compact() ? ButtonContentAlign::Center : ButtonContentAlign::Start,
             .padding = Style::spaceMd * scale,
             .gap = Style::spaceSm * scale,
             .flexGrow = 1.0F,
-            .onClick = [this] {
-              m_shortcut->onClick();
-              PanelManager::instance().refresh();
-            },
+            .onClick =
+                [this] {
+                  m_shortcut->onClick();
+                  PanelManager::instance().refresh();
+                },
             .onRightClick = [this] { m_shortcut->onRightClick(); },
         });
         m_button = button.get();
         if (compact()) {
+          m_button->setDirection(FlexDirection::Vertical); // icono sobre el nombre, como las demás pequeñas
+          m_button->setPadding(Style::spaceXs * scale);
           m_button->setTooltip(shortcut->displayLabel());
         }
         if (auto* area = m_button->inputArea(); area != nullptr) {
@@ -950,7 +957,7 @@ namespace okaru::dashboard {
         m_button->setVariant(on ? ButtonVariant::Primary : ButtonVariant::Default);
         m_button->setSurfaceOpacity(on ? 1.0F : m_opacity);
         m_button->setGlyph(m_shortcut->displayIcon());
-        if (!compact() && m_button->label() != nullptr && m_button->label()->text() != m_shortcut->displayLabel()) {
+        if (m_button->label() != nullptr && m_button->label()->text() != m_shortcut->displayLabel()) {
           m_button->setText(m_shortcut->displayLabel());
         }
       }

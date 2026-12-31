@@ -269,6 +269,8 @@ namespace settings {
     return ui::row({.align = FlexAlign::Center}, makeResetButton(path));
   }
 
+  constexpr std::size_t kStackedSegments = 4;
+
   void SettingsControlFactory::makeRow(Flex& section, const SettingEntry& entry, std::unique_ptr<Node> control) {
     auto& ctx = m_ctx;
     const float scale = m_scale;
@@ -308,20 +310,35 @@ namespace settings {
     } else if (selectSetting != nullptr && !selectSetting->linkedPath.empty()) {
       resetPaths.push_back(selectSetting->linkedPath);
     }
+    // Un selector con muchas opciones va debajo del texto: al lado lo dejaría en una columna muy angosta.
+    const bool stacked =
+        selectSetting != nullptr && selectSetting->segmented && selectSetting->options.size() >= kStackedSegments;
     const bool confirmingReset = overridden && isResetPending(resetPaths);
-    if (overridden) {
-      actions->addChild(makeGroupedResetButton(std::move(resetPaths)));
+    auto reset = overridden ? makeGroupedResetButton(std::move(resetPaths)) : nullptr;
+    // El control queda contra el borde del que cuelga: a la derecha de la fila, o a la izquierda si va debajo.
+    if (reset != nullptr && !stacked) {
+      actions->addChild(std::move(reset));
     }
     tagTabFocusKey(*control, joinSettingPath(entry.path));
     // Mientras se confirma el reset, la confirmación ocupa el lugar del control (como en las páginas OKARU).
     if (!confirmingReset) {
       actions->addChild(std::move(control));
     }
+    if (reset != nullptr && stacked) {
+      actions->addChild(std::move(reset));
+    }
+
+    if (stacked) {
+      section.addChild(
+          ui::column({.align = FlexAlign::Start, .gap = Style::spaceSm * scale}, std::move(copy), std::move(actions))
+      );
+      return;
+    }
 
     auto row = ui::row(
         {.align = FlexAlign::Center,
          .justify = FlexJustify::SpaceBetween,
-         .gap = Style::spaceXs * scale,
+         .gap = Style::spaceLg * scale,
          .paddingV = 2.0F * scale,
          .paddingH = 0.0F,
          .minHeight = Style::controlHeight * scale},
@@ -1302,6 +1319,7 @@ namespace settings {
               .fontSize = Style::fontSizeCaption * scale,
               .glyphSize = Style::fontSizeCaption * scale,
               .variant = ButtonVariant::Ghost,
+              .tooltip = i18n::tr("ui.controls.icon-button.remove"),
               .minWidth = Style::controlHeight * scale,
               .minHeight = Style::controlHeight * scale,
               .onClick = [removeAndCommit, key, value] {
@@ -1363,6 +1381,7 @@ namespace settings {
               .fontSize = Style::fontSizeCaption * scale,
               .glyphSize = Style::fontSizeCaption * scale,
               .variant = ButtonVariant::Ghost,
+              .tooltip = i18n::tr("ui.controls.icon-button.remove"),
               .minWidth = Style::controlHeight * scale,
               .minHeight = Style::controlHeight * scale,
               .onClick = [removeAndCommit, key] { removeAndCommit(key); },

@@ -68,6 +68,7 @@
 #include "system/easyeffects_service.h"
 #include "system/icon_resolver.h"
 #include "system/keyboard_backlight_service.h"
+#include "system/okaru_rule_defaults.h" // OKARU
 #include "system/okaru_updates.h"
 #include "system/system_monitor_service.h"
 #include "theme/apps_palette.h"
@@ -787,6 +788,19 @@ void Application::initStyleThemeAndWayland() {
     throw std::runtime_error("failed to connect to Wayland display");
   }
   m_compositorPlatform.initialize();
+  if (compositors::isNiri()) {
+    okaru::rule_defaults::updateNiri(); // OKARU
+  }
+  // OKARU: con dock, layout "Escritorio" en Hyprland.
+  if (compositors::isHyprland()) {
+    okaru::rule_defaults::updateHyprland(m_compositorPlatform.hyprlandRuntime());
+    m_okaruDesktop = std::make_unique<okaru::hypr::DesktopLayout>(m_compositorPlatform.hyprlandRuntime());
+    const auto syncDesktop = [this] {
+      m_okaruDesktop->setMode(okaru::hypr::desktopMode(m_configService.config().dock));
+    };
+    syncDesktop();
+    m_configService.addReloadCallback(syncDesktop, "okaru-desktop");
+  }
   m_screenTimeService.initialize(&m_compositorPlatform);
   syncScreenTimeService();
   m_screenTimeService.setChangeCallback([this] {

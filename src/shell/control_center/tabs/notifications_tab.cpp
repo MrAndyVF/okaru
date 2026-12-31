@@ -743,13 +743,15 @@ std::unique_ptr<Flex> NotificationsTab::create() {
               .out = &m_emptyCard,
               .align = FlexAlign::Center,
               .gap = Style::spaceSm * scale,
+              .paddingV = Style::spaceLg * scale,
+              .paddingH = Style::spaceMd * scale,
               .visible = false,
-              .configure =
-                  [scale, opacity = panelCardOpacity()](Flex& empty) {
-                    applyNotificationCardStyle(empty, scale, opacity);
-                    empty.setPadding(Style::spaceLg * scale, Style::spaceMd * scale);
-                  },
           },
+          ui::glyph({
+              .glyph = "bell",
+              .glyphSize = Style::controlHeightLg * scale,
+              .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+          }),
           ui::label({
               .out = &m_emptyTitle,
               .fontSize = Style::fontSizeBody * scale,
@@ -758,7 +760,7 @@ std::unique_ptr<Flex> NotificationsTab::create() {
           }),
           ui::label({
               .out = &m_emptyBody,
-              .fontSize = Style::fontSizeBody * scale,
+              .fontSize = Style::fontSizeCaption * scale,
               .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
           })
       )
@@ -779,8 +781,13 @@ std::unique_ptr<Flex> NotificationsTab::createHeaderActions() {
           .out = &m_clearAllButton,
           .glyph = "trash",
           .tooltip = i18n::tr("control-center.notifications.clear-all"),
-          .onClick = [this] { clearAllNotifications(); },
-          .configure = [scale](Button& button) { panel_button_style::configureHeaderIconButton(button, scale); },
+          .configure =
+              [this, scale](Button& button) {
+                panel_button_style::configureHeaderIconButton(button, scale);
+                setConfirmedClick(button, i18n::tr("control-center.clear-confirm"), [this] {
+                  clearAllNotifications();
+                });
+              },
       }),
       ui::button({
           .out = &m_dndButton,

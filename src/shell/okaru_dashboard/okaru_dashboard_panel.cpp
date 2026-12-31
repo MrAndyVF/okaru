@@ -1,23 +1,24 @@
 #include "shell/okaru_dashboard/okaru_dashboard_panel.h"
 
-#include "ui/controls/drag_source.h"
-#include "ui/controls/drop_zone.h"
-#include "ui/drag_drop_controller.h"
-
 #include "config/config_service.h"
+#include "core/input/key_modifiers.h"
 #include "core/input/keybind_matcher.h"
 #include "i18n/i18n.h"
 #include "render/animation/animation_manager.h"
 #include "render/core/renderer.h"
-#include "scripting/plugin_id.h"
 #include "render/scene/input_area.h"
+#include "scripting/plugin_id.h"
 #include "shell/control_center/shortcut_registry.h"
 #include "shell/control_center/tab.h"
 #include "shell/panel/panel_button_style.h"
 #include "shell/panel/panel_manager.h"
 #include "ui/builders.h"
 #include "ui/controls/button.h"
+#include "ui/controls/drag_source.h"
+#include "ui/controls/drop_zone.h"
 #include "ui/controls/scroll_view.h"
+#include "ui/controls/segmented.h"
+#include "ui/drag_drop_controller.h"
 #include "ui/palette.h"
 #include "ui/style.h"
 
@@ -33,6 +34,7 @@ namespace {
   constexpr const char* kPanelId = "control-center";
   constexpr float kCell = 112.0F;      // ancho de una columna (sin escalar)
   constexpr float kCardHeight = 104.0F; // todas las filas miden lo mismo
+  constexpr float kEditHeight = 64.0F;  // en edición, más bajas: se ve el conjunto sin desplazar
 
   std::string tr(const std::string& key) { return i18n::tr("okaru.dashboard." + key); }
 
@@ -207,7 +209,7 @@ bool OkaruDashboardPanel::dismissTransientUi() {
 bool OkaruDashboardPanel::handleGlobalKey(std::uint32_t sym, std::uint32_t modifiers, bool pressed, bool preedit) {
   Detail* detail = activeDetail();
   if (detail == nullptr) {
-    return false;
+    return pressed && handleEditKey(sym, modifiers);
   }
   if (detail->tab->handleKey(sym, modifiers, pressed, preedit)) {
     return true;
@@ -218,6 +220,52 @@ bool OkaruDashboardPanel::handleGlobalKey(std::uint32_t sym, std::uint32_t modif
     return true;
   }
   return false;
+}
+
+// Edición con teclado: flechas eligen, Mayús+flechas mueven, Supr quita, Esc retrocede un paso.
+bool OkaruDashboardPanel::handleEditKey(std::uint32_t sym, std::uint32_t modifiers) {
+  if (m_mode == Mode::View) {
+    return false;
+  }
+  if (KeybindMatcher::matches(KeybindAction::Cancel, sym, modifiers)) {
+    if (m_mode == Mode::Add) {
+      m_mode = Mode::Edit;
+    } else if (m_selected.has_value()) {
+      m_selected.reset();
+    } else {
+      m_mode = Mode::View;
+    }
+    markDirty();
+    return true;
+  }
+  const std::size_t count = currentCards().size();
+  if (m_mode != Mode::Edit || count == 0) {
+    return false;
+  }
+  if (KeybindMatcher::matches(KeybindAction::Delete, sym, modifiers) && m_selected.has_value()) {
+    removeSelected();
+    return true;
+  }
+  const bool shift = (modifiers & KeyMod::Shift) != 0;
+  const std::uint32_t rest = modifiers & ~KeyMod::Shift;
+  const bool back =
+      KeybindMatcher::matches(KeybindAction::Left, sym, rest) || KeybindMatcher::matches(KeybindAction::Up, sym, rest);
+  if (!back
+      && !KeybindMatcher::matches(KeybindAction::Right, sym, rest)
+      && !KeybindMatcher::matches(KeybindAction::Down, sym, rest)) {
+    return false;
+  }
+  if (shift) {
+    moveSelected(back ? -1 : 1);
+    return true;
+  }
+  if (!m_selected.has_value()) {
+    m_selected = back ? count - 1 : 0;
+  } else {
+    m_selected = (*m_selected + (back ? count - 1 : 1)) % count;
+  }
+  markDirty();
+  return true;
 }
 
 float OkaruDashboardPanel::cellWidth() const { return scaled(kCell); }
@@ -242,6 +290,9 @@ void OkaruDashboardPanel::moveCard(std::size_t from, std::size_t to) {
   auto card = std::move(cards[from]);
   cards.erase(cards.begin() + static_cast<std::ptrdiff_t>(from));
   cards.insert(cards.begin() + static_cast<std::ptrdiff_t>(to), std::move(card));
+  if (m_selected.has_value()) {
+    m_selected = to; // la que se acaba de mover sigue elegida
+  }
   save(std::move(cards));
 }
 
@@ -277,6 +328,15 @@ void OkaruDashboardPanel::create() {
       .padding = Style::spaceLg * scale,
   });
   root->addChild(ui::row({.out = &m_header, .align = FlexAlign::Center, .gap = Style::spaceSm * scale}));
+  root->addChild(
+      ui::row({
+          .out = &m_toolbar,
+          .align = FlexAlign::Center,
+          .gap = Style::spaceXs * scale,
+          .minHeight = Style::controlHeight * scale,
+          .visible = false,
+      })
+  );
   // La cuadrícula va en un scroll que llena lo que deja la cabecera: con muchas tarjetas el panel llega al alto
   // de la pantalla y el resto se desplaza. Sin barra visible: su canal le quitaría ancho a la cuarta columna.
   auto scroll = ui::scrollView({
@@ -323,6 +383,7 @@ void OkaruDashboardPanel::onOpen(std::string_view context) {
   m_detailPending = m_details.contains(std::string(context));
   m_pendingDetail = m_detailPending ? std::string(context) : std::string();
   m_confirmReset = false;
+  m_selected.reset();
   // Un plugin con ajustes cambiados necesita un acceso directo nuevo (siembra su runtime al crearse).
   if (m_deps.services.config != nullptr && !(m_deps.services.config->config().plugins == m_lastPlugins)) {
     m_lastPlugins = m_deps.services.config->config().plugins;
@@ -355,6 +416,7 @@ void OkaruDashboardPanel::onClose() {
   clearReleasedRoot();
   m_root = nullptr;
   m_header = nullptr;
+  m_toolbar = nullptr;
   m_body = nullptr;
   m_scroll = nullptr;
 }
@@ -376,7 +438,8 @@ float OkaruDashboardPanel::measureContentHeight(Renderer& renderer, float conten
   m_root->setSize(contentWidth, 0.0F);
   LayoutConstraints constraints;
   constraints.setExactWidth(contentWidth);
-  // m_root solo mide la cabecera (el scroll no participa); se suma la altura natural de la cuadrícula.
+  // m_root solo mide la cabecera y la barra de edición (el scroll no participa); se suma la altura natural de la
+  // cuadrícula.
   const float pad = Style::spaceLg * contentScale();
   LayoutConstraints bodyConstraints;
   bodyConstraints.setExactWidth(std::max(0.0F, contentWidth - pad * 2.0F));
@@ -399,7 +462,8 @@ void OkaruDashboardPanel::doLayout(Renderer& renderer, float width, float height
   }
   if (m_scroll != nullptr && m_header != nullptr) {
     const float pad = Style::spaceLg * contentScale();
-    const float top = m_header->y() + m_header->height() + Style::spaceMd * contentScale();
+    const Flex* above = m_toolbar->visible() ? m_toolbar : m_header;
+    const float top = above->y() + above->height() + Style::spaceMd * contentScale();
     m_scroll->setPosition(pad, top);
     m_scroll->setSize(std::max(0.0F, width - pad * 2.0F), std::max(0.0F, height - top - pad));
     m_scroll->layout(renderer);
@@ -457,6 +521,7 @@ void OkaruDashboardPanel::rebuild() {
     (void)m_body->removeChild(m_body->children().back().get());
   }
   rebuildHeader();
+  rebuildToolbar();
   const float scale = contentScale();
   if (m_mode == Mode::Add) {
     buildAddList(scale);
@@ -470,13 +535,15 @@ void OkaruDashboardPanel::rebuildHeader() {
     (void)m_header->removeChild(m_header->children().back().get());
   }
   const float scale = contentScale();
-  m_header->addChild(ui::label({
-      .text = i18n::tr(m_mode == Mode::View ? "okaru.dashboard.title" : "okaru.dashboard.editing"),
-      .fontSize = Style::fontSizeTitle * scale,
-      .fontWeight = FontWeight::Bold,
-      .color = colorSpecFromRole(ColorRole::Primary),
-      .flexGrow = 1.0F,
-  }));
+  m_header->addChild(
+      ui::label({
+          .text = tr(m_mode == Mode::View ? "title" : (m_mode == Mode::Add ? "add-title" : "editing")),
+          .fontSize = Style::fontSizeTitle * scale,
+          .fontWeight = FontWeight::Bold,
+          .color = colorSpecFromRole(ColorRole::Primary),
+          .flexGrow = 1.0F,
+      })
+  );
   const auto headerButton = [&](std::string glyph, std::string tooltip, std::function<void()> onClick) {
     auto button = ui::button({
         .glyph = std::move(glyph),
@@ -502,6 +569,13 @@ void OkaruDashboardPanel::rebuildHeader() {
     }
     return;
   }
+  if (m_mode == Mode::Add) {
+    m_header->addChild(smallButton(scale, tr("back"), "chevron-left", ButtonVariant::Ghost, [this] {
+      m_mode = Mode::Edit;
+      markDirty();
+    }));
+    return;
+  }
   // Restablecer el diseño por defecto: doble confirmación.
   m_header->addChild(smallButton(
       scale, m_confirmReset ? tr("reset-confirm") : tr("reset"), "restore",
@@ -513,6 +587,7 @@ void OkaruDashboardPanel::rebuildHeader() {
           return;
         }
         m_confirmReset = false;
+        m_selected.reset();
         if (m_deps.services.config != nullptr) {
           (void)m_deps.services.config->clearOverride({"control_center", "cards"});
         }
@@ -522,6 +597,7 @@ void OkaruDashboardPanel::rebuildHeader() {
   m_header->addChild(smallButton(scale, tr("done"), "check", ButtonVariant::Primary, [this] {
     m_mode = Mode::View;
     m_confirmReset = false;
+    m_selected.reset();
     markDirty();
   }));
 }
@@ -530,17 +606,17 @@ void OkaruDashboardPanel::buildGrid(float scale) {
   const auto cards = currentCards();
   const bool editing = m_mode == Mode::Edit;
   std::vector<CardSize> sizes;
-  sizes.reserve(cards.size() + 1);
+  sizes.reserve(cards.size());
   for (const auto& card : cards) {
     sizes.push_back(normalizeSize(card.type, card.size));
-  }
-  if (editing) {
-    sizes.push_back(CardSize::Small); // la tarjeta "+ Agregar"
   }
   const float gap = Style::spaceSm * scale;
   // El perfil es más alto; la fila toma la altura de su tarjeta más alta para quedar pareja.
   const auto heightFor = [&](std::size_t index) {
-    const bool tall = index < cards.size() && cards[index].type == "profile";
+    if (editing) {
+      return scaled(kEditHeight);
+    }
+    const bool tall = cards[index].type == "profile";
     return scaled(kCardHeight * (tall ? 1.5F : 1.0F));
   };
   const auto widthFor = [&](CardSize size) {
@@ -556,12 +632,7 @@ void OkaruDashboardPanel::buildGrid(float scale) {
   };
 
   if (cards.empty() && !editing) {
-    auto empty = ui::label({
-        .text = tr("empty"),
-        .fontSize = Style::fontSizeBody * scale,
-        .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-    });
-    m_body->addChild(std::move(empty));
+    m_body->addChild(control_center::makeEmptyState("layout-grid", tr("empty"), {}, scale));
   }
 
   for (const auto& row : packRows(sizes)) {
@@ -572,19 +643,7 @@ void OkaruDashboardPanel::buildGrid(float scale) {
     auto line = ui::row({.align = FlexAlign::Start, .gap = gap});
     for (const std::size_t index : row) {
       std::unique_ptr<Flex> node;
-      if (index >= cards.size()) {
-        auto add = ui::button({
-            .text = tr("add"),
-            .glyph = "plus",
-            .variant = ButtonVariant::Outline,
-            .onClick = [this] {
-              m_mode = Mode::Add;
-              markDirty();
-            },
-        });
-        add->setDirection(FlexDirection::Vertical);
-        node = std::move(add);
-      } else if (editing) {
+      if (editing) {
         node = makeEditTile(index, sizes[index], scale);
       } else {
         auto card = createCard(
@@ -601,97 +660,79 @@ void OkaruDashboardPanel::buildGrid(float scale) {
     }
     m_body->addChild(std::move(line));
   }
+  if (editing) {
+    m_body->addChild(
+        ui::button({
+            .text = tr("add-title"),
+            .glyph = "plus",
+            .variant = ButtonVariant::Outline,
+            .minHeight = Style::controlHeightLg * scale,
+            .onClick = [this] {
+              m_mode = Mode::Add;
+              markDirty();
+            },
+        })
+    );
+  }
 }
 
+// Ficha compacta: toda ella se arrastra y se pulsa para elegirla. Las acciones están en la barra de edición, así el
+// nombre cabe entero y los botones no se repiten en cada tarjeta.
 std::unique_ptr<Flex> OkaruDashboardPanel::makeEditTile(std::size_t index, CardSize size, float scale) {
   const auto cards = currentCards();
   const std::string type = cards[index].type;
   const CardKind* kind = findKind(type);
-  auto tile = ui::column({
-      .align = FlexAlign::Stretch,
-      .justify = FlexJustify::SpaceBetween,
-      .gap = Style::spaceXs * scale,
-      .padding = Style::spaceSm * scale,
-      .configure = [scale, opacity = panelCardOpacity()](Flex& f) {
-        f.setCardStyle(scale, opacity, true);
-        f.setBorder(colorSpecFromRole(ColorRole::Primary), Style::borderWidth);
-      },
-  });
-  // El título es la agarradera: arrastrarlo lleva la tarjeta entera (vista previa) a otra posición.
-  auto title = std::make_unique<DragSource>(m_drag.get());
-  title->setDirection(FlexDirection::Horizontal);
-  title->setAlign(FlexAlign::Center);
-  title->setGap(Style::spaceXs * scale);
-  title->setDragType(std::string(kCardDragType));
-  title->setPayload(std::to_string(index));
-  title->setPreviewAncestor(1);
-  title->setTooltip(tr("drag"));
+  const bool selected = m_selected == index;
+  const bool small = size == CardSize::Small;
   Shortcut* shortcut = isShortcutType(type) ? shortcutFor(type) : nullptr;
-  title->addChild(ui::glyph({
-      .glyph = "grip-vertical",
-      .glyphSize = Style::fontSizeBody * scale,
-      .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-  }));
-  title->addChild(ui::glyph({
-      .glyph = shortcut != nullptr ? shortcut->displayIcon() : std::string(kind != nullptr ? kind->glyph : "help"),
-      .glyphSize = Style::fontSizeBody * scale,
-      .color = colorSpecFromRole(ColorRole::Primary),
-  }));
-  title->addChild(ui::label({
-      .text = cardLabel(type, shortcut),
-      .fontSize = Style::fontSizeCaption * scale,
-      .fontWeight = FontWeight::Bold,
-      .color = colorSpecFromRole(ColorRole::OnSurface),
-      .maxLines = 1,
-      .ellipsize = TextEllipsize::End,
-      .flexGrow = 1.0F,
-  }));
-  tile->addChild(std::move(title));
 
-  const auto move = [this, index](int delta) {
-    auto list = currentCards();
-    const auto target = static_cast<std::ptrdiff_t>(index) + delta;
-    if (target < 0 || target >= static_cast<std::ptrdiff_t>(list.size())) {
-      return;
-    }
-    std::swap(list[index], list[static_cast<std::size_t>(target)]);
-    save(std::move(list));
-  };
-  auto first = ui::row({.align = FlexAlign::Center, .justify = FlexJustify::SpaceBetween, .gap = Style::spaceXs * scale});
-  first->addChild(smallButton(scale, {}, "chevron-left", ButtonVariant::Ghost, [move] { move(-1); }));
-  first->addChild(smallButton(scale, {}, "chevron-right", ButtonVariant::Ghost, [move] { move(1); }));
-  auto second = ui::row({.align = FlexAlign::Center, .justify = FlexJustify::SpaceBetween, .gap = Style::spaceXs * scale});
-  const bool resizable = kind != nullptr && kind->sizes.size() > 1;
-  auto sizeButton = smallButton(
-      scale, std::string(sizeLetter(size)), {}, ButtonVariant::Outline,
-      [this, index, type, size] {
-        auto list = currentCards();
-        list[index].size = std::string(sizeName(nextSize(type, size)));
-        save(std::move(list));
-      }
-  );
-  sizeButton->setEnabled(resizable);
-  sizeButton->setTooltip(tr("size"));
-  second->addChild(std::move(sizeButton));
-  auto remove = smallButton(scale, {}, "x", ButtonVariant::Ghost, [this, index] {
-    auto list = currentCards();
-    list.erase(list.begin() + static_cast<std::ptrdiff_t>(index));
-    save(std::move(list));
-  });
-  remove->setTooltip(tr("remove"));
-  second->addChild(std::move(remove));
-
-  // En una tarjeta pequeña los cuatro botones van en dos filas; en las demás, en una.
-  if (size == CardSize::Small) {
-    tile->addChild(std::move(first));
-    tile->addChild(std::move(second));
-  } else {
-    auto all = ui::row({.align = FlexAlign::Center, .gap = Style::spaceXs * scale});
-    all->addChild(std::move(first));
-    all->addChild(ui::column({.flexGrow = 1.0F}));
-    all->addChild(std::move(second));
-    tile->addChild(std::move(all));
+  auto tile = std::make_unique<DragSource>(m_drag.get());
+  tile->setDirection(small ? FlexDirection::Vertical : FlexDirection::Horizontal);
+  tile->setAlign(FlexAlign::Center);
+  tile->setJustify(small ? FlexJustify::Center : FlexJustify::Start);
+  tile->setGap((small ? Style::spaceXs : Style::spaceSm) * scale);
+  tile->setCardStyle(scale, panelCardOpacity(), true);
+  tile->setPadding(Style::spaceSm * scale, (small ? Style::spaceXs : Style::spaceMd) * scale);
+  if (selected) {
+    tile->setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
+    tile->setBorder(colorSpecFromRole(ColorRole::Primary), Style::borderWidth);
   }
+  tile->setDragType(std::string(kCardDragType));
+  tile->setPayload(std::to_string(index));
+  tile->setOnClick([this, index] {
+    m_selected = m_selected == index ? std::nullopt : std::optional<std::size_t>(index);
+    markDirty();
+  });
+  const auto content = colorSpecFromRole(selected ? ColorRole::OnPrimaryContainer : ColorRole::OnSurface);
+  tile->addChild(
+      ui::glyph({
+          .glyph = shortcut != nullptr ? shortcut->displayIcon() : std::string(kind != nullptr ? kind->glyph : "help"),
+          .glyphSize = Style::fontSizeTitle * scale,
+          .color = selected ? content : colorSpecFromRole(ColorRole::Primary),
+      })
+  );
+  tile->addChild(
+      ui::label({
+          .text = cardLabel(type, shortcut),
+          .fontSize = (small ? Style::fontSizeCaption : Style::fontSizeBody) * scale,
+          .fontWeight = FontWeight::Bold,
+          .color = content,
+          .maxLines = 1,
+          .ellipsize = TextEllipsize::End,
+          .flexGrow = small ? 0.0F : 1.0F,
+      })
+  );
+  if (!small) {
+    tile->addChild(
+        ui::glyph({
+            .glyph = "grip-vertical",
+            .glyphSize = Style::fontSizeBody * scale,
+            .color = selected ? content : colorSpecFromRole(ColorRole::OnSurfaceVariant),
+        })
+    );
+  }
+  tile->setFlexGrow(1.0F);
+
   // Soltar otra tarjeta encima la pone en este lugar.
   auto zone = std::make_unique<DropZone>(m_drag.get());
   zone->setDirection(FlexDirection::Vertical);
@@ -700,9 +741,86 @@ std::unique_ptr<Flex> OkaruDashboardPanel::makeEditTile(std::size_t index, CardS
   zone->setValue(std::to_string(index));
   zone->setOnDrop("move");
   zone->setZoneBorder(colorSpecFromRole(ColorRole::Primary), Style::emphasizedBorderWidth * scale);
-  tile->setFlexGrow(1.0F);
   zone->addChild(std::move(tile));
   return zone;
+}
+
+void OkaruDashboardPanel::moveSelected(int delta) {
+  const auto target = static_cast<std::ptrdiff_t>(m_selected.value_or(0)) + delta;
+  if (m_selected.has_value() && target >= 0 && target < static_cast<std::ptrdiff_t>(currentCards().size())) {
+    moveCard(*m_selected, static_cast<std::size_t>(target));
+  }
+}
+
+void OkaruDashboardPanel::removeSelected() {
+  auto cards = currentCards();
+  if (!m_selected.has_value() || *m_selected >= cards.size()) {
+    return;
+  }
+  cards.erase(cards.begin() + static_cast<std::ptrdiff_t>(*m_selected));
+  m_selected.reset();
+  save(std::move(cards));
+}
+
+// Barra de edición, fija bajo la cabecera: actúa sobre la tarjeta elegida.
+void OkaruDashboardPanel::rebuildToolbar() {
+  while (!m_toolbar->children().empty()) {
+    (void)m_toolbar->removeChild(m_toolbar->children().back().get());
+  }
+  m_toolbar->setVisible(m_mode == Mode::Edit);
+  if (m_mode != Mode::Edit) {
+    return;
+  }
+  const float scale = contentScale();
+  const auto cards = currentCards();
+  if (!m_selected.has_value() || *m_selected >= cards.size()) {
+    m_selected.reset();
+    m_toolbar->addChild(
+        ui::label({
+            .text = tr("edit-hint"),
+            .fontSize = Style::fontSizeCaption * scale,
+            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+            .maxLines = 2,
+            .flexGrow = 1.0F,
+        })
+    );
+    return;
+  }
+  const std::size_t index = *m_selected;
+  const std::string& type = cards[index].type;
+  const auto action = [&](std::string glyph, const std::string& tooltip, bool enabled, std::function<void()> onClick) {
+    auto button = smallButton(scale, {}, std::move(glyph), ButtonVariant::Ghost, std::move(onClick));
+    button->setTooltip(tooltip);
+    button->setEnabled(enabled);
+    m_toolbar->addChild(std::move(button));
+  };
+  action("chevron-left", tr("move-back"), index > 0, [this] { moveSelected(-1); });
+  action("chevron-right", tr("move-forward"), index + 1 < cards.size(), [this] { moveSelected(1); });
+  if (const CardKind* kind = findKind(type); kind != nullptr && kind->sizes.size() > 1) {
+    std::vector<ui::SegmentedOption> options;
+    for (const CardSize size : kind->sizes) {
+      options.push_back({.label = tr("size-" + std::string(sizeName(size)))});
+    }
+    const auto current = std::ranges::find(kind->sizes, normalizeSize(type, cards[index].size));
+    m_toolbar->addChild(
+        ui::segmented({
+            .options = std::move(options),
+            .selectedIndex = static_cast<std::size_t>(current - kind->sizes.begin()),
+            .fontSize = Style::fontSizeCaption,
+            .scale = scale,
+            .compact = true,
+            .onChange = [this, index, sizes = kind->sizes](std::size_t choice) {
+              auto list = currentCards();
+              if (index < list.size() && choice < sizes.size()) {
+                list[index].size = std::string(sizeName(sizes[choice]));
+                save(std::move(list));
+              }
+            },
+        })
+    );
+  }
+  m_toolbar->addChild(ui::column({.flexGrow = 1.0F}));
+  m_toolbar->addChild(smallButton(scale, tr("remove"), "trash", ButtonVariant::Ghost, [this] { removeSelected(); }));
 }
 
 void OkaruDashboardPanel::buildAddList(float scale) {
@@ -736,19 +854,6 @@ void OkaruDashboardPanel::buildAddList(float scale) {
     }
   }
 
-  auto top = ui::row({.align = FlexAlign::Center, .gap = Style::spaceSm * scale});
-  top->addChild(smallButton(scale, tr("back"), "chevron-left", ButtonVariant::Ghost, [this] {
-    m_mode = Mode::Edit;
-    markDirty();
-  }));
-  top->addChild(ui::label({
-      .text = tr("add-title"),
-      .fontSize = Style::fontSizeBody * scale,
-      .fontWeight = FontWeight::Bold,
-      .color = colorSpecFromRole(ColorRole::OnSurface),
-  }));
-  m_body->addChild(std::move(top));
-
   if (entries.empty()) {
     m_body->addChild(ui::label({
         .text = tr("all-added"),
@@ -757,48 +862,55 @@ void OkaruDashboardPanel::buildAddList(float scale) {
     }));
     return;
   }
-  auto scroll = ui::scrollView({
-      .contentScale = scale,
-      .scrollbarVisible = true,
-      .viewportPaddingH = 0.0F,
-      .viewportPaddingV = 0.0F,
-      .height = scaled(460.0F),
-      .configure = [](ScrollView& view) {
-        view.clearFill();
-        view.clearBorder();
-      },
-  });
-  Flex* list = scroll->content();
-  list->setDirection(FlexDirection::Vertical);
-  list->setAlign(FlexAlign::Stretch);
-  list->setGap(Style::spaceXs * scale);
-  for (auto& entry : entries) {
-    auto row = ui::row({
-        .align = FlexAlign::Center,
-        .gap = Style::spaceSm * scale,
-        .padding = Style::spaceSm * scale,
-        .configure = [scale, opacity = panelCardOpacity()](Flex& f) { f.setCardStyle(scale, opacity); },
-    });
-    row->addChild(ui::glyph({
-        .glyph = entry.glyph,
-        .glyphSize = Style::fontSizeTitle * scale,
-        .color = colorSpecFromRole(ColorRole::Primary),
-    }));
-    row->addChild(ui::label({
-        .text = entry.label,
-        .fontSize = Style::fontSizeBody * scale,
-        .color = colorSpecFromRole(ColorRole::OnSurface),
-        .maxLines = 1,
-        .ellipsize = TextEllipsize::End,
-        .flexGrow = 1.0F,
-    }));
-    row->addChild(smallButton(scale, tr("add"), "plus", ButtonVariant::Primary, [this, type = entry.type] {
-      auto next = currentCards();
-      next.push_back({type, std::string(sizeName(defaultSize(type)))});
-      m_mode = Mode::Edit;
-      save(std::move(next));
-    }));
-    list->addChild(std::move(row));
-  }
-  m_body->addChild(std::move(scroll));
+  // Dos columnas por grupo: hay tarjetas y accesos directos con el mismo nombre (Bluetooth, Micrófono…).
+  const auto addGroup = [&](bool shortcuts, const std::string& title) {
+    std::vector<const Entry*> group;
+    for (const auto& entry : entries) {
+      if (isShortcutType(entry.type) == shortcuts) {
+        group.push_back(&entry);
+      }
+    }
+    if (group.empty()) {
+      return;
+    }
+    m_body->addChild(
+        ui::label({
+            .text = title,
+            .fontSize = Style::fontSizeCaption * scale,
+            .fontWeight = FontWeight::Bold,
+            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+        })
+    );
+    const float gap = Style::spaceSm * scale;
+    const float width = cellWidth() * 2.0F + gap;
+    Flex* line = nullptr;
+    for (std::size_t i = 0; i < group.size(); ++i) {
+      if (i % 2 == 0) {
+        line = static_cast<Flex*>(m_body->addChild(ui::row({.gap = gap})));
+      }
+      line->addChild(
+          ui::button({
+              .text = group[i]->label,
+              .glyph = group[i]->glyph,
+              .fontSize = Style::fontSizeBody * scale,
+              .glyphSize = Style::fontSizeTitle * scale,
+              .contentAlign = ButtonContentAlign::Start,
+              .minWidth = width,
+              .minHeight = Style::controlHeightLg * scale,
+              .maxWidth = width,
+              .paddingH = Style::spaceMd * scale,
+              .gap = Style::spaceMd * scale,
+              .onClick = [this, type = group[i]->type] {
+                auto next = currentCards();
+                next.push_back({type, std::string(sizeName(defaultSize(type)))});
+                m_mode = Mode::Edit;
+                m_selected = next.size() - 1; // queda elegida, lista para moverla o cambiarle el tamaño
+                save(std::move(next));
+              },
+          })
+      );
+    }
+  };
+  addGroup(false, tr("group-cards"));
+  addGroup(true, tr("group-shortcuts"));
 }

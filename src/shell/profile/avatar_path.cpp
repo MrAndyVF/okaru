@@ -139,7 +139,8 @@ namespace shell {
     }
     if (accounts != nullptr) {
       const std::string& iconFile = accounts->iconFile();
-      if (!iconFile.empty()) {
+      // AccountsService anuncia ~/.face aunque el archivo no exista.
+      if (std::error_code ec; std::filesystem::is_regular_file(iconFile, ec)) {
         return iconFile;
       }
     }

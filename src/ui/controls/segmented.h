@@ -11,6 +11,7 @@
 #include <string_view>
 #include <vector>
 
+class Box;
 class Button;
 class InputArea;
 class Separator;
@@ -49,6 +50,7 @@ public:
   [[nodiscard]] InputArea* focusArea() const noexcept { return m_focusArea; }
 
   void doLayout(Renderer& renderer) override;
+  void doArrange(Renderer& renderer, const LayoutRect& rect) override;
 
 private:
   [[nodiscard]] std::unique_ptr<Separator> makeSegmentSeparator();
@@ -56,6 +58,7 @@ private:
   makeSegmentButton(std::string_view label, std::string_view glyph, std::size_t index);
   void applyButtonMetrics(Button& button) const;
   void refreshVariants();
+  void placeAccent();
   void applyOuterStyle();
   [[nodiscard]] float effectiveFontSize() const noexcept;
 
@@ -63,6 +66,7 @@ private:
   std::vector<Separator*> m_separators;
   std::vector<Button*> m_buttons;
   InputArea* m_focusArea = nullptr;
+  Box* m_accent = nullptr;
   std::size_t m_selected = 0;
   std::function<void(std::size_t)> m_onChange;
   float m_fontSize = 0.0F;

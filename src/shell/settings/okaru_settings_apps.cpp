@@ -142,19 +142,21 @@ namespace settings {
         }
         line->addChild(textColumn(scale, tr("default-" + std::string(category.key)), detail));
         if (!candidates.empty()) {
-          line->addChild(ui::select({
-              .options = names,
-              .selectedIndex = selected,
-              .placeholder = tr("not-set"),
-              .width = 280.0F * scale,
-              .onSelectionChanged =
-                  [&category, ids](std::size_t index, std::string_view /*label*/) {
+          line->addChild(
+              ui::select({
+                  .options = names,
+                  .selectedIndex = selected,
+                  .clearSelection = !selected.has_value(),
+                  .placeholder = tr("not-set"),
+                  .width = 280.0F * scale,
+                  .onSelectionChanged = [&category, ids](std::size_t index, std::string_view /*label*/) {
                     const DesktopEntry* app = index < ids.size() ? findApp(ids[index]) : nullptr;
                     if (app != nullptr) {
                       report(okaru::apps::setDefault(okaru::apps::mimesToSet(category, *app), app->id));
                     }
                   },
-          }));
+              })
+          );
         }
         body->addChild(std::move(line));
       }
@@ -181,19 +183,21 @@ namespace settings {
       }
       auto line = row(scale);
       line->addChild(textColumn(scale, tr("app"), {}));
-      line->addChild(ui::select({
-          .options = names,
-          .selectedIndex = selected,
-          .placeholder = tr("choose-app"),
-          .width = 320.0F * scale,
-          .onSelectionChanged =
-              [ids](std::size_t index, std::string_view /*label*/) {
+      line->addChild(
+          ui::select({
+              .options = names,
+              .selectedIndex = selected,
+              .clearSelection = !selected.has_value(),
+              .placeholder = tr("choose-app"),
+              .width = 320.0F * scale,
+              .onSelectionChanged = [ids](std::size_t index, std::string_view /*label*/) {
                 if (index < ids.size()) {
                   state().fileTypesApp = ids[index];
                   rebuild();
                 }
               },
-      }));
+          })
+      );
       pick->addChild(std::move(line));
 
       const DesktopEntry* app = selected.has_value() ? findApp(s.fileTypesApp) : nullptr;

@@ -39,9 +39,10 @@ int main() {
      "map": [{"bottom_left": 4}, {"bottom_right": 3}, {"top_right": 2}, {"top_left": 1}, {"disabled": 0}]},
     {"name": "general:col.active_border", "description": "x", "default": "ffffffff 0deg", "current": "ffa2c9fe 0deg"},
     {"name": "general:layout", "description": "x", "default": "dwindle", "current": "scrolling"},
-    {"name": "input:touchpad:tap-to-click", "description": "x", "default": true, "current": true}
+    {"name": "input:touchpad:tap-to-click", "description": "x", "default": true, "current": true},
+    {"name": "input:kb_variant", "description": "x", "default": "[[EMPTY]]", "current": "[[EMPTY]]"}
   ])"));
-  ok = expect(descs.size() == 8, "lee todas las descripciones") && ok;
+  ok = expect(descs.size() == 9, "lee todas las descripciones") && ok;
   ok = expect(descs[7].name == "input:touchpad:tap_to_click", "guion -> guion bajo, como en la config Lua") && ok;
   ok = expect(descs[0].kind == OptionKind::Gaps && uniformGap(descs[0].current) == 4, "gaps uniformes") && ok;
   ok = expect(descs[1].kind == OptionKind::Int && descs[1].max == 10.0, "entero con rango") && ok;
@@ -51,6 +52,7 @@ int main() {
       && ok;
   ok = expect(descs[5].kind == OptionKind::String, "un color no es gaps") && ok;
   ok = expect(descs[6].kind == OptionKind::String, "texto") && ok;
+  ok = expect(descs[8].current == "" && descs[8].defaultValue == "", "[[EMPTY]] es texto vacío") && ok;
   ok = expect(!uniformGap(nlohmann::json("4 8 4 8")).has_value(), "gaps no uniformes") && ok;
 
   // Serialización anidada y claves que no son identificadores.

@@ -10,6 +10,7 @@
 #include "shell/panel/panel.h"
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -56,11 +57,15 @@ private:
   void markDirty();
   void rebuild();
   void rebuildHeader();
+  void rebuildToolbar();
   void buildGrid(float scale);
   void buildAddList(float scale);
   std::unique_ptr<Flex> makeEditTile(std::size_t index, okaru::dashboard::CardSize size, float scale);
   void save(std::vector<ControlCenterCardConfig> cards);
   void moveCard(std::size_t from, std::size_t to);
+  void moveSelected(int delta);
+  void removeSelected();
+  [[nodiscard]] bool handleEditKey(std::uint32_t sym, std::uint32_t modifiers);
   [[nodiscard]] std::vector<ControlCenterCardConfig> currentCards() const;
   [[nodiscard]] Shortcut* shortcutFor(std::string_view type);
   [[nodiscard]] float cellWidth() const;
@@ -71,10 +76,11 @@ private:
 
   okaru::dashboard::CardDeps m_deps;
   Flex* m_root = nullptr;
-  // Modo edición: arrastrar el título de una tarjeta y soltarla sobre otra la mueve a ese lugar.
+  // Modo edición: arrastrar una tarjeta y soltarla sobre otra la mueve a ese lugar.
   std::unique_ptr<DragDropController> m_drag;
   Node* m_dragOverlay = nullptr; // capa encima de todo para la vista previa del arrastre
   Flex* m_header = nullptr;
+  Flex* m_toolbar = nullptr; // acciones de la tarjeta elegida (solo en edición)
   Flex* m_body = nullptr;
   ScrollView* m_scroll = nullptr; // contiene m_body; se ubica a mano en doLayout
   std::vector<okaru::dashboard::DashboardCard*> m_cards;
@@ -90,6 +96,7 @@ private:
   Flex* m_detailBody = nullptr;
   Flex* m_detailContainer = nullptr;
   Mode m_mode = Mode::View;
+  std::optional<std::size_t> m_selected; // tarjeta elegida en edición
   bool m_dirty = true;
   bool m_confirmReset = false;
   Timer m_tick;

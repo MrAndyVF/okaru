@@ -53,6 +53,7 @@
 #include "shell/bar/widgets/nightlight_widget.h"
 #include "shell/bar/widgets/notification_widget.h"
 #include "shell/bar/widgets/notification_widget_definition.h"
+#include "shell/bar/widgets/okaru_separator_widget_definition.h" // OKARU
 #include "shell/bar/widgets/plugin_widget.h"
 #include "shell/bar/widgets/power_profile_widget.h"
 #include "shell/bar/widgets/privacy_widget.h"
@@ -344,6 +345,12 @@ std::unique_ptr<Widget> WidgetFactory::create(
             return createWidget<SettingsWidget>(
                 context.contentScale, context.output,
                 settingsWidgetDefinition().resolve(context.config, context.settingContext)
+            );
+          }},
+      {"separator", [](const WidgetFactory&, const BuiltinWidgetContext& context) { // OKARU
+            return createWidget<SeparatorWidget>(
+                context.contentScale, context.verticalBar,
+                separatorWidgetDefinition().resolve(context.config, context.settingContext)
             );
           }},
       {"spacer", [](const WidgetFactory&, const BuiltinWidgetContext& context) {

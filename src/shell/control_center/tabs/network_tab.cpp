@@ -303,9 +303,9 @@ public:
       action->setGlyph("check");
     } else if (saved) {
       action->setGlyph("trash");
-      action->setOnClick([this] {
-        if (m_onForget) {
-          m_onForget(m_ap);
+      setConfirmedClick(*action, i18n::tr("control-center.forget-confirm"), [forget = m_onForget, ap = m_ap] {
+        if (forget) {
+          forget(ap);
         }
       });
     }
@@ -371,18 +371,12 @@ private:
     const bool hov = m_inputArea != nullptr && m_inputArea->hovered();
     const bool pressed = m_inputArea != nullptr && m_inputArea->pressed();
     if (pressed) {
-      setFill(colorSpecFromRole(ColorRole::Primary));
-      setBorder(colorSpecFromRole(ColorRole::Primary), Style::borderWidth);
+      setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
       if (m_title != nullptr) {
-        m_title->setColor(colorSpecFromRole(ColorRole::OnPrimary));
+        m_title->setColor(colorSpecFromRole(ColorRole::OnPrimaryContainer));
       }
     } else {
-      setFill(colorSpecFromRole(ColorRole::Surface));
-      if (hov) {
-        setBorder(colorSpecFromRole(ColorRole::Hover), Style::borderWidth);
-      } else {
-        clearBorder();
-      }
+      setFill(colorSpecFromRole(hov ? ColorRole::SurfaceContainerHighest : ColorRole::Surface));
       if (m_title != nullptr) {
         m_title->setColor(colorSpecFromRole(ColorRole::OnSurface));
       }
@@ -1025,11 +1019,10 @@ void NetworkTab::syncCurrentCard() {
   if (!networkAvailable()) {
     m_currentTitle->setText(i18n::tr("control-center.network.unavailable-title"));
     m_currentDetail->setText(i18n::tr("control-center.network.unavailable-detail"));
-    if (m_currentRow != nullptr) {
-      m_currentRow->setVisible(false);
-    }
+    m_currentCard->setVisible(false);
     return;
   }
+  m_currentCard->setVisible(true);
   if (m_currentRow != nullptr) {
     m_currentRow->setVisible(true);
   }
@@ -1293,13 +1286,10 @@ void NetworkTab::rebuildApList(Renderer& renderer) {
   }
 
   if (!networkAvailable()) {
-    m_list->addChild(
-        ui::label({
-            .text = i18n::tr("control-center.network.unavailable-title"),
-            .fontSize = Style::fontSizeBody * scale,
-            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-        })
-    );
+    m_list->addChild(makeEmptyState(
+        "network-off", i18n::tr("control-center.network.unavailable-title"),
+        i18n::tr("control-center.network.unavailable-detail"), scale
+    ));
   } else {
     const float opacity = panelCardOpacity();
 

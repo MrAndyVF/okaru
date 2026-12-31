@@ -206,6 +206,8 @@ Button* SessionPanel::createActionButton(const SessionPanelActionConfig& cfg, st
             control.setJustify(FlexJustify::Center);
             control.setFillHeight(true);
             control.setTabStop(false);
+            control.setLabelMaxLines(2); // «Bloquear y suspender» no cabe en una
+            control.label()->setTextAlign(TextAlign::Center);
           },
   });
   return button.release();

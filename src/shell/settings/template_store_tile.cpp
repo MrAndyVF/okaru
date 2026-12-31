@@ -84,7 +84,7 @@ namespace settings {
     m_readmeButton->setParticipatesInLayout(hasReadme);
     auto readmePalette = Button::defaultPalette(ButtonVariant::Ghost);
     readmePalette.normal.label = colorSpecFromRole(
-        enabled ? ColorRole::OnPrimary : (hovered || selected ? ColorRole::OnHover : ColorRole::OnSurface)
+        enabled ? ColorRole::OnPrimaryContainer : (hovered || selected ? ColorRole::OnSurface : ColorRole::OnSurface)
     );
     readmePalette.hover.bg = colorSpecFromRole(ColorRole::Surface);
     readmePalette.hover.label = colorSpecFromRole(ColorRole::OnSurface);
@@ -107,15 +107,15 @@ namespace settings {
     // Same palette as built-in template Button::ButtonPalette (normal / hover).
     const float borderWidth = Style::borderWidth * m_scale;
     if (enabled) {
-      setFill(colorSpecFromRole(ColorRole::Primary));
+      setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
       setBorder(colorSpecFromRole(ColorRole::Primary, 0.9F), borderWidth);
-      m_nameLabel->setColor(colorSpecFromRole(ColorRole::OnPrimary));
-      m_categoryLabel->setColor(colorSpecFromRole(ColorRole::OnPrimary, 0.75F));
+      m_nameLabel->setColor(colorSpecFromRole(ColorRole::OnPrimaryContainer));
+      m_categoryLabel->setColor(colorSpecFromRole(ColorRole::OnPrimaryContainer, 0.75F));
     } else if (hovered || selected) {
-      setFill(colorSpecFromRole(ColorRole::Hover));
-      setBorder(colorSpecFromRole(ColorRole::Hover), borderWidth);
-      m_nameLabel->setColor(colorSpecFromRole(ColorRole::OnHover));
-      m_categoryLabel->setColor(colorSpecFromRole(ColorRole::OnHover, 0.75F));
+      setFill(colorSpecFromRole(ColorRole::SurfaceContainerHighest));
+      setBorder(colorSpecFromRole(ColorRole::SurfaceContainerHighest), borderWidth);
+      m_nameLabel->setColor(colorSpecFromRole(ColorRole::OnSurface));
+      m_categoryLabel->setColor(colorSpecFromRole(ColorRole::OnSurface, 0.75F));
     } else {
       setFill(colorSpecFromRole(ColorRole::SurfaceContainerLow));
       setBorder(colorSpecFromRole(ColorRole::OutlineVariant, Style::disabledOutlineAlpha), borderWidth);

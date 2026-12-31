@@ -1,0 +1,18 @@
+---
+title: separator
+description: Draws a thin line between widgets.
+sidebar:
+  order: 23
+---
+
+A thin line in the text color, to split groups of widgets. Add it as many times as you need.
+
+| Setting       | Type   | Default | Description                                                                  |
+| ------------- | ------ | ------- | ---------------------------------------------------------------------------- |
+| `length`      | number | `14`    | Line length in screen pixels                                                 |
+| `interactive` | bool   | `false` | Click-through by default. Set `true` to enable hover, clicks and scrolls.    |
+
+```toml
+[bar.default]
+start = ["workspaces", "separator", "ports", "media"]
+```

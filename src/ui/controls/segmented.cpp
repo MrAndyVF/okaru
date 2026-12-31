@@ -2,6 +2,7 @@
 
 #include "render/core/render_styles.h"
 #include "render/scene/input_area.h"
+#include "ui/controls/box.h"
 #include "ui/controls/button.h"
 #include "ui/controls/flex.h"
 #include "ui/controls/roving_list_nav.h"
@@ -25,6 +26,14 @@ Segmented::Segmented() {
   m_focusArea = static_cast<InputArea*>(addChild(std::move(area)));
   m_focusArea->setParticipatesInLayout(false);
   m_focusArea->setZIndex(2);
+
+  // El fondo suave solo no basta en temas claros o ventanas translúcidas: la elegida lleva además la marca de acento.
+  auto accent = std::make_unique<Box>();
+  accent->setFill(colorSpecFromRole(ColorRole::Primary));
+  accent->setHitTestVisible(false);
+  accent->setParticipatesInLayout(false);
+  accent->setZIndex(1);
+  m_accent = static_cast<Box*>(addChild(std::move(accent)));
 
   m_rovingNav.setOptions(
       RovingListNavController::Options{
@@ -148,6 +157,7 @@ void Segmented::clearOptions() {
   m_separators.clear();
   m_rovingNav.clearItems();
   m_selected = 0;
+  placeAccent();
   markLayoutDirty();
 }
 
@@ -256,6 +266,18 @@ void Segmented::refreshVariants() {
     }
     m_buttons[i]->setRadii(radii);
   }
+  placeAccent();
+}
+
+void Segmented::placeAccent() {
+  const Button* selected = m_selected < m_buttons.size() ? m_buttons[m_selected] : nullptr;
+  m_accent->setVisible(selected != nullptr);
+  if (selected == nullptr) {
+    return;
+  }
+  const float mark = Style::accentMarkWidth * m_scale;
+  m_accent->setPosition(selected->x(), selected->y() + selected->height() - mark);
+  m_accent->setSize(selected->width(), mark);
 }
 
 void Segmented::applyOuterStyle() {
@@ -268,6 +290,12 @@ void Segmented::applyOuterStyle() {
 void Segmented::doLayout(Renderer& renderer) {
   Flex::doLayout(renderer);
   m_rovingNav.layoutOverlay(width(), height());
+  placeAccent();
+}
+
+void Segmented::doArrange(Renderer& renderer, const LayoutRect& rect) {
+  Flex::doArrange(renderer, rect);
+  placeAccent();
 }
 
 float Segmented::effectiveFontSize() const noexcept {

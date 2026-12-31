@@ -27,7 +27,7 @@ printf 'require("mio")\n' >"$work_dir/hyprland/hyprland.lua"
 app_rules
 app_rules # la segunda vez ya las encuentra
 [[ $(grep -c 'okaru-apps' "$work_dir/hyprland/hyprland.lua") == 1 ]] || fail "hyprland.lua no carga okaru-apps una sola vez"
-for app in Calculator Viewer Player Editor FilePicker Files Archive Pdf Music; do
+for app in Calculator Viewer Player Editor FilePicker Files Archive Pdf Music Monitor; do
   grep -qF "dev\\\\.okaru\\\\.$app\$" "$work_dir/hyprland/okaru-apps.lua" || fail "falta la regla de $app en Hyprland"
 done
 grep -q '^hl.on("window.active"' "$work_dir/hyprland/okaru-apps.lua" || fail "falta la flotante encima de la maximizada"
@@ -48,7 +48,7 @@ printf 'input {\n}\n' >"$work_dir/niri/config.kdl"
 app_rules
 app_rules
 [[ $(grep -c 'include optional=true "okaru/apps.kdl"' "$work_dir/niri/config.kdl") == 1 ]] || fail "config.kdl no incluye apps.kdl una sola vez"
-for app in Calculator Viewer Player Editor FilePicker Files Archive Pdf Music; do
+for app in Calculator Viewer Player Editor FilePicker Files Archive Pdf Music Monitor; do
   grep -qF "dev\\\\.okaru\\\\.$app\$" "$work_dir/niri/okaru/apps.kdl" || fail "falta la regla de $app en Niri"
 done
 [[ $(grep -c '^window-rule {' "$work_dir/niri/okaru/apps.kdl") == $(grep -c '^}' "$work_dir/niri/okaru/apps.kdl") ]] ||

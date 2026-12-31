@@ -299,8 +299,8 @@ void Slider::applyVisualState() {
 
   Color trackColor = resolved(ColorRole::OutlineVariant);
   Color fillColor = resolved(ColorRole::Primary);
-  Color thumbColor = resolved(ColorRole::OnPrimary);
-  Color thumbBorder = resolved(ColorRole::OutlineVariant);
+  Color thumbColor = resolved(ColorRole::OnSurface);
+  Color thumbBorder = resolved(ColorRole::Primary);
 
   m_thumb->setVisible(m_enabled);
 

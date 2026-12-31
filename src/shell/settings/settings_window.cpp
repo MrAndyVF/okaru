@@ -1,7 +1,5 @@
 #include "shell/settings/settings_window.h"
 
-#include "shell/settings/okaru_settings_sound.h"
-
 #include "calendar/calendar_service.h"
 #include "compositors/compositor_platform.h"
 #include "config/config_service.h"
@@ -21,6 +19,7 @@
 #include "render/render_context.h"
 #include "render/text/font_weight_catalog.h"
 #include "scripting/plugin_registry.h"
+#include "shell/settings/okaru_settings_sound.h"
 #include "shell/settings/settings_content_plugins.h"
 #include "shell/settings/settings_dialog_presenter.h"
 #include "shell/tooltip/tooltip_manager.h"
@@ -703,9 +702,13 @@ void SettingsWindow::prepareFrame(bool needsUpdate, bool needsLayout) {
   // animations, freezing input response for ~150 ms.
   const bool firstBuild = m_sceneRoot == nullptr;
   const bool sizeChanged = !firstBuild && (m_lastSceneWidth != width || m_lastSceneHeight != height);
-  const bool needRebuild = firstBuild || m_rebuildRequested;
 
   const float scale = uiScale();
+  // El único cambio de tamaño que rehace la escena: cruzar el ancho en que la barra lateral pasa a iconos.
+  const float railBelow = kRailBelow * scale;
+  const bool railFlips =
+      sizeChanged && (static_cast<float>(width) < railBelow) != (static_cast<float>(m_lastSceneWidth) < railBelow);
+  const bool needRebuild = firstBuild || m_rebuildRequested || railFlips;
   float minWidthF = kWindowMinWidth * scale;
   float minHeightF = kWindowMinHeight * scale;
   wl_output* currentOutput = nullptr;
@@ -1297,8 +1300,11 @@ void SettingsWindow::onIdleLiveStatusChanged() {
 void SettingsWindow::onSecondTick() { onIdleLiveStatusChanged(); }
 
 void SettingsWindow::onAudioChanged() {
-  if (isOpen() && m_selectedSection == "sound-devices" && m_pipewire != nullptr && m_config != nullptr &&
-      settings::syncSettingsSound(*m_pipewire, *m_config)) {
+  if (isOpen()
+      && m_selectedSection == "sound-devices"
+      && m_pipewire != nullptr
+      && m_config != nullptr
+      && settings::syncSettingsSound(*m_pipewire, *m_config)) {
     requestRedraw();
   }
 }

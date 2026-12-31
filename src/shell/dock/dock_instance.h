@@ -56,6 +56,7 @@ namespace shell::dock {
     float maxScrollOffset = 0.0F;
     InputDispatcher inputDispatcher;
     std::vector<shell::dock::DockItemView> items;
+    std::int32_t separatorMain = 0; // OKARU: 0 sin separador
     DockSnapshot snapshot;
     bool pointerInside = false;
     float hoverPointerMain = 0.0F;

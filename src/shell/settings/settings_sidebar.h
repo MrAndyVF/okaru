@@ -12,8 +12,6 @@ class Flex;
 class Node;
 class RovingListNavHost;
 
-class Renderer;
-
 namespace settings {
   enum class SettingsSection : std::uint8_t;
 
@@ -23,8 +21,8 @@ namespace settings {
     const std::vector<std::string>& availableBars;
     float scale = 1.0F;
     bool globalSearchActive = false;
-    // Para medir los textos de los módulos: con letra más gruesa (shell.font_weight) la barra se ensancha.
-    Renderer* renderer = nullptr;
+    // Ventana angosta: solo iconos, con el nombre en el tooltip.
+    bool rail = false;
 
     ScrollViewState& sidebarScrollState;
     ScrollViewState& contentScrollState;
@@ -38,6 +36,7 @@ namespace settings {
     RovingListNavHost** outNav = nullptr;
   };
 
+  [[nodiscard]] float settingsSidebarWidth(bool rail, float scale);
   [[nodiscard]] std::unique_ptr<Flex> buildSettingsSidebar(SettingsSidebarContext ctx);
 
 } // namespace settings

@@ -38,6 +38,7 @@ private:
 class VirtualListView::Slot : public InputArea {
 public:
   explicit Slot(std::unique_ptr<Node> item) {
+    setAcceptedButtons(buttonMask({BTN_LEFT, BTN_RIGHT})); // sin el derecho, onSecondaryActivate no llega nunca
     if (item != nullptr) {
       m_item = addChild(std::move(item));
     }

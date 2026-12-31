@@ -191,11 +191,11 @@ void FileEntryTile::doLayout(Renderer& renderer) {
 
 void FileEntryTile::applyVisualState() {
   const Color bg = m_selected ? colorForRole(ColorRole::Primary)
-      : m_hovered             ? colorForRole(ColorRole::Hover)
+      : m_hovered             ? colorForRole(ColorRole::SurfaceContainerHighest)
                               : clearColor();
   const Color glyphFg = colorForRole(ColorRole::OnSurface); // glyph sits on the preview's Surface bg
   const Color labelFg = m_selected ? colorForRole(ColorRole::OnPrimary)
-      : m_hovered                  ? colorForRole(ColorRole::OnHover)
+      : m_hovered                  ? colorForRole(ColorRole::OnSurface)
                                    : colorForRole(ColorRole::OnSurface);
   const float alpha = m_disabled ? 0.55F : 1.0F;
 

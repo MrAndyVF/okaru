@@ -876,6 +876,14 @@ namespace settings {
           tr("settings.schema.dock.reserve-space.description"), path("reserve_space"), ToggleSetting{dock.reserveSpace},
           "exclusive zone"
       ));
+      // OKARU: el layout lo registra la shell en Hyprland; otros compositores no lo tienen.
+      if (compositors::isHyprland()) {
+        entries.push_back(makeEntry(
+            SettingsSection::Dock, "behavior", tr("settings.schema.dock.desktop-layout.label"),
+            tr("settings.schema.dock.desktop-layout.description"), path("desktop_layout"),
+            ToggleSetting{dock.desktopLayout}, "desktop floating windows layout escritorio flotante hyprland"
+        ));
+      }
       entries.push_back(makeEntry(
           SettingsSection::Dock, "behavior", tr("settings.schema.dock.layer.label"),
           tr("settings.schema.dock.layer.description"), path("layer"),
@@ -888,6 +896,16 @@ namespace settings {
           SettingsSection::Dock, "behavior", tr("settings.schema.dock.show-running.label"),
           tr("settings.schema.dock.show-running.description"), path("show_running"), ToggleSetting{dock.showRunning},
           "windows"
+      ));
+      entries.push_back(makeEntry( // OKARU
+          SettingsSection::Dock, "behavior", tr("settings.schema.dock.show-recents.label"),
+          tr("settings.schema.dock.show-recents.description"), path("show_recents"), ToggleSetting{dock.showRecents},
+          "recent apps recientes"
+      ));
+      entries.push_back(makeEntry( // OKARU
+          SettingsSection::Dock, "behavior", tr("settings.schema.dock.show-trash.label"),
+          tr("settings.schema.dock.show-trash.description"), path("show_trash"), ToggleSetting{dock.showTrash},
+          "trash bin papelera"
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "behavior", tr("settings.schema.dock.show-dots.label"),

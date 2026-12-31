@@ -68,7 +68,7 @@ ContextMenuControl::ContextMenuControl() : Node(NodeType::Base) {}
 
 void ContextMenuControl::setEntries(std::vector<ContextMenuControlEntry> entries) {
   m_entries = std::move(entries);
-  m_highlightedIndex = firstInteractiveIndex();
+  m_highlightedIndex = kNoHighlight;
   m_needsRebuild = true;
   markLayoutDirty();
 }
@@ -124,15 +124,6 @@ void ContextMenuControl::setRedrawCallback(std::function<void()> redrawCallback)
   m_redrawCallback = std::move(redrawCallback);
 }
 
-std::size_t ContextMenuControl::firstInteractiveIndex() const noexcept {
-  for (std::size_t i = 0; i < m_entries.size(); ++i) {
-    if (isInteractive(m_entries[i])) {
-      return i;
-    }
-  }
-  return 0;
-}
-
 void ContextMenuControl::applyHighlightVisuals() {
   for (std::size_t i = 0; i < m_rows.size(); ++i) {
     if (m_rows[i].apply) {
@@ -142,8 +133,8 @@ void ContextMenuControl::applyHighlightVisuals() {
 }
 
 void ContextMenuControl::setHighlightedIndex(std::size_t index) {
-  if (m_entries.empty()) {
-    m_highlightedIndex = 0;
+  if (m_entries.empty() || index == kNoHighlight) {
+    m_highlightedIndex = kNoHighlight;
     applyHighlightVisuals();
     return;
   }
@@ -165,7 +156,8 @@ bool ContextMenuControl::moveHighlight(int delta) {
     return false;
   }
   const std::size_t count = m_rows.size();
-  std::size_t idx = m_highlightedIndex < count ? m_highlightedIndex : 0;
+  // Sin nada resaltado, abajo empieza por la primera y arriba por la última.
+  std::size_t idx = m_highlightedIndex < count ? m_highlightedIndex : (delta > 0 ? count - 1 : 0);
   for (std::size_t step = 0; step < count; ++step) {
     if (delta > 0) {
       idx = (idx + 1) % count;
@@ -441,24 +433,24 @@ void ContextMenuControl::rebuildRows(Renderer& renderer) {
     if (rowBgPtr != nullptr && labelPtr != nullptr) {
       visual.apply = [rowBgPtr, labelPtr, togglePtr, chevronPtr, interactive, separator,
                       header = entry.header](bool highlighted) {
-        rowBgPtr->setFill(highlighted ? colorSpecFromRole(ColorRole::Hover) : clearColorSpec());
+        rowBgPtr->setFill(highlighted ? colorSpecFromRole(ColorRole::PrimaryContainer) : clearColorSpec());
         if (separator || header) {
           labelPtr->setColor(colorSpecFromRole(ColorRole::OnSurfaceVariant));
         } else {
           labelPtr->setColor(
-              highlighted ? colorSpecFromRole(ColorRole::OnHover)
+              highlighted ? colorSpecFromRole(ColorRole::OnPrimaryContainer)
                           : (interactive ? enabledItemColor() : disabledItemColor())
           );
         }
         if (togglePtr != nullptr) {
           togglePtr->setColor(
-              highlighted ? colorSpecFromRole(ColorRole::OnHover)
+              highlighted ? colorSpecFromRole(ColorRole::OnPrimaryContainer)
                           : (interactive ? enabledItemColor() : disabledItemColor())
           );
         }
         if (chevronPtr != nullptr) {
           chevronPtr->setColor(
-              highlighted ? colorSpecFromRole(ColorRole::OnHover)
+              highlighted ? colorSpecFromRole(ColorRole::OnPrimaryContainer)
                           : (interactive ? enabledItemColor() : disabledItemColor())
           );
         }
@@ -485,7 +477,7 @@ void ContextMenuControl::rebuildRows(Renderer& renderer) {
   }
 
   if (m_highlightedIndex >= m_rows.size()) {
-    m_highlightedIndex = firstInteractiveIndex();
+    m_highlightedIndex = kNoHighlight;
   }
   applyHighlightVisuals();
 }

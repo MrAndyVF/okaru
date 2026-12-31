@@ -997,21 +997,39 @@ namespace settings {
     void addLayoutScopeCard(Flex& content, const SettingsWindowsContext& ctx) {
       const float scale = ctx.scale;
       Flex* body = addSettingsCard(content, i18n::tr("settings.okaru.windows.layout-switch.title"), scale);
-      auto text = ui::column(
-          {.align = FlexAlign::Stretch, .gap = Style::spaceXs * scale, .flexGrow = 1.0F},
-          makeLabel(
-              i18n::tr("settings.okaru.windows.layout-switch.scope"), Style::fontSizeBody * scale,
-              colorSpecFromRole(ColorRole::OnSurface), FontWeight::Bold
-          )
+      const auto addLine = [body, scale](const std::string& title, const std::string& detail) {
+        auto text = ui::column(
+            {.align = FlexAlign::Stretch, .gap = Style::spaceXs * scale, .flexGrow = 1.0F},
+            makeLabel(title, Style::fontSizeBody * scale, colorSpecFromRole(ColorRole::OnSurface), FontWeight::Bold)
+        );
+        auto desc = makeLabel(detail, Style::fontSizeCaption * scale, colorSpecFromRole(ColorRole::OnSurfaceVariant));
+        desc->setMaxLines(3);
+        text->addChild(std::move(desc));
+        auto row = ui::row({.align = FlexAlign::Center, .gap = Style::spaceMd * scale, .fillWidth = true});
+        row->addChild(std::move(text));
+        return static_cast<Flex*>(body->addChild(std::move(row)));
+      };
+      if (ctx.desktopLayout) {
+        Flex* desktop = addLine(
+            i18n::tr("settings.schema.dock.desktop-layout.label"),
+            i18n::tr("settings.schema.dock.desktop-layout.description")
+        );
+        desktop->addChild(
+            ui::toggle({
+                .checked = *ctx.desktopLayout,
+                .scale = scale,
+                .onChange = [setShell = ctx.setShellOverrides](bool on) {
+                  if (setShell) {
+                    setShell({{{"dock", "desktop_layout"}, on}});
+                  }
+                },
+            })
+        );
+      }
+      Flex* line = addLine(
+          i18n::tr("settings.okaru.windows.layout-switch.scope"),
+          i18n::tr("settings.okaru.windows.layout-switch.scope-desc")
       );
-      auto desc = makeLabel(
-          i18n::tr("settings.okaru.windows.layout-switch.scope-desc"), Style::fontSizeCaption * scale,
-          colorSpecFromRole(ColorRole::OnSurfaceVariant)
-      );
-      desc->setMaxLines(3);
-      text->addChild(std::move(desc));
-      auto line = ui::row({.align = FlexAlign::Center, .gap = Style::spaceMd * scale, .fillWidth = true});
-      line->addChild(std::move(text));
       line->addChild(ui::select({
           .options = std::vector<std::string>{i18n::tr("settings.okaru.windows.layout-switch.workspace"),
                                               i18n::tr("settings.okaru.windows.layout-switch.global")},
@@ -1025,7 +1043,6 @@ namespace settings {
             }
           },
       }));
-      body->addChild(std::move(line));
     }
 
     void addAnimationsPage(Flex& content, const SettingsWindowsContext& ctx) {

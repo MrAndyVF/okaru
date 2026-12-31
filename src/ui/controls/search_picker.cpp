@@ -73,11 +73,9 @@ namespace {
       const bool hasPreview = !option.preview.empty();
 
       if (highlighted) {
-        setFill(colorSpecFromRole(ColorRole::Primary));
-      } else if (hovered) {
-        setFill(colorSpecFromRole(ColorRole::Hover));
-      } else if (selected) {
         setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
+      } else if (hovered) {
+        setFill(colorSpecFromRole(ColorRole::SurfaceContainerHighest));
       } else {
         setFill(clearColorSpec());
       }
@@ -86,14 +84,14 @@ namespace {
           option.enabled ? colorSpecFromRole(ColorRole::OnSurface) : colorSpecFromRole(ColorRole::OnSurface, 0.55F);
       ColorSpec detailForeground = colorSpecFromRole(ColorRole::OnSurfaceVariant, option.enabled ? 1.0F : 0.55F);
       if (highlighted) {
-        foreground = colorSpecFromRole(ColorRole::OnPrimary);
-        detailForeground = colorSpecFromRole(ColorRole::OnPrimary);
-      } else if (hovered) {
-        foreground = colorSpecFromRole(ColorRole::OnHover);
-        detailForeground = colorSpecFromRole(ColorRole::OnHover);
-      } else if (selected && option.enabled) {
         foreground = colorSpecFromRole(ColorRole::OnPrimaryContainer);
         detailForeground = colorSpecFromRole(ColorRole::OnPrimaryContainer);
+      } else if (hovered) {
+        foreground = colorSpecFromRole(ColorRole::OnSurface);
+        detailForeground = colorSpecFromRole(ColorRole::OnSurface);
+      } else if (selected && option.enabled) {
+        // El valor actual se distingue por el texto; el fondo es solo del foco del teclado.
+        foreground = colorSpecFromRole(ColorRole::Primary);
       }
 
       if (m_preview != nullptr) {

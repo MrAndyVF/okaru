@@ -89,6 +89,12 @@ namespace okaru::hypr {
       desc.description = o.value("description", "");
       desc.defaultValue = o.value("default", nlohmann::json());
       desc.current = o.value("current", nlohmann::json());
+      // Hyprland escribe así el texto vacío; guardarlo tal cual rompería la opción.
+      for (auto* value : {&desc.defaultValue, &desc.current}) {
+        if (*value == "[[EMPTY]]") {
+          *value = "";
+        }
+      }
       if (const auto it = o.find("min"); it != o.end() && it->is_number()) {
         desc.min = it->get<double>();
       }

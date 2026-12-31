@@ -722,7 +722,7 @@ finish() {
     "Super + Enter     terminal (foot)" \
     "$(t "Super + T         terminal flotante" "Super + T         floating terminal")" \
     "$(t "Super + B         navegador" "Super + B         web browser")" \
-    "Super + M         btop" \
+    "$(t "Super + M         monitor del sistema" "Super + M         system monitor")" \
     "$(t "Super + E         archivos (okaru-files)" "Super + E         files (okaru-files)")" \
     "$(t "Super + ,         ajustes de OKARU" "Super + ,         OKARU settings")" "" \
     "$custom"

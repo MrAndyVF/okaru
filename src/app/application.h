@@ -8,6 +8,7 @@
 #include "calendar/calendar_service.h"
 #include "capture/screenshot_service.h"
 #include "compositors/compositor_platform.h"
+#include "compositors/hyprland/okaru_hypr_desktop.h" // OKARU
 #include "compositors/workspace_alert_service.h"
 #include "config/config_poll_source.h"
 #include "config/config_service.h"
@@ -47,6 +48,8 @@
 #include "shell/hot_corners/hot_corners.h"
 #include "shell/lockscreen/lock_screen.h"
 #include "shell/notification/notification_toast.h"
+#include "shell/okaru_cursor_shake/okaru_cursor_shake.h" // OKARU
+#include "shell/okaru_tile_preview/okaru_tile_preview.h" // OKARU
 #include "shell/osd/audio_osd.h"
 #include "shell/osd/brightness_osd.h"
 #include "shell/osd/keyboard_backlight_osd.h"
@@ -55,7 +58,6 @@
 #include "shell/osd/media_osd.h"
 #include "shell/osd/osd_overlay.h"
 #include "shell/osd/privacy_osd.h"
-#include "shell/okaru_cursor_shake/okaru_cursor_shake.h" // OKARU
 #include "shell/overview/overview_launcher_capture.h"
 #include "shell/panel/panel_manager.h"
 #include "shell/plugin_layer/plugin_layer_host.h"
@@ -66,7 +68,6 @@
 #include "shell/tray/tray_menu.h"
 #include "shell/wallpaper/wallpaper.h"
 #include "system/battery_warning_monitor.h"
-#include "system/okaru_device_monitor.h" // OKARU
 #include "system/dependency_service.h"
 #include "system/desktop_entry_poll_source.h"
 #include "system/gamma_service.h"
@@ -75,6 +76,7 @@
 #include "system/location_service.h"
 #include "system/lock_keys_poll_source.h"
 #include "system/lock_keys_service.h"
+#include "system/okaru_device_monitor.h" // OKARU
 #include "system/screen_time_service.h"
 #include "system/weather_poll_source.h"
 #include "system/weather_service.h"
@@ -251,6 +253,7 @@ private:
   ClipboardService m_clipboardService{m_storageKeyProvider};
   TextInputService m_textInputService;
   VirtualKeyboardService m_virtualKeyboardService;
+  std::unique_ptr<okaru::hypr::DesktopLayout> m_okaruDesktop; // OKARU: ventanas flotantes con el dock activo
   ConfigService m_configService;
   HttpClient m_httpClient;
   FileWatcher m_fileWatcher;
@@ -381,6 +384,7 @@ private:
   OsdOverlay m_osdOverlay;
   HotCorners m_hotCorners{this};
   OkaruCursorShake m_cursorShake; // OKARU
+  OkaruTilePreview m_tilePreview; // OKARU
   ScreenCorners m_screenCorners;
   TrayMenu m_trayMenu;
   Wallpaper m_wallpaper;

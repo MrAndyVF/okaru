@@ -71,7 +71,8 @@ void ContextMenuPopup::open(ContextMenuPopupRequest request) {
   m_scrollState = {};
   m_scrollView = nullptr;
   m_menu = nullptr;
-  m_highlightedIndex = request.initialHighlight < request.entries.size() ? request.initialHighlight : 0;
+  m_highlightedIndex =
+      request.initialHighlight < request.entries.size() ? request.initialHighlight : ContextMenuControl::kNoHighlight;
 
   const ContextMenuPopupPlacement defaultPlacement{
       .anchor = XDG_POSITIONER_ANCHOR_BOTTOM,
@@ -240,7 +241,6 @@ void ContextMenuPopup::close() {
   m_wlSurface = nullptr;
   m_pointerParentSurface = nullptr;
   m_pointerInside = false;
-  m_skipGrabMotion = false;
   if (wasOpen && m_onDismissed) {
     m_onDismissed();
   }
@@ -325,9 +325,6 @@ bool ContextMenuPopup::onPointerEvent(const PointerEvent& event) {
   case PointerEvent::Type::Enter:
     if (onPopup) {
       m_pointerInside = true;
-      // OKARU — shortcut: Hyprland, al tomar el grab con el puntero fuera, entra en (-0.0078, -0.0078) y manda un
-      // primer motion con coordenadas de la superficie padre (resalta una fila al azar); quitarlo si Hyprland lo arregla.
-      m_skipGrabMotion = localX < 0.0F && localY < 0.0F;
       m_inputDispatcher.pointerEnter(localX, localY, event.serial);
     } else if (mapped) {
       // Parent-surface enter during a captured drag: swallow it so the parent's hover
@@ -345,10 +342,6 @@ bool ContextMenuPopup::onPointerEvent(const PointerEvent& event) {
     }
     break;
   case PointerEvent::Type::Motion:
-    if (onPopup && m_skipGrabMotion) {
-      m_skipGrabMotion = false;
-      return true;
-    }
     if (mapped || m_pointerInside) {
       if (onPopup) {
         m_pointerInside = true;
@@ -448,6 +441,9 @@ void ContextMenuPopup::ensureHighlightedVisible() {
     return;
   }
   const std::size_t index = m_menu->highlightedIndex();
+  if (index == ContextMenuControl::kNoHighlight) {
+    return;
+  }
   const float rowTop = m_menu->rowTop(index);
   const float rowBottom = m_menu->rowBottom(index);
   const float viewportH = m_scrollView->contentViewportHeight();

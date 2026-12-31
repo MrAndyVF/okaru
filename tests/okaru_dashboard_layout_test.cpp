@@ -33,8 +33,6 @@ int main() {
   ok &= expect(normalizeSize("clock", "large") == Large, "reloj admite grande");
   ok &= expect(normalizeSize("shortcut:wifi", "large") == Small, "acceso directo sin grande");
   ok &= expect(normalizeSize("nope", "large") == Small, "tipo desconocido");
-  ok &= expect(nextSize("clock", Large) == Small, "ciclo vuelve al inicio");
-  ok &= expect(nextSize("volume", Medium) == Large, "ciclo avanza");
   ok &= expect(defaultSize("network") == Medium && defaultSize("shortcut:x") == Medium, "mediano por defecto");
   ok &= expect(findKind("shortcut:") == nullptr, "prefijo vacío no es acceso directo");
   ok &= expect(shortcutId("shortcut:icefish/phone-connect:tile") == "icefish/phone-connect:tile", "id con ':'");

@@ -117,31 +117,6 @@ namespace okaru::niri {
       return message.empty() ? std::string("niri validate failed") : std::string(trim(message));
     }
 
-    // Escribe al lado, valida con Niri y reemplaza de forma atómica: Niri nunca lee un archivo a medias ni
-    // uno inválido.
-    std::optional<std::string> writeValidated(const fs::path& path, const std::string& text) {
-      std::error_code ec;
-      fs::create_directories(path.parent_path(), ec);
-      const fs::path tmp = path.string() + ".okaru-tmp";
-      {
-        std::ofstream out(tmp, std::ios::trunc);
-        if (!out) {
-          return std::format("cannot write {}", tmp.string());
-        }
-        out << text;
-      }
-      if (auto error = validate(tmp)) {
-        fs::remove(tmp, ec);
-        return error;
-      }
-      fs::rename(tmp, path, ec);
-      if (ec) {
-        fs::remove(tmp, ec);
-        return std::format("cannot replace {}", path.string());
-      }
-      return std::nullopt;
-    }
-
     std::string modeString(int width, int height, double refreshHz) {
       return std::format("{}x{}@{:.3f}Hz", width, height, refreshHz);
     }
@@ -159,6 +134,29 @@ namespace okaru::niri {
       base = fs::path(home) / ".config";
     }
     return base / "niri" / "config.kdl";
+  }
+
+  std::optional<std::string> writeValidated(const fs::path& path, const std::string& text) {
+    std::error_code ec;
+    fs::create_directories(path.parent_path(), ec);
+    const fs::path tmp = path.string() + ".okaru-tmp";
+    {
+      std::ofstream out(tmp, std::ios::trunc);
+      if (!out) {
+        return std::format("cannot write {}", tmp.string());
+      }
+      out << text;
+    }
+    if (auto error = validate(tmp)) {
+      fs::remove(tmp, ec);
+      return error;
+    }
+    fs::rename(tmp, path, ec);
+    if (ec) {
+      fs::remove(tmp, ec);
+      return std::format("cannot replace {}", path.string());
+    }
+    return std::nullopt;
   }
 
   fs::path outputsPath() { return configPath().parent_path() / kOutputsInclude; }

@@ -4,9 +4,11 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <string>
 
+class Button;
 class Flex;
 class Label;
 class Renderer;
@@ -16,6 +18,15 @@ namespace control_center {
   void applySectionCardStyle(Flex& card, float scale = 1.0F, float fillOpacity = 1.0F);
   Label* addTitle(Flex& parent, const std::string& text, float scale = 1.0F);
   void addBody(Flex& parent, const std::string& text, float scale = 1.0F);
+
+  // Estado vacío común a todos los paneles: icono, qué pasa, qué hacer y, si hay salida, un botón.
+  std::unique_ptr<Flex> makeEmptyState(
+      const std::string& glyph, const std::string& title, const std::string& body, float scale,
+      const std::string& actionLabel = {}, std::function<void()> onAction = {}
+  );
+
+  // Para lo que no se puede deshacer: el primer clic pregunta en el propio botón, el segundo ejecuta y salir cancela.
+  void setConfirmedClick(Button& button, std::string question, std::function<void()> action);
 
   // Card header row: a card-title-styled label (flexGrow) ready for trailing
   // controls appended by the caller. Used for titled group cards.

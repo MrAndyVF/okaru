@@ -1,6 +1,7 @@
 #include "ui/controls/button.h"
 
 #include "core/input/keybind_matcher.h"
+#include "i18n/i18n.h"
 #include "render/animation/animation_manager.h"
 #include "render/core/renderer.h"
 #include "render/scene/input_area.h"
@@ -9,10 +10,61 @@
 #include "ui/palette.h"
 #include "ui/style.h"
 
+#include <algorithm>
 #include <cmath>
 #include <memory>
+#include <string_view>
+#include <utility>
 
 namespace {
+
+  // Qué hace un botón de solo icono cuando nadie lo dice: sin esto queda mudo para quien no reconoce el dibujo.
+  constexpr std::pair<std::string_view, std::string_view> kIconNames[] = {
+      {"x", "ui.controls.icon-button.close"},
+      {"close", "ui.controls.icon-button.close"},
+      {"trash", "ui.controls.icon-button.delete"},
+      {"refresh", "ui.controls.icon-button.refresh"},
+      {"add", "ui.controls.icon-button.add"},
+      {"plus", "ui.controls.icon-button.add"},
+      {"settings", "ui.controls.icon-button.configure"},
+      {"copy", "ui.controls.icon-button.copy"},
+      {"send", "ui.controls.icon-button.send"},
+      {"more-vertical", "ui.controls.icon-button.more"},
+      {"eye", "ui.controls.icon-button.show"},
+      {"eye-off", "ui.controls.icon-button.hide"},
+      {"home", "ui.controls.icon-button.home"},
+      {"arrow-big-up", "ui.controls.icon-button.parent-folder"},
+      {"apps", "ui.controls.icon-button.choose-icon"},
+      {"folder", "ui.controls.icon-button.browse"},
+      {"file-text", "ui.controls.icon-button.browse"},
+      {"external-link", "ui.controls.icon-button.open"},
+      {"pin", "ui.controls.icon-button.pin"},
+      {"pinned-off", "ui.controls.icon-button.unpin"},
+      {"chevron-down", "ui.controls.icon-button.expand"},
+      {"chevron-up", "ui.controls.icon-button.collapse"},
+      {"photo-edit", "ui.controls.icon-button.edit-image"},
+      {"stack-2", "ui.controls.icon-button.group"},
+      {"plug", "ui.controls.icon-button.connect"},
+      {"plug-off", "ui.controls.icon-button.disconnect"},
+      {"bluetooth", "ui.controls.icon-button.pair"},
+      {"volume-high", "ui.controls.icon-button.mute"},
+      {"volume-mute", "ui.controls.icon-button.unmute"},
+      {"microphone", "ui.controls.icon-button.mute"},
+      {"microphone-mute", "ui.controls.icon-button.unmute"},
+      {"media-play", "ui.controls.icon-button.play"},
+      {"player-play", "ui.controls.icon-button.play"},
+      {"media-pause", "ui.controls.icon-button.pause"},
+      {"player-pause", "ui.controls.icon-button.pause"},
+      {"media-prev", "ui.controls.icon-button.previous"},
+      {"player-skip-back", "ui.controls.icon-button.previous"},
+      {"media-next", "ui.controls.icon-button.next"},
+      {"player-skip-forward", "ui.controls.icon-button.next"},
+      {"shuffle", "ui.controls.icon-button.shuffle"},
+      {"repeat", "ui.controls.icon-button.repeat"},
+      {"star", "ui.controls.icon-button.favorite"},
+      {"star-filled", "ui.controls.icon-button.favorite"},
+      {"repeat-once", "ui.controls.icon-button.repeat"},
+  };
 
   Button::ButtonStateColors makeState(ColorSpec bg, ColorSpec border, ColorSpec label) {
     return Button::ButtonStateColors{
@@ -24,8 +76,22 @@ namespace {
 
   Button::ButtonStateColors selectedState() {
     return makeState(
-        colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::Primary),
-        colorSpecFromRole(ColorRole::OnPrimary)
+        colorSpecFromRole(ColorRole::PrimaryContainer), colorSpecFromRole(ColorRole::Primary),
+        colorSpecFromRole(ColorRole::OnPrimaryContainer)
+    );
+  }
+
+  // El puntero sube un tono la superficie; en los botones con borde, además lo marca.
+  Button::ButtonStateColors surfaceHover(ColorSpec border) {
+    return makeState(
+        colorSpecFromRole(ColorRole::SurfaceContainerHighest), border, colorSpecFromRole(ColorRole::OnSurface)
+    );
+  }
+
+  // Los botones rellenos conservan su color: solo se aclaran y muestran el borde.
+  Button::ButtonStateColors filledHover(ColorRole fill, ColorRole label) {
+    return makeState(
+        colorSpecFromRole(fill, Style::hoverFillAlpha), colorSpecFromRole(ColorRole::Hover), colorSpecFromRole(label)
     );
   }
 
@@ -39,11 +105,10 @@ namespace {
               colorSpecFromRole(ColorRole::SurfaceContainer), colorSpecFromRole(ColorRole::OutlineVariant),
               colorSpecFromRole(ColorRole::OnSurface)
           ),
-          .hover =
-              makeState(colorSpecFromRole(ColorRole::Hover), clearColorSpec(), colorSpecFromRole(ColorRole::OnHover)),
+          .hover = surfaceHover(colorSpecFromRole(ColorRole::Hover)),
           .pressed = makeState(
-              colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::Primary),
-              colorSpecFromRole(ColorRole::OnPrimary)
+              colorSpecFromRole(ColorRole::PrimaryContainer), colorSpecFromRole(ColorRole::Primary),
+              colorSpecFromRole(ColorRole::OnPrimaryContainer)
           ),
           .disabled = makeState(
               colorSpecFromRole(ColorRole::SurfaceContainer, kDisabledAlpha),
@@ -54,12 +119,12 @@ namespace {
       };
     case ButtonVariant::Primary:
       return Button::ButtonPalette{
-          .borderWidth = 0.0F,
+          .borderWidth = Style::borderWidth,
           .normal = makeState(
-              colorSpecFromRole(ColorRole::Primary), clearColorSpec(), colorSpecFromRole(ColorRole::OnPrimary)
+              colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::Primary),
+              colorSpecFromRole(ColorRole::OnPrimary)
           ),
-          .hover =
-              makeState(colorSpecFromRole(ColorRole::Hover), clearColorSpec(), colorSpecFromRole(ColorRole::OnHover)),
+          .hover = filledHover(ColorRole::Primary, ColorRole::OnPrimary),
           .pressed = makeState(
               colorSpecFromRole(ColorRole::Primary), clearColorSpec(), colorSpecFromRole(ColorRole::OnPrimary)
           ),
@@ -73,14 +138,13 @@ namespace {
       return Button::ButtonPalette{
           .borderWidth = Style::borderWidth,
           .normal = makeState(
-              colorSpecFromRole(ColorRole::Secondary), colorSpecFromRole(ColorRole::OutlineVariant),
-              colorSpecFromRole(ColorRole::OnSecondary)
+              colorSpecFromRole(ColorRole::SecondaryContainer), colorSpecFromRole(ColorRole::OutlineVariant),
+              colorSpecFromRole(ColorRole::OnSecondaryContainer)
           ),
-          .hover =
-              makeState(colorSpecFromRole(ColorRole::Hover), clearColorSpec(), colorSpecFromRole(ColorRole::OnHover)),
+          .hover = filledHover(ColorRole::SecondaryContainer, ColorRole::OnSecondaryContainer),
           .pressed = makeState(
-              colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::Primary),
-              colorSpecFromRole(ColorRole::OnPrimary)
+              colorSpecFromRole(ColorRole::PrimaryContainer), colorSpecFromRole(ColorRole::Primary),
+              colorSpecFromRole(ColorRole::OnPrimaryContainer)
           ),
           .disabled = makeState(
               colorSpecFromRole(ColorRole::Secondary, kDisabledAlpha),
@@ -93,11 +157,13 @@ namespace {
       return Button::ButtonPalette{
           .borderWidth = Style::borderWidth,
           .normal = makeState(
-              colorSpecFromRole(ColorRole::Error), colorSpecFromRole(ColorRole::OutlineVariant),
+              colorSpecFromRole(ColorRole::ErrorContainer), colorSpecFromRole(ColorRole::Error),
+              colorSpecFromRole(ColorRole::OnErrorContainer)
+          ),
+          .hover = makeState(
+              colorSpecFromRole(ColorRole::Error), colorSpecFromRole(ColorRole::Error),
               colorSpecFromRole(ColorRole::OnError)
           ),
-          .hover =
-              makeState(colorSpecFromRole(ColorRole::Hover), clearColorSpec(), colorSpecFromRole(ColorRole::OnHover)),
           .pressed = makeState(
               colorSpecFromRole(ColorRole::Error), colorSpecFromRole(ColorRole::Error),
               colorSpecFromRole(ColorRole::OnError)
@@ -116,11 +182,10 @@ namespace {
               colorSpecFromRole(ColorRole::Surface), colorSpecFromRole(ColorRole::OutlineVariant),
               colorSpecFromRole(ColorRole::OnSurface)
           ),
-          .hover =
-              makeState(colorSpecFromRole(ColorRole::Hover), clearColorSpec(), colorSpecFromRole(ColorRole::OnHover)),
+          .hover = surfaceHover(colorSpecFromRole(ColorRole::Hover)),
           .pressed = makeState(
-              colorSpecFromRole(ColorRole::Primary), colorSpecFromRole(ColorRole::Primary),
-              colorSpecFromRole(ColorRole::OnPrimary)
+              colorSpecFromRole(ColorRole::PrimaryContainer), colorSpecFromRole(ColorRole::Primary),
+              colorSpecFromRole(ColorRole::OnPrimaryContainer)
           ),
           .disabled = makeState(
               colorSpecFromRole(ColorRole::Surface, kDisabledAlpha),
@@ -133,8 +198,7 @@ namespace {
       return Button::ButtonPalette{
           .borderWidth = 0.0F,
           .normal = makeState(clearColorSpec(), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)),
-          .hover =
-              makeState(colorSpecFromRole(ColorRole::Hover), clearColorSpec(), colorSpecFromRole(ColorRole::OnHover)),
+          .hover = surfaceHover(clearColorSpec()),
           .pressed = makeState(
               colorSpecFromRole(ColorRole::SurfaceContainer), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)
           ),
@@ -146,8 +210,7 @@ namespace {
       return Button::ButtonPalette{
           .borderWidth = 0.0F,
           .normal = makeState(clearColorSpec(), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)),
-          .hover =
-              makeState(colorSpecFromRole(ColorRole::Hover), clearColorSpec(), colorSpecFromRole(ColorRole::OnHover)),
+          .hover = surfaceHover(clearColorSpec()),
           .pressed = makeState(
               colorSpecFromRole(ColorRole::SurfaceContainer), clearColorSpec(), colorSpecFromRole(ColorRole::OnSurface)
           ),
@@ -158,17 +221,20 @@ namespace {
       return Button::ButtonPalette{
           .borderWidth = 0.0F,
           .normal = makeState(
-              colorSpecFromRole(ColorRole::Primary), clearColorSpec(), colorSpecFromRole(ColorRole::OnPrimary)
+              colorSpecFromRole(ColorRole::PrimaryContainer), clearColorSpec(),
+              colorSpecFromRole(ColorRole::OnPrimaryContainer)
           ),
           .hover = makeState(
-              colorSpecFromRole(ColorRole::Primary), clearColorSpec(), colorSpecFromRole(ColorRole::OnPrimary)
+              colorSpecFromRole(ColorRole::PrimaryContainer), clearColorSpec(),
+              colorSpecFromRole(ColorRole::OnPrimaryContainer)
           ),
           .pressed = makeState(
-              colorSpecFromRole(ColorRole::Primary), clearColorSpec(), colorSpecFromRole(ColorRole::OnPrimary)
+              colorSpecFromRole(ColorRole::PrimaryContainer), clearColorSpec(),
+              colorSpecFromRole(ColorRole::OnPrimaryContainer)
           ),
           .disabled = makeState(
-              colorSpecFromRole(ColorRole::Primary, kDisabledAlpha), clearColorSpec(),
-              colorSpecFromRole(ColorRole::OnPrimary)
+              colorSpecFromRole(ColorRole::PrimaryContainer, kDisabledAlpha), clearColorSpec(),
+              colorSpecFromRole(ColorRole::OnPrimaryContainer)
           ),
           .selected = std::nullopt,
       };
@@ -275,11 +341,27 @@ void Button::setText(std::string_view text) {
   ensureLabel();
   m_label->setText(text);
   m_label->setVisible(!text.empty());
+  syncIconTooltip();
 }
 
 void Button::setGlyph(std::string_view name) {
   ensureGlyph();
   m_glyph->setGlyph(name);
+  const auto* known = std::ranges::find(kIconNames, name, &std::pair<std::string_view, std::string_view>::first);
+  m_iconTooltipKey = known != std::ranges::end(kIconNames) ? known->second : std::string_view{};
+  syncIconTooltip();
+}
+
+void Button::syncIconTooltip() {
+  if (m_customTooltip || m_inputArea == nullptr) {
+    return;
+  }
+  const bool iconOnly = m_label == nullptr || !m_label->visible();
+  if (iconOnly && !m_iconTooltipKey.empty()) {
+    m_inputArea->setTooltip(i18n::tr(m_iconTooltipKey));
+  } else {
+    m_inputArea->clearTooltip();
+  }
 }
 
 void Button::setFontSize(float size) {
@@ -396,6 +478,7 @@ void Button::setBadgeFontSize(float size) {
 }
 
 void Button::setTooltip(std::string_view text) {
+  m_customTooltip = true;
   if (m_inputArea == nullptr) {
     return;
   }
@@ -641,9 +724,9 @@ void Button::resolveVisualStateColors(Color& targetBg, Color& targetBorder, Colo
     targetBorder = resolveColorSpec(m_palette.selected->border);
     targetLabel = resolveColorSpec(m_palette.selected->label);
   } else if (keyboardNavFocus) {
-    targetBg = resolveColorSpec(colorSpecFromRole(ColorRole::Secondary));
+    targetBg = resolveColorSpec(colorSpecFromRole(ColorRole::SecondaryContainer));
     targetBorder = resolveColorSpec(clearColorSpec());
-    targetLabel = resolveColorSpec(colorSpecFromRole(ColorRole::OnSecondary));
+    targetLabel = resolveColorSpec(colorSpecFromRole(ColorRole::OnSecondaryContainer));
   } else if (isHovered || isSelected) {
     targetBg = resolveColorSpec(m_palette.hover.bg);
     targetBorder = resolveColorSpec(m_palette.hover.border);
@@ -731,7 +814,7 @@ void Button::applyLabelMaxWidth(bool honorAssignedBox) {
   m_label->setMaxWidth(std::ceil(std::max(0.0F, maxBtnWidth - padding - glyphW)));
   // A budget without a line limit wraps instead of ellipsizing: Pango only draws the ellipsis
   // once the content exceeds an explicit line budget.
-  m_label->setMaxLines(1);
+  m_label->setMaxLines(m_labelMaxLines);
   m_label->setEllipsize(TextEllipsize::End);
 }
 

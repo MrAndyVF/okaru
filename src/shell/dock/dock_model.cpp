@@ -3,12 +3,15 @@
 #include "compositors/compositor_platform.h"
 #include "config/config_types.h"
 #include "core/log.h"
+#include "core/process/process.h"
+#include "i18n/i18n.h"
 #include "shell/dock/pinned_apps.h"
 #include "system/app_identity.h"
 #include "util/string_utils.h"
 #include "wayland/wayland_toplevels.h"
 
 #include <algorithm>
+#include <cstdlib>
 #include <unordered_map>
 
 namespace {
@@ -81,6 +84,30 @@ namespace shell::dock {
     return platform.enrichedWindowsForApp(std::string(idLower), std::string(wmClassLower), outputFilter);
   }
 
+  std::filesystem::path trashFilesDir() {
+    const char* data = std::getenv("XDG_DATA_HOME");
+    const char* home = std::getenv("HOME");
+    const std::filesystem::path base = data != nullptr && data[0] != '\0'
+        ? std::filesystem::path(data)
+        : std::filesystem::path(home != nullptr ? home : "") / ".local/share";
+    return base / "Trash" / "files";
+  }
+
+  DesktopEntry trashDesktopEntry() {
+    // shortcut: solo mira la papelera personal, no la de cada USB; usar trash:/// de GIO si hace falta.
+    std::error_code ec;
+    const bool full = std::filesystem::directory_iterator(trashFilesDir(), ec) != std::filesystem::directory_iterator{};
+    DesktopEntry entry;
+    entry.id = "okaru:trash";
+    entry.name = i18n::tr("dock.trash.title");
+    entry.icon = full ? "user-trash-full" : "user-trash";
+    entry.actions.push_back({.id = "open", .name = i18n::tr("dock.trash.open")});
+    if (full && process::commandExists("okaru-files")) {
+      entry.actions.push_back({.id = "empty", .name = i18n::tr("dock.trash.empty")});
+    }
+    return entry;
+  }
+
   DockSnapshot buildDockSnapshot(DockModelDependencies deps) {
     DockSnapshot snapshot;
     snapshot.output = deps.output;
@@ -102,6 +129,21 @@ namespace shell::dock {
     }
 
     std::vector<DesktopEntry> itemEntries = deps.pinnedEntries;
+    snapshot.pinnedCount = itemEntries.size();
+    if (deps.config.showRecents) {
+      // Con show_running apagado o filtrando por monitor, una app abierta que no toca mostrar no pasa por reciente.
+      for (const auto& recent : deps.recents) {
+        const bool shownRunning = compositorIdByEntryId.contains(recent.idLower);
+        const auto& all = desktopEntries();
+        const auto entry = std::ranges::find(all, recent.idLower, &DesktopEntry::idLower);
+        if ((recent.running && !shownRunning)
+            || entry == all.end()
+            || std::ranges::contains(itemEntries, entry->id, &DesktopEntry::id)) {
+          continue;
+        }
+        itemEntries.push_back(*entry);
+      }
+    }
     if (deps.config.showRunning) {
       for (const auto& run : resolvedRunning) {
         if (!alreadyListsResolvedEntry(itemEntries, run)) {
@@ -143,15 +185,23 @@ namespace shell::dock {
       snapshot.items.push_back(std::move(dockItem));
     }
 
+    if (deps.config.showTrash) {
+      DockItemModel trash;
+      trash.entry = trashDesktopEntry();
+      trash.idLower = trash.entry.id;
+      trash.trash = true;
+      snapshot.items.push_back(std::move(trash));
+    }
+
     return snapshot;
   }
 
   bool sameDockItemSet(const DockSnapshot& a, const DockSnapshot& b) {
-    if (a.items.size() != b.items.size()) {
+    if (a.items.size() != b.items.size() || a.pinnedCount != b.pinnedCount) {
       return false;
     }
     for (std::size_t i = 0; i < a.items.size(); ++i) {
-      if (a.items[i].entry.id != b.items[i].entry.id) {
+      if (a.items[i].entry.id != b.items[i].entry.id || a.items[i].entry.icon != b.items[i].entry.icon) {
         return false;
       }
       if (a.items[i].idLower != b.items[i].idLower) {

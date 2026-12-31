@@ -34,6 +34,7 @@ private:
   Label* m_tx = nullptr;
   Label* m_count = nullptr;
   std::string m_rowsKey;
+  std::string m_armed; // puerto que pide confirmación para detener su proceso
   int m_listener = 0;
   Timer m_timer;
 };

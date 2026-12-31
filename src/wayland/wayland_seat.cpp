@@ -10,6 +10,7 @@
 #include <linux/input-event-codes.h>
 #include <sys/mman.h>
 #include <unistd.h>
+#include <utility>
 #include <xkbcommon/xkbcommon-compose.h>
 #include <xkbcommon/xkbcommon-names.h>
 #include <xkbcommon/xkbcommon.h>
@@ -284,6 +285,9 @@ void WaylandSeat::handlePointerEnter(
   self->m_lastPointerX = wl_fixed_to_double(sx);
   self->m_lastPointerY = wl_fixed_to_double(sy);
   self->m_hasPointerPosition = true;
+  // OKARU — shortcut: Hyprland, al abrir un popup con el puntero fuera, entra en (-0.0078, -0.0078) y manda un primer
+  // motion con coordenadas de la superficie padre (resalta una fila al azar); quitarlo si Hyprland lo arregla.
+  self->m_skipGrabMotion = self->m_lastPointerX < 0.0 && self->m_lastPointerY < 0.0;
   self->m_pendingPointerEvents.push_back(
       PointerEvent{
           .type = PointerEvent::Type::Enter,
@@ -324,6 +328,9 @@ void WaylandSeat::handlePointerMotion(
     void* data, wl_pointer* /*pointer*/, std::uint32_t time, std::int32_t sx, std::int32_t sy
 ) {
   auto* self = static_cast<WaylandSeat*>(data);
+  if (std::exchange(self->m_skipGrabMotion, false)) {
+    return;
+  }
   self->m_lastPointerX = wl_fixed_to_double(sx);
   self->m_lastPointerY = wl_fixed_to_double(sy);
   self->m_hasPointerPosition = true;

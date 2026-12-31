@@ -6,10 +6,11 @@
 #include <cstdio>
 
 int main() {
-  const auto binds = okaru::hypr::parseBinds(R"lua(
+  const auto binds = okaru::hypr::parseBinds(
+      R"lua(
 local ipc = "okaru msg "
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("kitty --class kitty-floating btop"))
-hl.bind("SUPER + M", hl.dsp.exec_cmd("kitty --class kitty-floating btop"))
+hl.bind("SUPER + M", hl.dsp.exec_cmd("okaru-monitor"), { description = "System Monitor" })
 hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty --class kitty-floating"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("google-chrome-stable --ozone-platform=wayland"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("uwsm app -- okaru-files"))
@@ -19,13 +20,15 @@ hl.bind("SUPER + Y", hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + K", focus("u"))
 hl.bind("SUPER + G", hl.dsp.exec_cmd("gimp"), { description = "Gimp" })
-)lua", okaru::hypr::BindFile::Binds);
+)lua",
+      okaru::hypr::BindFile::Binds
+  );
 
   const auto items = okaru::launcher::curatedKeybinds(binds);
   const auto find = [&](std::string_view id) {
     return std::ranges::find(items, id, &okaru::launcher::KeybindItem::description);
   };
-  // btop tiene dos atajos: sale el más corto.
+  // El monitor tiene dos atajos (btop en una terminal y okaru-monitor): sale el más corto.
   assert(find("monitor") != items.end() && find("monitor")->keys == (std::vector<std::string>{"Super", "M"}));
   // El terminal no se confunde con btop (que también abre kitty).
   assert(find("terminal") != items.end() && find("terminal")->keys == (std::vector<std::string>{"Super", "T"}));

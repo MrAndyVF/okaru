@@ -53,9 +53,28 @@ namespace {
     expect(stats.sampledAtWall <= std::chrono::system_clock::now(), "sample wall time should not be in the future");
   }
 
+  void testReadableGpu() {
+    namespace fs = std::filesystem;
+    const fs::path root = fs::temp_directory_path() / "okaru-gpu-test";
+    fs::remove_all(root);
+    const auto card = [&root](const char* name, const char* driver) {
+      fs::create_directories(root / name / "device");
+      fs::create_symlink(fs::path("/drivers") / driver, root / name / "device" / "driver");
+    };
+    expect(!SystemMonitorService::hasReadableGpu(root), "a missing drm folder has no GPU");
+    card("card0", "virtio-pci");
+    card("card1-DP-1", "nvidia");
+    expect(!SystemMonitorService::hasReadableGpu(root), "a virtual card or a connector is not a readable GPU");
+    fs::create_directories(root / "card1"); // sin driver
+    card("card2", "nvidia");
+    expect(SystemMonitorService::hasReadableGpu(root), "a card with a known driver is a readable GPU");
+    fs::remove_all(root);
+  }
+
 } // namespace
 
 int main() {
+  testReadableGpu();
   SystemConfig::MonitorConfig config;
   config.cpuPollSeconds = 1.0F;
   config.gpuPollSeconds = 0.0F;

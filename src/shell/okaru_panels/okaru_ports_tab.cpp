@@ -123,6 +123,7 @@ void OkaruPortsTab::setActive(bool active) {
 }
 
 void OkaruPortsTab::onClose() {
+  m_armed.clear();
   if (m_listener != 0) {
     Scanner::instance().removeListener(m_listener);
     m_listener = 0;
@@ -158,7 +159,7 @@ void OkaruPortsTab::rebuildRows() {
     return;
   }
   const auto& scanner = Scanner::instance();
-  std::string key = scanner.failed() ? "!" : "";
+  std::string key = (scanner.failed() ? "!" : "") + m_armed + '|';
   for (const auto& l : scanner.listeners()) {
     key += l.key + ';';
   }
@@ -173,18 +174,16 @@ void OkaruPortsTab::rebuildRows() {
   m_count->setText(std::to_string(scanner.listeners().size()));
 
   if (scanner.listeners().empty()) {
-    m_rows->addChild(ui::column(
-        {.align = FlexAlign::Center, .gap = Style::spaceSm * scale, .paddingV = Style::spaceLg * scale},
-        ui::glyph({.glyph = "plug-connected-x", .glyphSize = 40.0F * scale,
-                   .color = colorSpecFromRole(ColorRole::OnSurfaceVariant)}),
-        ui::label({.text = i18n::tr(scanner.failed() ? "okaru.ports.scan-error" : "okaru.ports.none"),
-                   .fontSize = Style::fontSizeBody * scale, .color = colorSpecFromRole(ColorRole::OnSurfaceVariant)})
-    ));
+    m_rows->addChild(
+        control_center::makeEmptyState(
+            "plug-connected-x", i18n::tr(scanner.failed() ? "okaru.ports.scan-error" : "okaru.ports.none"), {}, scale
+        )
+    );
     return;
   }
 
   for (const Listener& l : scanner.listeners()) {
-    const ColorRole chip = l.localOnly ? ColorRole::OnSurfaceVariant : ColorRole::Tertiary;
+    const ColorRole chip = l.localOnly ? ColorRole::OnSurfaceVariant : ColorRole::Error;
     auto row = ui::row({
         .align = FlexAlign::Center,
         .gap = Style::spaceMd * scale,
@@ -224,20 +223,29 @@ void OkaruPortsTab::rebuildRows() {
               },
       }));
     }
-    row->addChild(ui::button({
-        .glyph = "x",
-        .glyphSize = Style::fontSizeBody * scale,
-        .variant = ButtonVariant::Ghost,
-        .tooltip = i18n::tr("okaru.ports.stop"),
-        .onClick =
-            [l] {
+    // Detener un proceso no se puede deshacer: el primer clic pide confirmación.
+    const bool armed = m_armed == l.key;
+    row->addChild(
+        ui::button({
+            .text = armed ? std::optional<std::string>(i18n::tr("okaru.ports.stop-confirm")) : std::nullopt,
+            .glyph = "player-stop",
+            .glyphSize = Style::fontSizeBody * scale,
+            .variant = armed ? ButtonVariant::Destructive : ButtonVariant::Ghost,
+            .tooltip = i18n::tr("okaru.ports.stop"),
+            .onClick = [this, l, armed] {
+              m_armed = armed ? std::string() : l.key;
+              PanelManager::instance().refresh();
+              if (!armed) {
+                return;
+              }
               process::RunCallbacks callbacks;
               callbacks.onExit = [](process::RunResult) {
                 DeferredCall::callLater([] { Scanner::instance().rescan(kStopRescanDelayMs); });
               };
               (void)process::runAsync(okaru::ports::stopCommand(l), std::move(callbacks));
             },
-    }));
+        })
+    );
     m_rows->addChild(std::move(row));
   }
 }

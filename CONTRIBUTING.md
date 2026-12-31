@@ -125,6 +125,17 @@ Do not patch vendored code under `third_party/` for OKARU behavior; local edits 
 
 Fills, tints, and borders use a palette role: `surface_container_low` to `surface_container_highest` for raised backgrounds, the `*_container` roles for tinted fills, and `outline_variant` for borders. Do not blend a role with a hardcoded alpha (`colorSpecFromRole(ColorRole::Primary, 0.16F)`) to get a color the palette does not have; if no role fits, propose a new one. Alpha is for real transparency only: shadows, scrims, overlays, disabled content, and hover or pressed state layers, ideally through a named `Style` constant. `just role-alpha-check` (run in CI) counts role-plus-literal-alpha uses and fails when the count goes up; after removing some, run `just role-alpha-update` to lower the baseline.
 
+### Visual hierarchy
+
+- Solid `primary` is for the main action of a view. Selection uses `primary_container` with `on_primary_container`; navigation adds an accent mark on the left (`Style::accentMarkWidth`).
+- Hover raises the surface (`surface_container_high` or `surface_container_highest`); it does not switch to an accent color.
+- Group settings under a title with an accent mark and separate rows with a hairline (`Style::hairlineWidth`). Do not nest framed cards.
+- Titles and labels use sentence case. Page titles use `Style::fontSizeDisplay`.
+- Panels start with icon, title, actions and close button. Pass `fitContent` to `OkaruTabPanel` unless the content fills a fixed area (media, calendar).
+- With nothing to show, use `control_center::makeEmptyState`: what happens, what to do and, when there is one, a button that does it.
+- Icon-only buttons need a name. `Button` adds a tooltip for common icons (`kIconNames`); set `.tooltip` when the icon means something else.
+- Actions that cannot be undone ask first in the same button: `control_center::setConfirmedClick`.
+
 ## Testing
 
 Unit tests are not required for every change. Choose the verification that exercises the changed behavior most directly, and describe it in the pull request's Testing section.

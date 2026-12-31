@@ -277,10 +277,11 @@ std::unique_ptr<Flex> SystemTab::create() {
 
     // GPU card
     {
+      m_gpuVisible = m_monitor != nullptr && m_monitor->hasGpu();
       auto card = ui::column({
           .out = &m_gpuCard,
           .flexGrow = 1.0F,
-          .visible = false,
+          .visible = m_gpuVisible,
           .configure = [sc, opacity = panelCardOpacity()](Flex& section) { applyGraphCardStyle(section, sc, opacity); },
       });
 
@@ -733,7 +734,8 @@ void SystemTab::updateGraphs(Renderer& renderer) {
     m_gpuGraph->setValues2(hasGpuVram ? std::move(gpuVram) : std::vector<float>{});
     m_gpuGraph->setValues3(hasGpuTemp ? std::move(gpuTemp) : std::vector<float>{});
     m_gpuGraph->sync(renderer);
-    const bool hasGpuData = hasGpuUsage || hasGpuVram || hasGpuTemp;
+    // Con GPU presente la tarjeta está desde el principio: si espera a los datos, aparece tarde y mueve a las demás.
+    const bool hasGpuData = hasGpuUsage || hasGpuVram || hasGpuTemp || m_monitor->hasGpu();
     if (hasGpuData != m_gpuVisible) {
       m_gpuVisible = hasGpuData;
       updateGpuVisibility();
@@ -841,9 +843,9 @@ void SystemTab::syncLabels() {
   }
   if (m_gpuUsageGroup != nullptr) {
     const bool hasUsageData = stats.gpuUsagePercent.has_value();
-    m_gpuUsageGroup->setVisible(hasUsageData);
-    if (hasUsageData && m_gpuUsageLabel != nullptr) {
-      m_gpuUsageLabel->setText(std::format("{:.0F}%", *stats.gpuUsagePercent));
+    m_gpuUsageGroup->setVisible(hasUsageData || (!stats.gpuTempC.has_value() && !stats.gpuVramUsedBytes.has_value()));
+    if (m_gpuUsageLabel != nullptr) {
+      m_gpuUsageLabel->setText(hasUsageData ? std::format("{:.0F}%", *stats.gpuUsagePercent) : "--");
     }
   }
   if (m_gpuVramGroup != nullptr) {

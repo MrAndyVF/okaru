@@ -119,13 +119,16 @@ constexpr Color brighten(const Color& color, float amount) {
   };
 }
 
-// Linear blend from a to b; t in [0,1].
+// Mezcla lineal de a a b; t en [0,1]. Cada color pesa según su opacidad: si no, al salir de "transparente"
+// (negro con alfa 0) la mitad de la animación se ve oscura.
 constexpr Color lerpColor(const Color& a, const Color& b, float t) {
+  const float alpha = a.a + (b.a - a.a) * t;
+  const float weight = alpha > 0.0F ? b.a * t / alpha : t;
   return Color{
-      .r = a.r + (b.r - a.r) * t,
-      .g = a.g + (b.g - a.g) * t,
-      .b = a.b + (b.b - a.b) * t,
-      .a = a.a + (b.a - a.a) * t,
+      .r = a.r + (b.r - a.r) * weight,
+      .g = a.g + (b.g - a.g) * weight,
+      .b = a.b + (b.b - a.b) * weight,
+      .a = alpha,
   };
 }
 

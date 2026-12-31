@@ -364,8 +364,8 @@ void RangeSlider::applyVisualState() {
 
   Color trackColor = resolved(ColorRole::OutlineVariant);
   Color fillColor = resolved(ColorRole::Primary);
-  Color thumbColor = resolved(ColorRole::OnPrimary);
-  Color thumbBorder = resolved(ColorRole::OutlineVariant);
+  Color thumbColor = resolved(ColorRole::OnSurface);
+  Color thumbBorder = resolved(ColorRole::Primary);
 
   m_lowThumb->setVisible(m_enabled);
   m_highThumb->setVisible(m_enabled);

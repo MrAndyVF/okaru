@@ -376,6 +376,7 @@ void SetupWizardPanel::create() {
     auto footer = ui::row({
         .align = FlexAlign::Center,
         .justify = FlexJustify::SpaceBetween,
+        .gap = Style::spaceMd * scale,
     });
 
     footer->addChild(makeLabel(

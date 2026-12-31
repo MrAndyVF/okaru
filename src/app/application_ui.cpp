@@ -69,6 +69,7 @@
 
 #include <chrono>
 #include <cstdint>
+#include <cstdio>
 #include <optional>
 #include <string_view>
 #include <utility>
@@ -607,9 +608,11 @@ void Application::initPanelManagerAndPanels() {
     const auto addTabPanel = [this, dashboard = controlCenterPanel.get()](
                                  const char* id, const char* titleKey, const char* glyph,
                                  const std::function<std::unique_ptr<Tab>()>& makeTab, float width = 460.0F,
-                                 float height = 560.0F
+                                 float height = 560.0F, bool fitContent = false
                              ) {
-      m_panelManager.registerPanel(id, std::make_unique<OkaruTabPanel>(titleKey, glyph, makeTab(), width, height));
+      m_panelManager.registerPanel(
+          id, std::make_unique<OkaruTabPanel>(titleKey, glyph, makeTab(), width, height, fitContent)
+      );
       dashboard->addDetail(id, titleKey, glyph, makeTab(), height);
     };
     addTabPanel(
@@ -632,19 +635,29 @@ void Application::initPanelManagerAndPanels() {
         },
         480.0F, 480.0F
     );
-    addTabPanel("okaru-media", "control-center.tabs.media", "music", [=, this] {
-      return std::make_unique<MediaTab>(
-          m_mprisService.get(), &m_httpClient, m_pipewireSpectrum.get(), &m_configService, wayland, renderContext
-      );
-    });
-    addTabPanel("okaru-network", "control-center.tabs.network", "wifi", [=, this] {
-      return std::make_unique<NetworkTab>(
-          m_networkService.get(), m_networkSecretAgent.get(), &m_externalIpService, m_modemManagerService.get()
-      );
-    });
-    addTabPanel("okaru-bluetooth", "control-center.tabs.bluetooth", "bluetooth", [=, this] {
-      return std::make_unique<BluetoothTab>(m_bluetoothService.get(), m_bluetoothAgent.get());
-    });
+    addTabPanel(
+        "okaru-media", "control-center.tabs.media", "music",
+        [=, this] {
+          return std::make_unique<MediaTab>(
+              m_mprisService.get(), &m_httpClient, m_pipewireSpectrum.get(), &m_configService, wayland, renderContext
+          );
+        },
+        640.0F, 560.0F
+    );
+    addTabPanel(
+        "okaru-network", "control-center.tabs.network", "wifi",
+        [=, this] {
+          return std::make_unique<NetworkTab>(
+              m_networkService.get(), m_networkSecretAgent.get(), &m_externalIpService, m_modemManagerService.get()
+          );
+        },
+        460.0F, 640.0F, true
+    );
+    addTabPanel(
+        "okaru-bluetooth", "control-center.tabs.bluetooth", "bluetooth",
+        [=, this] { return std::make_unique<BluetoothTab>(m_bluetoothService.get(), m_bluetoothAgent.get()); }, 460.0F,
+        640.0F, true
+    );
     addTabPanel(
         "okaru-calendar", "control-center.tabs.calendar", "calendar",
         [=, this] { return std::make_unique<CalendarTab>(&m_configService, &m_calendarService); }, 760.0F, 560.0F
@@ -653,23 +666,28 @@ void Application::initPanelManagerAndPanels() {
         "okaru-weather", "control-center.tabs.weather", "cloud",
         [=, this] { return std::make_unique<WeatherTab>(&m_weatherService, &m_configService); }, 680.0F, 560.0F
     ); // dos columnas: con 460 el pronóstico cortaba los días y la zona horaria partía en dos
-    addTabPanel("okaru-notifications", "control-center.tabs.notifications", "bell", [=, this] {
-      return std::make_unique<NotificationsTab>(&m_notificationManager, &m_compositorPlatform);
-    });
-    addTabPanel("okaru-monitor", "control-center.tabs.monitor", "brightness-half", [=, this] {
-      return std::make_unique<MonitorTab>(m_brightnessService.get(), &m_configService);
-    });
+    addTabPanel(
+        "okaru-notifications", "control-center.tabs.notifications", "bell",
+        [=, this] { return std::make_unique<NotificationsTab>(&m_notificationManager, &m_compositorPlatform); }, 460.0F,
+        640.0F, true
+    );
+    addTabPanel(
+        "okaru-monitor", "control-center.tabs.monitor", "brightness-half",
+        [=, this] { return std::make_unique<MonitorTab>(m_brightnessService.get(), &m_configService); }, 460.0F, 640.0F,
+        true
+    );
     addTabPanel(
         "okaru-system", "control-center.tabs.system", "activity",
         [=, this] { return std::make_unique<SystemTab>(m_systemMonitor.get()); }, 620.0F, 560.0F
     ); // dos columnas: con 460 «Recursos» cortaba la carga y los discos (/mnt/…)
     addTabPanel(
         "okaru-ports", "okaru.ports.title", "plug-connected", // OKARU
-        [=, this] { return std::make_unique<OkaruPortsTab>(m_systemMonitor.get()); }, 460.0F, 560.0F
+        [=, this] { return std::make_unique<OkaruPortsTab>(m_systemMonitor.get()); }, 560.0F, 640.0F, true
     );
-    addTabPanel("okaru-screen-time", "control-center.tabs.screen-time", "hourglass", [=, this] {
-      return std::make_unique<ScreenTimeTab>(&m_screenTimeService);
-    });
+    addTabPanel(
+        "okaru-screen-time", "control-center.tabs.screen-time", "hourglass",
+        [=, this] { return std::make_unique<ScreenTimeTab>(&m_screenTimeService); }, 460.0F, 640.0F, true
+    );
     addTabPanel(
         "okaru-phone", "okaru.phone.title", "device-mobile", // OKARU
         [=, this] {
@@ -677,19 +695,21 @@ void Application::initPanelManagerAndPanels() {
               m_kdeConnectService.get(), m_mprisService.get(), &m_configService, &m_asyncTextureCache
           );
         },
-        480.0F, 720.0F
+        480.0F, 720.0F, true
     );
     addTabPanel(
         "okaru-updates", "okaru.updates.title", "package", // OKARU
-        [] { return std::make_unique<OkaruUpdatesTab>(); }, 480.0F, 680.0F
+        [] { return std::make_unique<OkaruUpdatesTab>(); }, 480.0F, 680.0F, true
     );
     addTabPanel(
         "okaru-vpn", "okaru.vpn.title", "shield-lock", // OKARU: VPN nativa (antes el plugin vpn-manager)
-        [=, this] { return std::make_unique<VpnTab>(m_networkService.get(), &m_configService); }, 460.0F, 640.0F
+        [=, this] { return std::make_unique<VpnTab>(m_networkService.get(), &m_configService); }, 460.0F, 640.0F, true
     );
-    addTabPanel("okaru-power", "control-center.tabs.power", "bolt", [=, this] {
-      return std::make_unique<PowerTab>(m_upowerService.get(), m_powerProfilesService.get());
-    });
+    addTabPanel(
+        "okaru-power", "control-center.tabs.power", "bolt",
+        [=, this] { return std::make_unique<PowerTab>(m_upowerService.get(), m_powerProfilesService.get()); }, 460.0F,
+        640.0F, true
+    );
   }
   m_panelManager.registerPanel("control-center", std::move(controlCenterPanel));
   {
@@ -1055,7 +1075,7 @@ void Application::initBarDockAndLayout() {
 void Application::initWidgetControllersAndCallbacks() {
   auto shouldRefreshControlCenter = [this] { return m_panelManager.isOpenPanel("control-center"); };
 
-  m_dock.initialize(m_compositorPlatform, &m_configService, &m_renderContext);
+  m_dock.initialize(m_compositorPlatform, &m_configService, &m_renderContext, &m_fileWatcher);
   const DesktopWidgetScriptDeps desktopWidgetScriptDeps{
       .scriptApi = &m_scriptApi,
       .fileWatcher = &m_fileWatcher,
@@ -1216,6 +1236,16 @@ void Application::initWidgetControllersAndCallbacks() {
   m_screenCorners.initialize(m_wayland, &m_configService, &m_renderContext);
   m_hotCorners.initialize(m_wayland, &m_configService, &m_renderContext);
   m_cursorShake.initialize(m_wayland, &m_configService, &m_renderContext); // OKARU
+  // OKARU: hueco que ocupará la ventana que se arrastra contra un borde.
+  m_tilePreview.initialize(m_wayland, &m_renderContext);
+  if (m_okaruDesktop != nullptr) {
+    m_okaruDesktop->setPreviewCallback([this](std::string_view data) {
+      TilePreviewRect rect;
+      const bool valid =
+          std::sscanf(std::string(data).c_str(), "%d %d %d %d", &rect.x, &rect.y, &rect.width, &rect.height) == 4;
+      m_tilePreview.show(valid ? std::optional(rect) : std::nullopt);
+    });
+  }
 }
 
 TimeService::Precision Application::timePrecisionNeeded() const {

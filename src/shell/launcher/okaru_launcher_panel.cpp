@@ -205,9 +205,9 @@ namespace okaru::launcher {
   private:
     void paintBackground(bool selected, bool hovered) {
       if (selected) {
-        m_row->setFill(colorSpecFromRole(ColorRole::OnSurface, 0.10F));
+        m_row->setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
       } else if (hovered) {
-        m_row->setFill(colorSpecFromRole(ColorRole::OnSurface, 0.05F));
+        m_row->setFill(colorSpecFromRole(ColorRole::OnSurface, 0.08F));
       } else {
         m_row->clearFill();
       }
@@ -579,13 +579,16 @@ void OkaruLauncherPanel::create() {
       .adapter = m_adapter.get(),
       .flexGrow = 1.0F,
   }));
-  body->addChild(ui::label({
-      .out = &m_empty,
-      .text = tr("launcher.okaru.no-results"),
-      .fontSize = Style::fontSizeBody * scale,
-      .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-      .visible = false,
-  }));
+  body->addChild(
+      ui::label({
+          .out = &m_empty,
+          .text = tr("launcher.okaru.no-results"),
+          .fontSize = Style::fontSizeBody * scale,
+          .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+          .textAlign = TextAlign::Center,
+          .visible = false,
+      })
+  );
   m_expandable.push_back(container->addChild(std::move(body)));
   m_expandable.push_back(container->addChild(ui::separator({})));
   m_expandable.push_back(container->addChild(buildFooter(scale)));

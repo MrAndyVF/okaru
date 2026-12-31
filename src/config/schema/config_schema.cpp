@@ -2296,6 +2296,8 @@ namespace okaru::config::schema {
         field(&DockConfig::marginEdge, "margin_edge", kDockMarginEdgeRange),
         field(&DockConfig::shadow, "shadow"),
         field(&DockConfig::showRunning, "show_running"),
+        field(&DockConfig::showRecents, "show_recents"), // OKARU
+        field(&DockConfig::showTrash, "show_trash"),     // OKARU
         field(&DockConfig::autoHide, "auto_hide"),
         field(&DockConfig::smartAutoHide, "smart_auto_hide"),
         custom<DockConfig>(
@@ -2314,6 +2316,7 @@ namespace okaru::config::schema {
             [](toml::table& tbl, const DockConfig& in) { tbl.insert_or_assign("layer", in.layer); }
         ),
         field(&DockConfig::reserveSpace, "reserve_space"),
+        field(&DockConfig::desktopLayout, "desktop_layout"), // OKARU
         field(&DockConfig::activeScale, "active_scale", kDockActiveScaleRange),
         field(&DockConfig::inactiveScale, "inactive_scale", kDockInactiveScaleRange),
         field(&DockConfig::magnification, "magnification"),

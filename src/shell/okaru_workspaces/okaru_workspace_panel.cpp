@@ -141,6 +141,13 @@ void OkaruWorkspacePanel::rebuild() {
 
   auto title = ui::row({.align = FlexAlign::Center, .gap = Style::spaceSm * scale});
   title->addChild(
+      ui::glyph({
+          .glyph = icon.empty() ? std::string("layout-grid") : icon,
+          .glyphSize = Style::fontSizeTitle * scale,
+          .color = colorSpecFromRole(ColorRole::Primary),
+      })
+  );
+  title->addChild(
       settings::makeLabel(
           std::format("Workspace {}", m_id), Style::fontSizeTitle * scale, colorSpecFromRole(ColorRole::Primary),
           FontWeight::Bold

@@ -616,7 +616,7 @@ struct WindowSwitcher::Instance {
   std::vector<WindowSwitcherTile*> tiles;
   Label* counterLabel = nullptr;
   Box* countBackground = nullptr;
-  Label* emptyLabel = nullptr;
+  Flex* emptyState = nullptr;
   InputDispatcher inputDispatcher;
   WindowSwitcherStyleLayout styleLayout;
   AnimationManager::Id carouselAnimId = 0;
@@ -1262,15 +1262,12 @@ void WindowSwitcher::syncSelection(bool animate) {
   }
 
   m_instance->contentSyncPending = false;
-  if (m_instance->emptyLabel != nullptr) {
-    m_instance->emptyLabel->setVisible(m_windows.empty());
+  if (m_instance->emptyState != nullptr) {
+    m_instance->emptyState->setVisible(m_windows.empty());
   }
   if (m_instance->counterLabel != nullptr) {
-    if (m_windows.empty()) {
-      m_instance->counterLabel->setText(i18n::trp("window-switcher.count", 0));
-    } else {
-      m_instance->counterLabel->setText(std::to_string(m_selectedIndex + 1) + " / " + std::to_string(m_windows.size()));
-    }
+    m_instance->countBackground->setVisible(!m_windows.empty());
+    m_instance->counterLabel->setText(std::to_string(m_selectedIndex + 1) + " / " + std::to_string(m_windows.size()));
   }
 
   if (!animate || transitions.empty()) {
@@ -1738,10 +1735,10 @@ void WindowSwitcher::positionPanel(Instance& instance, float screenW, float scre
         (layout.countHeight - instance.counterLabel->height()) * 0.5F
     );
   }
-  if (instance.emptyLabel != nullptr) {
-    instance.emptyLabel->setPosition(
-        layout.stripX + (layout.stripWidth - instance.emptyLabel->width()) * 0.5F,
-        layout.stripY + (layout.stripHeight - instance.emptyLabel->height()) * 0.5F
+  if (instance.emptyState != nullptr) {
+    instance.emptyState->setPosition(
+        layout.stripX + (layout.stripWidth - instance.emptyState->width()) * 0.5F,
+        layout.stripY + (layout.stripHeight - instance.emptyState->height()) * 0.5F
     );
   }
 
@@ -1777,7 +1774,7 @@ void WindowSwitcher::positionPanel(Instance& instance, float screenW, float scre
         Surface::tessellateRoundedRect(blurX, blurY, blurW, blurH, Style::scaledRadiusXl(instance.uiLayoutScale));
     blurRects.insert(blurRects.end(), strips.begin(), strips.end());
   }
-  if (instance.countBackground != nullptr) {
+  if (instance.countBackground != nullptr && instance.countBackground->visible()) {
     float left = 0.0F;
     float top = 0.0F;
     float right = 0.0F;
@@ -1943,15 +1940,25 @@ void WindowSwitcher::buildScene(Instance& instance, std::uint32_t width, std::ui
   }
 
   panel->addChild(
-      ui::label({
-          .out = &instance.emptyLabel,
-          .text = i18n::tr("window-switcher.empty"),
-          .fontSize = Style::fontSizeBody * scale,
-          .color = colorSpecFromRole(ColorRole::OnSurface),
-          .textAlign = TextAlign::Center,
-          .visible = m_windows.empty(),
-          .participatesInLayout = false,
-      })
+      ui::column(
+          {
+              .out = &instance.emptyState,
+              .align = FlexAlign::Center,
+              .paddingV = Style::spaceMd * scale,
+              .paddingH = Style::spaceLg * scale,
+              .fill = colorSpecFromRole(ColorRole::Surface),
+              .radius = Style::scaledRadiusMd(scale),
+              .border = colorSpecFromRole(ColorRole::OutlineVariant),
+              .borderWidth = Style::borderWidth,
+              .visible = m_windows.empty(),
+              .participatesInLayout = false,
+          },
+          ui::label({
+              .text = i18n::tr("window-switcher.empty"),
+              .fontSize = Style::fontSizeBody * scale,
+              .color = colorSpecFromRole(ColorRole::OnSurface),
+          })
+      )
   );
 
   input->addChild(std::move(panel));

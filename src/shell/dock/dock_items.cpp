@@ -307,6 +307,9 @@ namespace {
   }
 
   [[nodiscard]] std::string dockItemTooltipText(const shell::dock::DockItemModel& model) {
+    if (model.instanceCount > 0) {
+      return {}; // OKARU: las miniaturas ya llevan el título de cada ventana
+    }
     const auto& entry = model.entry;
     std::string text = !entry.name.empty() ? entry.name : !entry.genericName.empty() ? entry.genericName : entry.id;
     if (model.minimizedCount != 0) {
@@ -517,6 +520,7 @@ namespace shell::dock {
       instance.row = nullptr;
     }
     instance.items.clear();
+    instance.separatorMain = 0;
     instance.launcherArea = nullptr;
     instance.launcherIconNode = nullptr;
     instance.launcherVisualScale = -1.0F;
@@ -538,18 +542,27 @@ namespace shell::dock {
 
     // Reserve up-front so emplace_back never reallocates while lambdas hold raw pointers.
     instance.items.reserve(itemModels.size());
-    const std::size_t pinnedCount = cfg.pinned.size();
+    const std::size_t pinnedCount = snapshot.pinnedCount;
 
     for (std::size_t itemIndex = 0; itemIndex < itemModels.size(); ++itemIndex) {
       const auto& model = itemModels[itemIndex];
       auto& item = instance.items.emplace_back();
-      DockItemAction action{
-          .entry = model.entry,
-          .idLower = model.idLower,
-          .startupWmClassLower = model.startupWmClassLower,
-          .windowLookupIdLower = model.windowLookupIdLower,
-          .windowLookupWmClassLower = model.windowLookupWmClassLower,
-      };
+      auto action = makeItemAction(model);
+
+      if (itemIndex == snapshot.pinnedCount && (itemIndex > 0 || launcherPosition == DockLauncherPosition::Start)) {
+        // OKARU: a un lado las fijadas; al otro, las recientes, las abiertas sin fijar y la papelera.
+        const float length = std::round(iSize * 0.7F);
+        constexpr auto kThickness = static_cast<float>(kDockSeparatorThickness);
+        instance.row->addChild(
+            ui::box({
+                .fill = colorSpecFromRole(ColorRole::OutlineVariant),
+                .radius = 0.0F,
+                .width = vert ? length : kThickness,
+                .height = vert ? kThickness : length,
+            })
+        );
+        instance.separatorMain = kDockSeparatorThickness + cfg.itemSpacing;
+      }
 
       const float cellMain = iSize + 2.0F * kCellPad;
       const float cellCross = iSize + 2.0F * kCellPad;
@@ -569,7 +582,7 @@ namespace shell::dock {
           iconPath = internal->iconPath;
         }
       }
-      if (iconPath.empty()) {
+      if (iconPath.empty() && !model.trash) {
         iconPath = deps.iconResolver.resolve("application-x-executable", iconDecodeTarget);
       }
       auto iconImg = ui::image({
@@ -590,7 +603,7 @@ namespace shell::dock {
       } else {
         item.iconGlyph = static_cast<Glyph*>(areaNode->addChild(
             ui::glyph({
-                .glyph = "app-window",
+                .glyph = model.trash ? "trash" : "app-window",
                 .glyphSize = iSize,
                 .color = colorSpecFromRole(ColorRole::OnSurface),
                 .width = iSize,
@@ -675,7 +688,7 @@ namespace shell::dock {
 
       item.tooltipText = dockItemTooltipText(model);
       configureDockTooltip(*areaNode, cfg, item.tooltipText);
-      areaNode->setAcceptedButtons(InputArea::buttonMask({BTN_LEFT, BTN_RIGHT}));
+      areaNode->setAcceptedButtons(InputArea::buttonMask({BTN_LEFT, BTN_RIGHT, BTN_MIDDLE}));
       const bool itemPinned = itemIndex < pinnedCount;
       areaNode->setOnPress([instPtr, clickContext, itemIndex, itemPinned](const InputArea::PointerData& d) {
         if (d.button != BTN_LEFT) {
@@ -741,10 +754,22 @@ namespace shell::dock {
           clickContext->callbacks.beginDrag(*instPtr, itemIndex, mainPos);
         }
       });
+      areaNode->setOnEnter([action, instPtr, clickContext, area = areaNode.get()](const InputArea::PointerData&) {
+        clickContext->callbacks.hoverItem(*instPtr, action, area);
+      });
+      areaNode->setOnLeave([action, instPtr, clickContext] {
+        clickContext->callbacks.hoverItem(*instPtr, action, nullptr);
+      });
       areaNode->setOnClick([action = std::move(action), instPtr, clickContext](const InputArea::PointerData& d) {
         if (d.button == BTN_RIGHT) {
           if (clickContext->callbacks.openItemMenu) {
             clickContext->callbacks.openItemMenu(*instPtr, action);
+          }
+          return;
+        }
+        if (d.button == BTN_MIDDLE) {
+          if (clickContext->callbacks.launchNew) {
+            clickContext->callbacks.launchNew(*instPtr, action);
           }
           return;
         }
@@ -1188,6 +1213,34 @@ namespace shell::dock {
   }
 
   // ── Drag-to-reorder ──────────────────────────────────────────────────────────
+
+  std::size_t itemIndexAt(const DockInstance& instance, float sceneX, float sceneY) {
+    for (std::size_t i = 0; i < instance.items.size(); ++i) {
+      const auto* area = instance.items[i].area;
+      float x = 0.0F;
+      float y = 0.0F;
+      if (area != nullptr
+          && Node::mapFromScene(area, sceneX, sceneY, x, y)
+          && x >= 0.0F
+          && y >= 0.0F
+          && x < area->width()
+          && y < area->height()) {
+        return i;
+      }
+    }
+    return std::string::npos;
+  }
+
+  DockItemAction makeItemAction(const DockItemModel& model) {
+    return {
+        .entry = model.entry,
+        .idLower = model.idLower,
+        .startupWmClassLower = model.startupWmClassLower,
+        .windowLookupIdLower = model.windowLookupIdLower,
+        .windowLookupWmClassLower = model.windowLookupWmClassLower,
+        .trash = model.trash,
+    };
+  }
 
   std::size_t computeDragTargetIndex(const DockInstance& instance, const DockConfig& cfg, float mainPos) {
     const std::size_t pinnedCount = cfg.pinned.size();

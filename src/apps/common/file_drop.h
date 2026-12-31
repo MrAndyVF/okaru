@@ -44,6 +44,9 @@ namespace okaru::apps {
     // Con la posición (coordenadas de la superficie) y si el arrastre salió de esta misma app.
     using DropAtFn = std::function<void(std::vector<std::string> paths, float x, float y, bool own)>;
     using MotionFn = std::function<void(float x, float y)>;
+    // Al soltar, antes de leer los datos (que pueden tardar): devuelve quién recibirá las rutas.
+    using ClaimFn = std::function<DropFn()>;
+    using AcceptFn = std::function<bool(wl_surface* surface)>;
     // Prepara lo que se arrastra (p. ej. extraerlo) y llama a `ready` al terminar, en el hilo de la interfaz:
     // recién entonces el destino recibe las rutas (ninguna con ready(false): falló o se canceló). Puede tardar lo
     // que haga falta (el destino espera); hay que llamarlo siempre.
@@ -61,6 +64,11 @@ namespace okaru::apps {
     void setOnDropAt(DropAtFn callback) { m_onDropAt = std::move(callback); }
     // Mientras se arrastra encima (para resaltar destinos); (-1, -1) al salir.
     void setOnMotion(MotionFn callback) { m_onMotion = std::move(callback); }
+    void setOnClaim(ClaimFn callback) { m_onClaim = std::move(callback); }
+    // Para quien tiene varias superficies (la shell): en cuáles se puede soltar. Sin esto, en todas.
+    void setAccept(AcceptFn callback) { m_accept = std::move(callback); }
+    // La superficie bajo el arrastre.
+    [[nodiscard]] wl_surface* surface() const noexcept { return m_surface; }
     // Empieza a arrastrar `uris` (file://…) desde `origin`; `serial` es el del clic que lo inició.
     // `prepare` corre una vez, cuando el destino pide los datos (al soltar): p. ej. extraer lo que se arrastra.
     bool startDrag(
@@ -76,7 +84,7 @@ namespace okaru::apps {
     void onBindIconGlobals(wl_compositor* compositor, wl_shm* shm);
     void onOffer(wl_data_offer* offer);
     void onOfferMime(wl_data_offer* offer, const char* mime);
-    void onEnter(unsigned serial, wl_data_offer* offer, float x, float y);
+    void onEnter(unsigned serial, wl_surface* surface, wl_data_offer* offer, float x, float y);
     void onMotionAt(float x, float y);
     void onLeave();
     void onDrop();
@@ -84,7 +92,7 @@ namespace okaru::apps {
 
   private:
     void dropOffer(wl_data_offer* offer);
-    void deliver(std::vector<std::string> paths, float x, float y, bool own);
+    void deliver(std::vector<std::string> paths, float x, float y, bool own, const DropFn& claimed);
     [[nodiscard]] wl_surface* createIconSurface(const DragIcon& icon);
     void destroyIconSurface();
 
@@ -97,6 +105,9 @@ namespace okaru::apps {
     DropFn m_onDrop;
     DropAtFn m_onDropAt;
     MotionFn m_onMotion;
+    ClaimFn m_onClaim;
+    AcceptFn m_accept;
+    wl_surface* m_surface = nullptr;
     float m_lastX = -1.0F;
     float m_lastY = -1.0F;
     wl_data_source* m_source = nullptr;

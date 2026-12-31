@@ -88,7 +88,6 @@ private:
   Button* m_closeButton = nullptr;
   Input* m_filterInput = nullptr;
   VirtualGridView* m_listGrid = nullptr;
-  Label* m_listEmptyLabel = nullptr;
   std::unique_ptr<ClipboardListAdapter> m_listAdapter;
   std::vector<std::size_t> m_filteredIndices;
   std::string m_filterQuery;

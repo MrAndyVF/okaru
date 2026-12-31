@@ -1,7 +1,7 @@
 #pragma once
 
-// OKARU: fila de pestañas de las apps (okaru-edit, okaru-pdf): todas del mismo ancho (hasta 240 px), nombre centrado,
-// X en su recuadro a la derecha que se oscurece al pasar el puntero.
+// OKARU: fila de pestañas de las apps (okaru-files, okaru-edit, okaru-pdf): se reparten todo el ancho por igual, nombre
+// centrado, X en su recuadro a la derecha que se oscurece al pasar el puntero. El clic central también cierra.
 
 #include <cstddef>
 #include <functional>

@@ -3,6 +3,7 @@
 #include "application_internal.h"
 #include "cli/schema_msg.h"
 #include "compositors/hyprland/hyprland_runtime.h"    // OKARU
+#include "compositors/hyprland/okaru_hypr_desktop.h"  // OKARU
 #include "compositors/hyprland/okaru_hypr_layouts.h" // OKARU
 #include "config/config_types.h"
 #include "core/log.h"
@@ -431,18 +432,25 @@ void Application::initIpc() {
       return "error: hypr-layout needs Hyprland\n";
     }
     const bool perWorkspace = m_configService.config().shell.layoutPerWorkspace;
-    const auto result = okaru::hypr::setLayout(runtime, words.empty() ? "next" : words.front(), perWorkspace);
+    const auto desktop = okaru::hypr::desktopMode(m_configService.config().dock);
+    const auto result = okaru::hypr::setLayout(runtime, words.empty() ? "next" : words.front(), perWorkspace, desktop);
     if (result.layout.empty()) {
       return "error: " + result.error + "\n";
     }
+    if (desktop.available && result.desktopByDefault != desktop.byDefault) {
+      m_configService.setOverride({"dock", "desktop_layout"}, result.desktopByDefault);
+    }
     m_bar.refresh();
-    m_osdOverlay.show(OsdContent{
-        .kind = OsdKind::HyprLayout,
-        .icon = std::string(okaru::hypr::layoutGlyph(result.layout)),
-        .value = i18n::tr("okaru.hypr-layout." + result.layout) + " · "
-            + i18n::tr(perWorkspace ? "okaru.hypr-layout.scope-workspace" : "okaru.hypr-layout.scope-global"),
-        .showProgress = false,
-    });
+    m_osdOverlay.show(
+        OsdContent{
+            .kind = OsdKind::HyprLayout,
+            .icon = std::string(okaru::hypr::layoutGlyph(result.layout)),
+            .value = i18n::tr(okaru::hypr::layoutNameKey(result.layout))
+                + " · "
+                + i18n::tr(perWorkspace ? "okaru.hypr-layout.scope-workspace" : "okaru.hypr-layout.scope-global"),
+            .showProgress = false,
+        }
+    );
     return result.error.empty() ? "ok\n" : "error: " + result.error + "\n";
   });
 

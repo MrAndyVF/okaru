@@ -1,5 +1,6 @@
 #include "ui/controls/list_editor.h"
 
+#include "i18n/i18n.h"
 #include "ui/builders.h"
 #include "ui/palette.h"
 #include "ui/style.h"
@@ -251,11 +252,16 @@ void ListEditor::rebuildRows() {
 }
 
 void ListEditor::addGhostIconButton(Flex& row, std::string_view glyph, float size, std::function<void()> callback) {
+  // En una lista las flechas reordenan y la ✕ quita el elemento.
+  const char* action = glyph == "chevron-up" ? "ui.controls.icon-button.move-up"
+      : glyph == "chevron-down"              ? "ui.controls.icon-button.move-down"
+                                             : "ui.controls.icon-button.remove";
   row.addChild(
       ui::button({
           .glyph = std::string(glyph),
           .glyphSize = size,
           .variant = ButtonVariant::Ghost,
+          .tooltip = i18n::tr(action),
           .minWidth = kItemRowHeight * m_scale,
           .minHeight = kItemRowHeight * m_scale,
           .padding = Style::spaceXs * m_scale,

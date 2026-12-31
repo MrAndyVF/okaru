@@ -947,20 +947,14 @@ namespace {
   private:
     void applyState() {
       if (pressed()) {
-        setFill(colorSpecFromRole(ColorRole::Primary));
-        setBorder(colorSpecFromRole(ColorRole::Primary), Style::borderWidth);
+        setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
         if (m_title != nullptr) {
-          m_title->setColor(colorSpecFromRole(ColorRole::OnPrimary));
+          m_title->setColor(colorSpecFromRole(ColorRole::OnPrimaryContainer));
         }
         return;
       }
 
-      setFill(colorSpecFromRole(ColorRole::Surface));
-      if (hovered()) {
-        setBorder(colorSpecFromRole(ColorRole::Primary), Style::borderWidth);
-      } else {
-        clearBorder();
-      }
+      setFill(colorSpecFromRole(hovered() ? ColorRole::SurfaceContainerHighest : ColorRole::Surface));
       if (m_title != nullptr) {
         m_title->setColor(colorSpecFromRole(ColorRole::OnSurface));
       }
@@ -1105,6 +1099,7 @@ namespace {
               .glyph = "headphones",
               .glyphSize = Style::fontSizeBody * scale,
               .variant = ButtonVariant::Ghost,
+              .tooltip = i18n::tr("ui.controls.icon-button.routing"),
               .minWidth = Style::controlHeightSm * scale,
               .minHeight = Style::controlHeightSm * scale,
               .padding = Style::spaceXs * scale,
@@ -1408,33 +1403,8 @@ namespace {
     return sorted;
   }
 
-  void addEmptyState(Flex& parent, const std::string& title, const std::string& body, float scale) {
-    parent.addChild(
-        ui::column(
-            {
-                .align = FlexAlign::Start,
-                .gap = Style::spaceXs * scale,
-                .padding = Style::spaceMd * scale,
-                .configure =
-                    [scale](Flex& card) {
-                      card.setRadius(Style::scaledRadiusMd(scale));
-                      card.setFill(colorSpecFromRole(ColorRole::Surface));
-                      card.clearBorder();
-                    },
-            },
-            ui::label({
-                .text = title,
-                .fontSize = Style::fontSizeBody * scale,
-                .fontWeight = FontWeight::Bold,
-                .color = colorSpecFromRole(ColorRole::OnSurface),
-            }),
-            ui::label({
-                .text = body,
-                .fontSize = Style::fontSizeCaption * scale,
-                .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-            })
-        )
-    );
+  void addEmptyState(Flex& parent, const std::string& title, const std::string& body, float scale, bool input = false) {
+    parent.addChild(control_center::makeEmptyState(input ? "microphone-off" : "volume-off", title, body, scale));
   }
 
   std::string deviceListKey(const std::vector<AudioNode>& devices) {
@@ -1901,14 +1871,14 @@ void AudioTab::syncDeviceRows(Renderer& renderer) {
   if (m_audio == nullptr) {
     addEmptyState(
         *m_deviceRowsList, i18n::tr("control-center.audio.unavailable-title"),
-        i18n::tr("control-center.audio.unavailable-body"), scale
+        i18n::tr("control-center.audio.unavailable-body"), scale, input
     );
   } else if (devices.empty()) {
     addEmptyState(
         *m_deviceRowsList,
         i18n::tr(input ? "control-center.audio.no-input-devices" : "control-center.audio.no-output-devices"),
         i18n::tr(input ? "control-center.audio.no-input-devices-body" : "control-center.audio.no-output-devices-body"),
-        scale
+        scale, input
     );
   }
   for (const auto& device : devices) {
@@ -2682,7 +2652,7 @@ void AudioTab::rebuildLists(Renderer& renderer) {
     );
     addEmptyState(
         *m_inputList, i18n::tr("control-center.audio.unavailable-title"),
-        i18n::tr("control-center.audio.unavailable-body"), scale
+        i18n::tr("control-center.audio.unavailable-body"), scale, true
     );
     m_lastOutputWidth = outputWidth;
     m_lastInputWidth = inputWidth;
@@ -2730,7 +2700,7 @@ void AudioTab::rebuildLists(Renderer& renderer) {
   if (state.sources.empty()) {
     addEmptyState(
         *m_inputList, i18n::tr("control-center.audio.no-input-devices"),
-        i18n::tr("control-center.audio.no-input-devices-body"), scale
+        i18n::tr("control-center.audio.no-input-devices-body"), scale, true
     );
   } else {
     for (const auto& source : sortedDevices(availableDevices(state.sources, state.defaultSourceId))) {

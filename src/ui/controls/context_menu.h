@@ -50,6 +50,9 @@ public:
   void setOnSubmenuOpen(std::function<void(const ContextMenuControlEntry&, float rowCenterY)> onSubmenuOpen);
   void setRedrawCallback(std::function<void()> redrawCallback);
 
+  // Sin opción resaltada: así se abre el menú, hasta que el puntero entre en una fila o se usen las flechas.
+  static constexpr std::size_t kNoHighlight = static_cast<std::size_t>(-1);
+
   void setHighlightedIndex(std::size_t index);
   [[nodiscard]] bool moveHighlight(int delta);
   [[nodiscard]] bool activateHighlighted();
@@ -79,12 +82,11 @@ private:
   void rebuild(Renderer& renderer);
   void rebuildRows(Renderer& renderer);
   void applyHighlightVisuals();
-  [[nodiscard]] std::size_t firstInteractiveIndex() const noexcept;
 
   std::vector<ContextMenuControlEntry> m_entries;
   std::vector<RowVisual> m_rows;
   std::size_t m_maxVisible = 14;
-  std::size_t m_highlightedIndex = 0;
+  std::size_t m_highlightedIndex = kNoHighlight;
   float m_menuWidth = 246.0F;
   float m_contentScale = 1.0F;
   ContextSubmenuDirection m_submenuDirection = ContextSubmenuDirection::Right;

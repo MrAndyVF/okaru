@@ -489,6 +489,7 @@ namespace {
               .glyph = "close",
               .glyphSize = Style::fontSizeCaption,
               .variant = ButtonVariant::Ghost,
+              .tooltip = i18n::tr("ui.controls.icon-button.remove"),
               .minWidth = Style::controlHeightSm,
               .minHeight = Style::controlHeightSm,
               .onClick = [editor, key, entries, entryKey] mutable {

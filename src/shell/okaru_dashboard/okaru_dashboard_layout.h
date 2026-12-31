@@ -29,7 +29,6 @@ namespace okaru::dashboard {
   [[nodiscard]] int span(CardSize size) noexcept;
   [[nodiscard]] std::optional<CardSize> parseSize(std::string_view name) noexcept;
   [[nodiscard]] std::string_view sizeName(CardSize size) noexcept;
-  [[nodiscard]] std::string_view sizeLetter(CardSize size) noexcept;
 
   // Tarjetas propias en el orden del catálogo de "Agregar" (sin la entrada genérica de acceso directo).
   [[nodiscard]] const std::vector<CardKind>& builtinCardKinds();
@@ -40,8 +39,6 @@ namespace okaru::dashboard {
 
   // Tamaño válido para el tipo: el pedido si está permitido, si no el primero permitido.
   [[nodiscard]] CardSize normalizeSize(std::string_view type, std::string_view size);
-  // Siguiente tamaño permitido (cíclico).
-  [[nodiscard]] CardSize nextSize(std::string_view type, CardSize current);
   // Tamaño al agregar: mediano si se puede, si no el primero permitido.
   [[nodiscard]] CardSize defaultSize(std::string_view type);
 

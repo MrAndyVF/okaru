@@ -59,6 +59,7 @@ private:
   void buildPeripheralsCard(Flex& root, float scale);
 
   void syncBatteryStatus();
+  void syncEmptyState();
   void rebuildChargeLimits();
   void syncPowerProfiles();
   void syncBatteryHealth();
@@ -68,6 +69,7 @@ private:
   PowerProfilesService* m_powerProfiles = nullptr;
 
   Flex* m_root = nullptr;
+  Flex* m_emptyState = nullptr;
 
   // Battery status
   Flex* m_statusCard = nullptr;

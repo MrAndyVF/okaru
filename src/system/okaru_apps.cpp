@@ -19,6 +19,7 @@ namespace okaru::apps {
     namespace fs = std::filesystem;
 
     constexpr std::string_view kDefaultsGroup = "[Default Applications]";
+    constexpr std::string_view kDesktopSuffix = ".desktop";
     constexpr std::string_view kEntryGroup = "[Desktop Entry]";
     constexpr std::string_view kHiddenMark = "X-Okaru-Hidden=true";
     constexpr std::string_view kCopyMark = "X-Okaru-Copy=true";
@@ -262,7 +263,9 @@ namespace okaru::apps {
 
   std::string DefaultsSnapshot::get(std::string_view mime) const {
     for (const auto& text : texts) {
-      if (std::string id = defaultInText(text, mime); !id.empty()) {
+      // Los archivos guardan "app.desktop" y DesktopEntry::id es "app"; sin la extensión, el sistema ignora la entrada.
+      if (std::string id = defaultInText(text, mime); id.ends_with(kDesktopSuffix)) {
+        id.resize(id.size() - kDesktopSuffix.size());
         return id;
       }
     }
@@ -316,7 +319,8 @@ namespace okaru::apps {
 
   std::optional<std::string> setDefault(const std::vector<std::string>& mimes, std::string_view desktopId) {
     const fs::path path = configHome() + "/mimeapps.list";
-    return writeFileAtomic(path, setDefaultsInText(readFile(path), mimes, desktopId));
+    const std::string file = desktopId.empty() ? std::string() : std::string(desktopId) + std::string(kDesktopSuffix);
+    return writeFileAtomic(path, setDefaultsInText(readFile(path), mimes, file));
   }
 
   void extensionsFromGlobs(std::string_view globs, std::string_view mime, std::vector<std::string>& out) {

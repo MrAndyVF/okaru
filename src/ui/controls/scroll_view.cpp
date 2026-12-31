@@ -562,6 +562,10 @@ void ScrollView::doLayout(Renderer& renderer) {
   }
 }
 
+float ScrollView::naturalHeight() const noexcept {
+  return m_content->height() + (m_viewportPaddingV + m_backgroundBorderWidth) * 2.0F;
+}
+
 LayoutSize ScrollView::doMeasure(Renderer& renderer, const LayoutConstraints& constraints) {
   return measureByLayout(renderer, constraints);
 }

@@ -70,9 +70,9 @@ hl.bind("SUPER + E", hl.dsp.exec_cmd("okaru-files"))
 --[en] The system's default browser (Settings → Applications).
 hl.bind("SUPER + B", hl.dsp.exec_cmd([[gtk-launch "$(xdg-settings get default-web-browser)"]]), { description = "Web browser" })
 hl.bind("SUPER + ALT + F", hl.dsp.exec_cmd("okaru-fastfetch"), { description = "Fastfetch" })
-hl.bind("SUPER + M", hl.dsp.exec_cmd("foot --app-id foot-floating btop"), { description = "btop++" })
-hl.bind("CTRL + ALT + M", hl.dsp.exec_cmd("foot --app-id foot-floating btop"), { description = "btop++" })
-hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("foot --app-id foot-floating btop"), { description = "btop++" })
+hl.bind("SUPER + M", hl.dsp.exec_cmd("okaru-monitor"), { description = "System Monitor" })
+hl.bind("CTRL + ALT + M", hl.dsp.exec_cmd("okaru-monitor"), { description = "System Monitor" })
+hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("okaru-monitor"), { description = "System Monitor" })
 
 -- === OKARU ===
 hl.bind("SUPER + space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))

@@ -98,6 +98,7 @@ void DesktopCalendarWidget::create() {
           .out = &m_previousButton,
           .glyph = Style::rtl() ? "chevron-right" : "chevron-left",
           .variant = ButtonVariant::Ghost,
+          .tooltip = i18n::tr("ui.controls.icon-button.previous"),
           .onClick = [this] { changeMonthBy(-1); },
       })
   );
@@ -122,6 +123,7 @@ void DesktopCalendarWidget::create() {
           .out = &m_nextButton,
           .glyph = Style::rtl() ? "chevron-left" : "chevron-right",
           .variant = ButtonVariant::Ghost,
+          .tooltip = i18n::tr("ui.controls.icon-button.next"),
           .onClick = [this] { changeMonthBy(1); },
       })
   );
