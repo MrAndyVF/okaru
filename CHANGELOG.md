@@ -10,6 +10,133 @@ Cada versión tiene una sección en inglés y otra en español, separadas por ti
 (comportamiento, empaquetado o funcionamiento interno). Los grupos vacíos se omiten. El flujo de publicación
 copia la sección de la versión etiquetada en su release de GitHub, y Ajustes → Inicio enlaza a él.
 
+## [1.5.0] - 2026-12-31
+
+### English
+
+#### Features
+- **System Monitor** (`okaru-monitor`), a new app with the look of the System panel: CPU, memory, GPU, network, cores and
+  disks at a glance, and the list of processes, to search, sort, terminate or kill them.
+- **Desktop layout with the dock** (Hyprland): while the dock is on in any monitor, windows float and stack like on a
+  classic desktop and never end up over or under the dock or the bar. Click to focus and resize from the borders. It is
+  the default with the dock and one more layout in the switcher (Super+Alt+Space).
+  - **Turning the dock off brings your tiling back**: windows return to your layout in the order you saw them, and the
+    ones whose rule floats, sizes or maximizes them go back to it. Focus and full screen are kept both ways.
+  - **Snapping**: drag a window to the middle of a side for that half, or to its upper or lower part for a quarter. The
+    bar gives the top half (its ends, the quarters) and the dock the bottom half; pushing against the top edge fills the
+    whole area. A preview shows where it will land, and dragging the window away gives it back its size.
+  - **Shared borders**: resizing a snapped window also resizes the ones next to it, and the gap stays the same.
+  - **Every app opens the same way**: at the default size, even if you resized it last time. Window rules that set a size
+    or maximize only apply in the other layouts.
+- **Window previews in the dock**: rest the pointer on an open app to see its windows; click one to go to it or close it
+  from there.
+- **Drop files on the dock**: on the trash to delete them, or on an app to open them with it.
+- **Terminate Process** and **Kill Process** in the dock menu of an open app (Hyprland), for the ones that stop
+  responding.
+- **Dock separator, recent apps and trash**: after the pinned apps, a thin line and then the last apps you used, the open
+  ones and the trash, whose icon shows whether it has something in it. Its menu opens or empties it, with confirmation.
+  Both parts can be turned off in Settings → Dock. Middle click, or **New Window** in the menu, opens another window of
+  the app.
+- **Separator widget** for the bar: a thin line between widgets, instead of a text widget with a "|".
+
+#### Changes
+- **Super+M, Ctrl+Alt+M and Ctrl+Alt+Delete open the System Monitor** instead of btop, also when updating, unless you had
+  changed those shortcuts.
+- **Updating also brings the new default window rules** (Hyprland and Niri), such as the System Monitor one, which opens
+  like btop. They used to come only with the installer. Rules you edited stay as they are and the ones you delete do not
+  come back.
+- **Settings redesigned**, inspired by [Atmos](https://github.com/csfh/atmos): full-height sidebar with your profile, top
+  bar with path and search, large page titles, and settings in open groups split by thin lines instead of nested cards.
+  In narrow windows the sidebar becomes icons only. Selectors with four or more options go below their text.
+- **Quieter controls in the shell and every app**: selection uses the soft accent tone, hover only lifts the surface, and
+  solid accent is kept for the main action. Destructive and secondary buttons are toned down the same way. The chosen
+  tab also has an accent line, so it stands out in light themes and translucent windows.
+- **Control center editing**: compact tiles that keep their place, a toolbar for the chosen card (move, size, remove) as
+  an alternative to dragging, full keyboard control and a list of cards to add grouped by type.
+- **Panels are as tall as their content**, share the same header, and when there is nothing to show they say why and what
+  to do. Capture and Workspace panels have a title and icon like the rest.
+- **Icon-only buttons say what they do** when the pointer rests on them, in the shell and every app.
+- **Forgetting a Wi-Fi network or Bluetooth device, stopping a process and clearing notifications** ask first, in the
+  same button.
+
+#### Fixes
+- **Launcher**: right click on an app opens its menu to pin it to the dock; it did nothing.
+- **GPU in the control center's System tab**: its card is there from the start and gets its data right away; it used to
+  appear seconds later and push the others.
+- **Menus** open with nothing highlighted: an option only lights up under the pointer or with the arrow keys. In the dock
+  and the tray the highlight also jumped on the first mouse move, and the app name covered the dock menu.
+- **Default apps**: Settings now recognises the current app of each type (it showed the first one in the list), and
+  choosing another one works: the entry was saved without `.desktop` and the system ignored it.
+- **Buttons no longer flash dark** when the pointer enters or leaves them.
+- **Input settings**: empty Hyprland options no longer show `[[EMPTY]]`.
+- **Ports**: "Exposed" no longer looks like a good sign, and the process name fits.
+- **Profile without a photo**: the control center shows the button to choose one instead of an empty gap.
+- **Cut-off text** in the Session, Weather and Media panels.
+
+### Español
+
+#### Novedades
+- **Monitor del sistema** (`okaru-monitor`), una app nueva con el aspecto del panel Sistema: CPU, memoria, GPU, red,
+  núcleos y discos de un vistazo, y la lista de procesos, para buscarlos, ordenarlos, terminarlos o matarlos.
+- **Layout Escritorio con el dock** (Hyprland): con el dock activo en cualquier monitor, las ventanas flotan y se apilan
+  como en un escritorio clásico y nunca quedan sobre ni bajo el dock o la barra. El foco va con el clic y se redimensionan
+  desde los bordes. Es el predeterminado con el dock y un layout más del selector (Super+Alt+Space).
+  - **Al apagar el dock vuelve tu mosaico**: las ventanas regresan a tu layout en el orden en que las veías, y las que
+    tienen una regla que las hace flotar, les fija el tamaño o las maximiza vuelven a ella. El foco y la pantalla completa
+    se conservan en los dos sentidos.
+  - **Encaje**: arrastra una ventana al centro de un lateral para esa mitad, o a su parte alta o baja para un cuarto. La
+    barra da la mitad superior (sus extremos, los cuartos) y el dock la inferior; empujando contra el borde de arriba
+    ocupa toda el área. Una vista previa enseña dónde quedará y, al apartarla, la ventana recupera su tamaño.
+  - **Bordes compartidos**: al redimensionar una ventana encajada también se ajustan las de al lado y el hueco se mantiene.
+  - **Todas las apps se abren igual**: con el tamaño por defecto, aunque la última vez las redimensionaras. Las reglas de
+    ventana que fijan un tamaño o maximizan solo se aplican en los otros layouts.
+- **Miniaturas en el dock**: deja el puntero sobre una app abierta para ver sus ventanas; con un clic vas a una y también
+  se cierran desde ahí.
+- **Soltar archivos en el dock**: sobre la papelera para borrarlos, o sobre una app para abrirlos con ella.
+- **Terminar proceso** y **Matar proceso** en el menú del dock de una app abierta (Hyprland), para las que dejan de
+  responder.
+- **Separador, apps recientes y papelera en el dock**: tras las apps fijadas, una línea fina y después las últimas que
+  usaste, las abiertas y la papelera, cuyo icono indica si tiene algo. Su menú la abre o la vacía, con confirmación.
+  Ambas partes se pueden quitar en Ajustes → Dock. El clic central, o **Nueva ventana** en el menú, abre otra ventana de
+  la app.
+- **Widget Separador** para la barra: una línea fina entre widgets, en vez de un widget de texto con "|".
+
+#### Cambios
+- **Super+M, Ctrl+Alt+M y Ctrl+Alt+Supr abren el Monitor del sistema** en vez de btop, también al actualizar, salvo que
+  hubieras cambiado esos atajos.
+- **Al actualizar también llegan las reglas de ventana nuevas de fábrica** (Hyprland y Niri), como la del Monitor del
+  sistema, que se abre igual que btop. Antes solo las ponía el instalador. Las que hayas editado se quedan como están y
+  las que borres no vuelven.
+- **Ajustes rediseñado**, inspirado en [Atmos](https://github.com/csfh/atmos): barra lateral de alto completo con tu
+  perfil, barra superior con ruta y búsqueda, títulos grandes, y ajustes en grupos abiertos separados por líneas finas
+  en vez de tarjetas dentro de tarjetas. En ventanas angostas la barra lateral queda solo con iconos. Los selectores de
+  cuatro opciones o más van debajo de su texto.
+- **Controles más tranquilos en el shell y en todas las apps**: la selección usa el tono suave del acento, el puntero
+  solo levanta la superficie y el acento sólido queda para la acción principal. Los botones destructivos y secundarios
+  bajan de intensidad igual. La pestaña elegida lleva además una línea de acento, para que destaque en temas claros y
+  ventanas translúcidas.
+- **Edición del centro de control**: fichas compactas que no se mueven de sitio, una barra para la tarjeta elegida (mover,
+  tamaño, quitar) como alternativa a arrastrar, control completo con teclado y lista de tarjetas por tipo para agregar.
+- **Los paneles miden lo que ocupa su contenido**, comparten la misma cabecera y, si no hay nada que mostrar, dicen por qué
+  y qué hacer. Captura y Workspace tienen título e icono como los demás.
+- **Los botones de solo icono dicen qué hacen** al dejar el puntero encima, en el shell y en todas las apps.
+- **Olvidar una red Wi-Fi o un dispositivo Bluetooth, detener un proceso y vaciar las notificaciones** preguntan antes, en
+  el mismo botón.
+
+#### Correcciones
+- **Lanzador**: el clic derecho sobre una app abre su menú para fijarla en el dock; no hacía nada.
+- **GPU en la pestaña Sistema del centro de control**: su tarjeta está desde el principio y recibe sus datos enseguida;
+  antes aparecía unos segundos después y movía a las demás.
+- **Los menús** se abren sin nada resaltado: una opción solo se enciende bajo el puntero o con las flechas. En el dock y
+  la bandeja, además, el resaltado saltaba al primer movimiento y el nombre de la app tapaba el menú del dock.
+- **Apps por defecto**: Ajustes ya reconoce la app actual de cada tipo (mostraba la primera de la lista), y elegir otra
+  funciona: la entrada se guardaba sin `.desktop` y el sistema la ignoraba.
+- **Los botones ya no parpadean en oscuro** al pasar o quitar el puntero.
+- **Ajustes de entrada**: las opciones vacías de Hyprland ya no muestran `[[EMPTY]]`.
+- **Puertos**: «Expuesto» ya no parece algo bueno, y el nombre del proceso cabe.
+- **Perfil sin foto**: el centro de control muestra el botón para elegirla en vez de un hueco vacío.
+- **Textos cortados** en los paneles Sesión, Clima y Multimedia.
+
 ## [1.4.6] - 2026-12-26
 
 ### English
