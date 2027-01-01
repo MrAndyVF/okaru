@@ -53,6 +53,21 @@ namespace {
     expect(stats.sampledAtWall <= std::chrono::system_clock::now(), "sample wall time should not be in the future");
   }
 
+  // OKARU: el monitor del sistema dibuja cada núcleo con lo guardado en el historial.
+  void testCoreHistory() {
+    SystemConfig::MonitorConfig config;
+    config.cpuPollSeconds = 0.5F;
+    config.gpuPollSeconds = config.memoryPollSeconds = config.networkPollSeconds = config.diskPollSeconds = 0.0F;
+    SystemMonitorService monitor(config);
+    monitor.retainCpuCores();
+    std::this_thread::sleep_for(std::chrono::milliseconds(1400));
+    const auto history = monitor.history(2);
+    expect(
+        !history.front().cpuCoreUsagePercent.empty() && !history.back().cpuCoreUsagePercent.empty(),
+        "with a fast CPU poll every history sample should carry per-core usage"
+    );
+  }
+
   void testReadableGpu() {
     namespace fs = std::filesystem;
     const fs::path root = fs::temp_directory_path() / "okaru-gpu-test";
@@ -75,6 +90,7 @@ namespace {
 
 int main() {
   testReadableGpu();
+  testCoreHistory();
   SystemConfig::MonitorConfig config;
   config.cpuPollSeconds = 1.0F;
   config.gpuPollSeconds = 0.0F;

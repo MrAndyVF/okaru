@@ -1278,7 +1278,7 @@ struct SystemConfig {
     // A poll value of 0 disables that metric entirely (no sampling, no wakeups);
     // any non-zero value is clamped to [kMinPollSeconds, kMaxPollSeconds].
     static constexpr float kDisabledPollSeconds = 0.0F;
-    static constexpr float kMinPollSeconds = 1.0F;
+    static constexpr float kMinPollSeconds = 0.5F;
     static constexpr float kMaxPollSeconds = 120.0F;
 
     bool enabled = true;

@@ -27,7 +27,7 @@ struct SystemStats {
   std::chrono::system_clock::time_point sampledAtWall;
   double cpuUsagePercent{0.0};
   // Per-core usage in /proc/stat order. Empty unless a consumer holds a retainCpuCores()
-  // reference; sampled on its own fixed 1s cadence. Offline cores are absent from /proc/stat,
+  // reference; sampled every second, or faster if cpu_poll_seconds is. Offline cores are absent from /proc/stat,
   // so the length can change and an entry's position is not its core id.
   std::vector<double> cpuCoreUsagePercent;
   double ramUsagePercent{0.0};
@@ -68,8 +68,8 @@ public:
   SystemMonitorService& operator=(const SystemMonitorService&) = delete;
 
   static constexpr int kHistorySize = 120;
-  // Per-core CPU sampling cadence. Fixed rather than configurable: it is opt-in via
-  // retainCpuCores(), and its only consumers want per-second resolution.
+  // Slowest per-core CPU sampling cadence: it is opt-in via retainCpuCores(), and its consumers
+  // want per-second resolution.
   static constexpr std::chrono::seconds kCpuCoreInterval{1};
 
   [[nodiscard]] bool isRunning() const noexcept;
