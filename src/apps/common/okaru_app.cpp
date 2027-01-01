@@ -28,6 +28,10 @@
 #include <algorithm>
 #include <cmath>
 #include <csignal>
+#include <cstdlib>
+#include <fcntl.h>
+#include <string>
+#include <sys/file.h>
 #include <thread>
 #include <pthread.h>
 #include <unistd.h>
@@ -69,6 +73,38 @@ namespace okaru::apps {
     if (!process::runAsync({"wl-copy", "--", text})) {
       kLog.warn("wl-copy failed; is wl-clipboard installed?");
     }
+  }
+
+  bool claimSingleInstance(const std::string& name, bool toggleRunning) {
+    const char* runtime = std::getenv("XDG_RUNTIME_DIR");
+    if (runtime == nullptr || runtime[0] == '\0') {
+      return true;
+    }
+    // El descriptor queda abierto (y con el candado) mientras viva el proceso.
+    const int fd = ::open((std::string(runtime) + "/" + name + ".lock").c_str(), O_RDWR | O_CREAT | O_CLOEXEC, 0600);
+    if (fd < 0) {
+      return true;
+    }
+    if (::flock(fd, LOCK_EX | LOCK_NB) != 0) {
+      char buffer[32] = {};
+      const ssize_t count = ::pread(fd, buffer, sizeof(buffer) - 1, 0);
+      const long pid = count > 0 ? std::strtol(buffer, nullptr, 10) : 0;
+      if (pid > 1 && toggleRunning) {
+        ::kill(static_cast<pid_t>(pid), SIGUSR1);
+      }
+      ::close(fd);
+      return false;
+    }
+    // Antes de publicar el PID: una señal temprana espera al bucle en vez de terminar el proceso.
+    sigset_t mask;
+    sigemptyset(&mask);
+    sigaddset(&mask, SIGUSR1);
+    pthread_sigmask(SIG_BLOCK, &mask, nullptr);
+    const std::string pid = std::to_string(::getpid());
+    if (::ftruncate(fd, 0) == 0) {
+      (void)::pwrite(fd, pid.data(), pid.size(), 0);
+    }
+    return true;
   }
 
   // SIGUSR1 → callback en el bucle principal (signalfd), para apps residentes que otra instancia muestra u oculta.

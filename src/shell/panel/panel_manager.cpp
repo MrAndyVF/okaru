@@ -2275,10 +2275,13 @@ std::vector<std::string> PanelManager::availablePanelIds() const {
   return ids;
 }
 
-void PanelManager::schedulePickerPrestart() {
-  m_pickerPrestart.start(std::chrono::seconds(3), [] {
+void PanelManager::scheduleAppsPrestart() {
+  m_appsPrestart.start(std::chrono::seconds(3), [] {
     if (!runningWallpaperPicker().has_value() && process::commandExists("okaru-wallpaper-picker")) {
       (void)process::runAsync({"okaru-wallpaper-picker", "--daemon"});
+    }
+    if (process::commandExists("okaru-monitor")) {
+      (void)process::runAsync({"okaru-monitor", "--daemon"}); // si ya hay uno, este termina solo
     }
   });
 }

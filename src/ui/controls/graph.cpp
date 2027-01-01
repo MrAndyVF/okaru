@@ -69,7 +69,7 @@ void Graph::setScroll(float progress) {
   if (m_node == nullptr) {
     return;
   }
-  const float clamped = std::clamp(progress, 0.0F, 1.0F);
+  const float clamped = std::clamp(progress, -1.0F, 1.0F);
   m_node->setScroll1(clamped);
   m_node->setScroll2(clamped);
   m_node->setScroll3(clamped);

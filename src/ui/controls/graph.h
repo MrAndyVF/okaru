@@ -40,6 +40,8 @@ public:
 
   // Inter-sample scroll progress [0..1] applied to every active series; call
   // per frame (e.g. from onFrameTick) for smooth scrolling between samples.
+  // OKARU: [-1..0] runs one sample behind, between the last two real samples, so
+  // the curve never jumps to correct the extrapolated lead.
   void setScroll(float progress);
 
   // Uploads pending series data. Layout flushes automatically; call this when

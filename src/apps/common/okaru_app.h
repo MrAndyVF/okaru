@@ -47,6 +47,10 @@ namespace okaru::apps {
   // Modificadores del teclado ahora mismo (KeyMod), para clics con Shift o Ctrl.
   [[nodiscard]] std::uint32_t keyboardModifiers() noexcept;
 
+  // Una sola instancia residente (candado con el PID en XDG_RUNTIME_DIR): si ya hay otra devuelve false y, con
+  // toggleRunning, le manda SIGUSR1 para que se muestre. Llamar antes de crear OkaruApp.
+  [[nodiscard]] bool claimSingleInstance(const std::string& name, bool toggleRunning);
+
   struct AppOptions {
     const char* appId = "dev.okaru.App";
     const char* dataName = nullptr; // carpeta de la app en apps/ (sus traducciones); nullptr = sin datos propios

@@ -1287,9 +1287,9 @@ void SystemMonitorService::samplingLoop() {
     const bool networkEnabled = pollCfg.networkPollSeconds > 0.0F;
     const bool diskEnabled = pollCfg.diskPollSeconds > 0.0F;
     const bool historyEnabled = historyPollSeconds > 0.0F;
-    // Per-core is opt-in via retainCpuCores() and runs on a fixed 1s cadence, deliberately
-    // independent of cpu_poll_seconds (default 2s): consumers want per-second resolution, and
-    // pinning it here leaves aggregate CPU behavior untouched whatever the user configures.
+    // Per-core is opt-in via retainCpuCores() and runs at least every second, deliberately
+    // independent of a slower cpu_poll_seconds (default 2s): consumers want per-second resolution,
+    // and pinning it here leaves aggregate CPU behavior untouched whatever the user configures.
     const bool cpuCoresEnabled = m_cpuCoreRefs.load(std::memory_order_relaxed) > 0;
     // Resuming after a pause: the previous sample predates the gap, so a delta against it would
     // cover the whole pause rather than one second. Drop it and seed afresh.
@@ -1399,7 +1399,8 @@ void SystemMonitorService::samplingLoop() {
         }
         prevCpuCores = std::move(currentCores);
       }
-      nextCpuCores = now + kCpuCoreInterval;
+      // OKARU: con la CPU más rápida, a su ritmo: el historial por núcleo no sale en escalones.
+      nextCpuCores = now + (cpuEnabled ? std::min<Clock::duration>(cpuInterval, kCpuCoreInterval) : kCpuCoreInterval);
       // Deliberately does not set statsTouched. sampledAt drives the sysmon widgets' graph
       // scheduling and scroll animation, which are scaled to the history interval; bumping it on
       // this off-cadence tick would restart their scroll mid-sweep once a second.
@@ -1557,10 +1558,6 @@ void SystemMonitorService::samplingLoop() {
       std::scoped_lock lock{m_statsMutex};
       const auto writeIndex = static_cast<std::size_t>(m_historyHead);
       m_history[writeIndex] = m_latest;
-      // Per-core usage is live-only: the graphs plot the aggregate, and history() consumers would
-      // otherwise see a series populated only while someone holds a per-core reference. clear()
-      // keeps the slot's capacity, so the ring does not churn allocations.
-      m_history[writeIndex].cpuCoreUsagePercent.clear();
       for (auto& [path, disk] : m_diskHistories) {
         if (disk.refs <= 0) {
           continue;
