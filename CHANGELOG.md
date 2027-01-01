@@ -10,6 +10,41 @@ Cada versión tiene una sección en inglés y otra en español, separadas por ti
 (comportamiento, empaquetado o funcionamiento interno). Los grupos vacíos se omiten. El flujo de publicación
 copia la sección de la versión etiquetada en su release de GitHub, y Ajustes → Inicio enlaza a él.
 
+## [1.5.1] - 2026-12-31
+
+### English
+
+#### Features
+- **System Monitor** (`okaru-monitor` 1.1.0): the graphs move continuously, each core has its own chart, and it opens at
+  once with its last minute already drawn: the shell loads it hidden at login. On a laptop it does not measure while
+  hidden, so the dedicated GPU can sleep.
+
+#### Changes
+- **Where two monitors meet, the pointer holds briefly** while you drag a window in the Desktop layout (Hyprland), so you
+  can snap it there. Keep pushing, or move fast, to take it to the other monitor.
+- **System monitor intervals** can go down to half a second in the configuration file.
+
+#### Fixes
+- **Desktop layout**: windows can be snapped at the edge two monitors share; no option appeared there.
+- **Dock**: the window counter no longer shows a "2" for a moment when an app opens.
+
+### Español
+
+#### Novedades
+- **Monitor del sistema** (`okaru-monitor` 1.1.0): los gráficos avanzan de forma continua, cada núcleo tiene su propio
+  gráfico y abre al instante con el último minuto ya dibujado: el shell lo carga oculto al iniciar sesión. En un portátil
+  no mide mientras está oculto, para que la gráfica dedicada pueda dormirse.
+
+#### Cambios
+- **Donde se unen dos monitores, el puntero se retiene un momento** al arrastrar una ventana en el layout Escritorio
+  (Hyprland), para poder encajarla ahí. Si sigues empujando, o vas rápido, pasa al otro monitor.
+- **Los intervalos del monitor del sistema** pueden bajar hasta medio segundo en el archivo de configuración.
+
+#### Correcciones
+- **Layout Escritorio**: las ventanas se pueden encajar en el borde que comparten dos monitores; ahí no salía ninguna
+  opción.
+- **Dock**: el contador de ventanas ya no muestra un "2" por un momento al abrir una app.
+
 ## [1.5.0] - 2026-12-31
 
 ### English
