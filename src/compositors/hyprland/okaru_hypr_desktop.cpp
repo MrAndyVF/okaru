@@ -230,14 +230,6 @@ local function later()
 	hl.timer(function() pending = false; sync() end, { timeout = 120, type = "oneshot" })
 end
 
--- get_monitor_at da el más cercano aunque el punto caiga fuera de todos.
-local function off_screen(x, y)
-	local m = hl.get_monitor_at(x, y)
-	if not m then return true end
-	local w, h = logical_size(m)
-	return x < m.x or y < m.y or x >= m.x + w or y >= m.y + h
-end
-
 -- Zona de encaje bajo el puntero: {columna, fila} con -1 / 0 / 1 (0 = todo ese eje). En los laterales, el centro da la
 -- mitad y los tramos de arriba y abajo, los cuartos. Arriba (la barra) y abajo (el dock), media pantalla a lo ancho o
 -- cuartos hacia los lados; empujar hasta el borde superior, toda el área.
@@ -247,10 +239,10 @@ local function zone(p)
 	if not m then return nil end
 	local w, h = logical_size(m)
 	local x, y, r = p.x - m.x, p.y - m.y, m.reserved
-	local left = x < math.max(BAND, r.left) and off_screen(m.x - 1, p.y)
-	local right = x >= w - math.max(BAND, r.right) and off_screen(m.x + w, p.y)
-	local top = y < math.max(BAND / 2, r.top) and off_screen(p.x, m.y - 1)
-	local bottom = y >= h - math.max(BAND, r.bottom) and off_screen(p.x, m.y + h)
+	local left = x < math.max(BAND, r.left)
+	local right = x >= w - math.max(BAND, r.right)
+	local top = y < math.max(BAND / 2, r.top)
+	local bottom = y >= h - math.max(BAND, r.bottom)
 	local col = (left or x < w * 0.25) and -1 or (right or x > w * 0.75) and 1 or 0
 	if left or right then
 		return { m = m, col = col, row = (top or y < h / 3) and -1 or (bottom or y > h * 2 / 3) and 1 or 0 }
@@ -259,6 +251,31 @@ local function zone(p)
 	elseif bottom then
 		return { m = m, col = col, row = 1 }
 	end
+end
+
+-- Donde se unen dos pantallas el puntero no choca con nada: al arrastrar una ventana se retiene en el borde hasta
+-- empujar PUSH píxeles, para poder encajarla ahí. Un movimiento rápido los supera de una vez y pasa sin frenarse.
+-- Devuelve dónde queda el puntero.
+local PUSH = 80
+local home, pushed = nil, 0 -- pantalla en la que va el arrastre y cuánto se ha empujado contra su borde
+local function hold(p)
+	local m = p and hl.get_monitor_at(p.x, p.y)
+	if not m then return p end
+	if home and home.name ~= m.name then
+		local x = math.max(home.x, math.min(p.x, home.x + home.w - 1))
+		local y = math.max(home.y, math.min(p.y, home.y + home.h - 1))
+		pushed = pushed + math.max(math.abs(p.x - x), math.abs(p.y - y))
+		if pushed < PUSH then
+			run(hl.dsp.cursor.move({ x = x, y = y }))
+			return { x = x, y = y }
+		end
+		pushed = 0
+	elseif not zone(p) then
+		pushed = 0
+	end
+	local w, h = logical_size(m)
+	home = { name = m.name, x = m.x, y = m.y, w = w, h = h }
+	return p
 end
 
 -- El mismo espacio entre ventanas que con los bordes (Ajustes → Espacio con los bordes).
@@ -382,7 +399,7 @@ end
 
 local watcher
 local function press()
-	before, grabbed = {}, nil
+	before, grabbed, home, pushed = {}, nil, nil, 0
 	for _, w in ipairs(hl.get_windows()) do
 		if w.floating and on_desktop(w) then
 			before[w.address] = { x = w.at.x, y = w.at.y, w = w.size.x, h = w.size.y, ws = w.workspace.name }
@@ -393,8 +410,8 @@ local function press()
 		if not before then return end
 		local w, o, resized = grab()
 		if resized then follow_resize(w, o) end
-		preview(w and not resized and zone(hl.get_cursor_pos()))
-	end, { timeout = 30, type = "repeat" })
+		preview(w and not resized and zone(hold(hl.get_cursor_pos())))
+	end, { timeout = 10, type = "repeat" }) -- más lento, el puntero asomaría a la otra pantalla antes de retenerlo
 end
 
 -- Al separar una ventana encajada recupera su tamaño, con el puntero en el mismo punto relativo.
@@ -410,6 +427,7 @@ end
 local function drop()
 	local old, p = before, hl.get_cursor_pos()
 	if watcher then watcher:set_enabled(false); watcher = nil end
+	if home then p = hold(p) end
 	preview(nil)
 	if not old then return end
 	hl.timer(function()
@@ -421,6 +439,10 @@ local function drop()
 			local z = zone(p)
 			if z then
 				tiled[w.address] = tiled[w.address] or { w = o.w, h = o.h }
+				-- Agarrada por un lado, su centro puede estar ya en la otra pantalla y Hyprland la daría por suya.
+				if w.monitor and w.monitor.name ~= z.m.name then
+					run(hl.dsp.window.move({ monitor = z.m.name, window = sel(w) }))
+				end
 				place(w, zone_box(z))
 			else
 				restore(w, p)
