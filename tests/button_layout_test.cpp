@@ -111,6 +111,19 @@ int main() {
     return 1;
   }
 
+  // A font size without text must not leave an empty label that takes up the gap and shifts the glyph.
+  Button sized;
+  sized.setGlyph("home");
+  sized.setFontSize(14.0F);
+  sized.setGlyphSize(21.0F);
+  sized.setContentAlign(ButtonContentAlign::Center);
+  sized.setGap(12.0F);
+  sized.arrange(renderer, LayoutRect{.x = 0.0F, .y = 0.0F, .width = 41.0F, .height = 36.0F});
+  if (!near(sized.glyph()->x() + sized.glyph()->width() * 0.5F, 20.5F)) {
+    std::println(stderr, "button_layout_test: glyph-only button with a font size is off-center");
+    return 1;
+  }
+
   // A button stretched narrower than its text keeps the label on one line and hands it a
   // budget derived from the assigned box, rather than wrapping inside a fixed-height row.
   Button stretched;

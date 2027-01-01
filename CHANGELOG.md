@@ -10,6 +10,22 @@ Cada versión tiene una sección en inglés y otra en español, separadas por ti
 (comportamiento, empaquetado o funcionamiento interno). Los grupos vacíos se omiten. El flujo de publicación
 copia la sección de la versión etiquetada en su release de GitHub, y Ajustes → Inicio enlaza a él.
 
+## [1.5.2] - 2027-01-01
+
+### English
+
+#### Fixes
+- **Desktop layout** (Hyprland): a snapped window keeps its gap to the screen edges even when the app does not fit in
+  that half, and Settings now fits in half of a 1920 px screen instead of ending up under the window next to it.
+- **Settings**: the icons of the narrow sidebar are centered in their highlight instead of sitting to the left.
+
+### Español
+
+#### Correcciones
+- **Layout Escritorio** (Hyprland): una ventana encajada conserva el espacio con los bordes aunque la app no quepa en esa
+  mitad, y Ajustes ya cabe en media pantalla de 1920 px en vez de quedar debajo de la ventana de al lado.
+- **Ajustes**: los iconos de la barra lateral estrecha quedan centrados en su recuadro, no pegados a la izquierda.
+
 ## [1.5.1] - 2026-12-31
 
 ### English

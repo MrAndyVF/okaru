@@ -59,11 +59,12 @@ namespace {
   constexpr float kGoldenRatio = std::numbers::phi_v<float>;
   constexpr float kWindowWidth = 1280.0F;
   constexpr float kWindowHeight = 600.0F;
-  constexpr float kWindowMinWidth = 1020.0F;
+  constexpr float kWindowOpenMinWidth = 1020.0F;
+  constexpr float kWindowMinWidth = 720.0F; // cabe en media pantalla de 1920 con sus márgenes
   constexpr float kWindowMinHeight = 500.0F;
 
   // min_size hints are orientation-aware: portrait outputs constrain width, so the hint
-  // follows the same 66% short-edge budget as the default open size instead of 1020.
+  // follows the same 66% short-edge budget as the default open size when that is smaller.
   [[nodiscard]] std::pair<float, float> settingsWindowMinSize(float outputW, float outputH, float scale) {
     float minW = kWindowMinWidth * scale;
     float minH = kWindowMinHeight * scale;
@@ -491,7 +492,8 @@ void SettingsWindow::open(std::string context) {
     std::tie(minWidthF, minHeightF) = settingsWindowMinSize(outputW, outputH, scale);
     if (outputW >= outputH) {
       desiredHeight = util::clampOrdered(outputH * kWindowOutputFraction, std::min(minHeightF, outputH), outputH);
-      desiredWidth = util::clampOrdered(desiredHeight * kGoldenRatio, std::min(minWidthF, outputW), outputW);
+      desiredWidth =
+          util::clampOrdered(desiredHeight * kGoldenRatio, std::min(kWindowOpenMinWidth * scale, outputW), outputW);
     } else {
       desiredWidth = util::clampOrdered(outputW * kWindowOutputFraction, std::min(minWidthF, outputW), outputW);
       desiredHeight = util::clampOrdered(desiredWidth * kGoldenRatio, std::min(minHeightF, outputH), outputH);
