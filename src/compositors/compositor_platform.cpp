@@ -146,6 +146,10 @@ namespace {
   ) {
     std::unordered_map<std::string, std::size_t> wlrIndexByWindowId;
     wlrIndexByWindowId.reserve(windows.size());
+    // OKARU: a new window shows up in both protocols before the mapping that joins them. Until it arrives, an ext entry
+    // that may be one of these wlr windows is left out, or the window would count twice.
+    const bool hasWlr = !windows.empty();
+    bool unmappedWlr = false;
     for (std::size_t i = 0; i < windows.size(); ++i) {
       const auto& window = windows[i];
       if (window.handle == nullptr) {
@@ -153,6 +157,7 @@ namespace {
       }
       const auto windowId = mapping.windowIdForWlrHandle(window.handle);
       if (!windowId.has_value()) {
+        unmappedWlr = true;
         continue;
       }
       const auto normalized = compositors::hyprland::normalizeWindowId(*windowId);
@@ -172,11 +177,14 @@ namespace {
           windows[wlr->second].extHandle = extWindow.extHandle;
           continue;
         }
+        if (unmappedWlr) {
+          continue;
+        }
         // ext_foreign_toplevel_list has no per-output metadata; scope to this bar's monitor via IPC.
         if (outputWindowIds != nullptr && (normalized.empty() || !outputWindowIds->contains(normalized))) {
           continue;
         }
-      } else if (outputWindowIds != nullptr) {
+      } else if (outputWindowIds != nullptr || hasWlr) {
         continue;
       }
       windows.push_back(extWindow);
