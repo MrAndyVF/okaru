@@ -121,11 +121,21 @@ local function box(w, a)
 	return b
 end
 
+-- El mismo espacio entre ventanas que con los bordes (Ajustes → Espacio con los bordes).
+local function zone_gap()
+	local g = hl.get_config("general.gaps_out")
+	return type(g) == "table" and g.top or tonumber(g) or 0
+end
+
 -- Devuelve la ventana al área libre. `trim` recorta en vez de mover: es lo que se espera al redimensionar.
 local function fit(w, trim)
 	if not w.floating or w.pinned or (w.fullscreen or 0) ~= 0 or not w.monitor or not on_desktop(w) then return end
 	if w.xwayland and w.title == "" then return end -- menús de X11: los coloca la app
 	local a, x, y, ww, hh = area(w.monitor), w.at.x, w.at.y, w.size.x, w.size.y
+	if tiled[w.address] then -- si su mínimo no cabe en la zona, Hyprland la agranda hacia los dos lados y pisa el margen
+		local g = zone_gap()
+		a = { x = a.x + g, y = a.y + g, w = a.w - 2 * g, h = a.h - 2 * g }
+	end
 	if trim then
 		local right, bottom = math.min(x + ww, a.x + a.w), math.min(y + hh, a.y + a.h)
 		x, y = math.max(x, a.x), math.max(y, a.y)
@@ -276,12 +286,6 @@ local function hold(p)
 	local w, h = logical_size(m)
 	home = { name = m.name, x = m.x, y = m.y, w = w, h = h }
 	return p
-end
-
--- El mismo espacio entre ventanas que con los bordes (Ajustes → Espacio con los bordes).
-local function zone_gap()
-	local g = hl.get_config("general.gaps_out")
-	return type(g) == "table" and g.top or tonumber(g) or 0
 end
 
 local function zone_box(z)

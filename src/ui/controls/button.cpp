@@ -619,6 +619,7 @@ void Button::ensureLabel() {
   }
   auto label = std::make_unique<Label>();
   m_label = static_cast<Label*>(addChild(std::move(label)));
+  m_label->setVisible(false); // setText shows it: empty, it would take up the gap and push the glyph off-center
   setMinHeight(Style::controlHeight);
   setPadding(Style::spaceSm, Style::spaceMd);
   if (m_glyph != nullptr) {
